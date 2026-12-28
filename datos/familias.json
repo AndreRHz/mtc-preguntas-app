@@ -1,0 +1,553 @@
+[
+ {
+  "id": 1,
+  "tema": "Señales verticales",
+  "familia": "Tipos de señal",
+  "idea": "R obliga o prohíbe, P advierte, I informa",
+  "ejercicio": "Clasificar en 3 grupos",
+  "preguntas": [
+   75,
+   76,
+   114,
+   119,
+   177,
+   192,
+   197
+  ]
+ },
+ {
+  "id": 2,
+  "tema": "Señales verticales",
+  "familia": "Señales que prohíben",
+  "idea": "Qué no puedes hacer y dónde termina la prohibición",
+  "ejercicio": "Unir señal y significado",
+  "preguntas": [
+   3,
+   9,
+   18,
+   100,
+   101,
+   148
+  ]
+ },
+ {
+  "id": 3,
+  "tema": "Señales verticales",
+  "familia": "Sentido y giros obligatorios",
+  "idea": "Hacia dónde puedes ir desde tu carril",
+  "ejercicio": "Elegir la maniobra permitida",
+  "preguntas": [
+   4,
+   103,
+   104,
+   106,
+   107,
+   108
+  ]
+ },
+ {
+  "id": 4,
+  "tema": "Señales verticales",
+  "familia": "Otras señales reglamentarias",
+  "idea": "Obligaciones puntuales: luces, distancia, carga, peatones",
+  "ejercicio": "Unir señal y significado",
+  "preguntas": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ {
+  "id": 5,
+  "tema": "Señales verticales",
+  "familia": "Señales de velocidad",
+  "idea": "Velocidad máxima en salidas y curvas",
+  "ejercicio": "Comparar lado a lado",
+  "preguntas": [
+   33,
+   105
+  ]
+ },
+ {
+  "id": 6,
+  "tema": "Señales verticales",
+  "familia": "Curvas y caminos sinuosos",
+  "idea": "Curva, curva y contracurva, camino sinuoso, delineadores",
+  "ejercicio": "Encontrar la diferencia",
+  "preguntas": [
+   32,
+   115,
+   116,
+   117,
+   151
+  ]
+ },
+ {
+  "id": 7,
+  "tema": "Señales verticales",
+  "familia": "Forma y estado de la vía",
+  "idea": "Carriles, reducción, resalto, badén, óvalo, fin de vía",
+  "ejercicio": "Unir señal y significado",
+  "preguntas": [
+   28,
+   50,
+   67,
+   102,
+   118,
+   181,
+   182
+  ]
+ },
+ {
+  "id": 8,
+  "tema": "Señales verticales",
+  "familia": "Ciclistas, peatones y escolares",
+  "idea": "Sin letra: zona. Con A: te acercas. Con B: está ahí",
+  "ejercicio": "Encontrar la diferencia",
+  "preguntas": [
+   120,
+   121,
+   122,
+   123,
+   124,
+   125,
+   126,
+   127,
+   128
+  ]
+ },
+ {
+  "id": 9,
+  "tema": "Señales verticales",
+  "familia": "Peligros y presencia en la vía",
+  "idea": "Quién o qué puede aparecer en la vía",
+  "ejercicio": "Unir señal y significado",
+  "preguntas": [
+   129,
+   130,
+   131,
+   136,
+   137,
+   138,
+   139
+  ]
+ },
+ {
+  "id": 10,
+  "tema": "Señales verticales",
+  "familia": "Te acercas a…",
+  "idea": "Avisan un control o elemento más adelante",
+  "ejercicio": "Unir señal y significado",
+  "preguntas": [
+   132,
+   133,
+   134,
+   135
+  ]
+ },
+ {
+  "id": 11,
+  "tema": "Señales verticales",
+  "familia": "Servicios y desvíos",
+  "idea": "Señales informativas de servicios y rutas",
+  "ejercicio": "Unir señal y significado",
+  "preguntas": [
+   140,
+   141,
+   142,
+   143,
+   144,
+   145,
+   146,
+   147
+  ]
+ },
+ {
+  "id": 12,
+  "tema": "Semáforos, policía y marcas en la vía",
+  "familia": "Semáforo",
+  "idea": "Colores, flechas y luces intermitentes",
+  "ejercicio": "Elegir la acción",
+  "preguntas": [
+   6,
+   7,
+   8,
+   10,
+   11,
+   12,
+   184
+  ]
+ },
+ {
+  "id": 13,
+  "tema": "Semáforos, policía y marcas en la vía",
+  "familia": "Policía y dispositivos de control",
+  "idea": "La orden del policía está por encima del semáforo",
+  "ejercicio": "Ordenar por prioridad",
+  "preguntas": [
+   2,
+   16,
+   53,
+   158
+  ]
+ },
+ {
+  "id": 14,
+  "tema": "Semáforos, policía y marcas en la vía",
+  "familia": "Líneas amarillas y blancas",
+  "idea": "Amarilla separa sentidos opuestos; blanca, el mismo sentido. Continua: no se cruza (la blanca, con excepciones)",
+  "ejercicio": "¿Puedo cruzarla?",
+  "preguntas": [
+   5,
+   51,
+   72,
+   84,
+   92,
+   97,
+   99,
+   200
+  ]
+ },
+ {
+  "id": 15,
+  "tema": "Semáforos, policía y marcas en la vía",
+  "familia": "Otras marcas en el pavimento",
+  "idea": "Línea de pare, malla amarilla, flechas, azul, canalizadoras",
+  "ejercicio": "Unir marca y significado",
+  "preguntas": [
+   49,
+   90,
+   91,
+   93,
+   179,
+   183,
+   198,
+   199
+  ]
+ },
+ {
+  "id": 16,
+  "tema": "Preferencia de paso",
+  "familia": "Quién pasa primero",
+  "idea": "Orden de paso cuando no hay señales",
+  "ejercicio": "Elegir quién avanza",
+  "preguntas": [
+   15,
+   30,
+   35,
+   36,
+   37,
+   41
+  ]
+ },
+ {
+  "id": 17,
+  "tema": "Preferencia de paso",
+  "familia": "PARE y CEDA EL PASO",
+  "idea": "PARE: detención total. CEDA: bajar y ceder",
+  "ejercicio": "Comparar lado a lado",
+  "preguntas": [
+   31,
+   78
+  ]
+ },
+ {
+  "id": 18,
+  "tema": "Preferencia de paso",
+  "familia": "Peatones y escolares",
+  "idea": "El peatón y el escolar van primero",
+  "ejercicio": "Elegir la acción",
+  "preguntas": [
+   26,
+   71,
+   73,
+   80,
+   96,
+   187
+  ]
+ },
+ {
+  "id": 19,
+  "tema": "Preferencia de paso",
+  "familia": "Vehículos de emergencia",
+  "idea": "Preferencia solo con señales audibles y visibles",
+  "ejercicio": "¿Le cedo el paso?",
+  "preguntas": [
+   25,
+   70
+  ]
+ },
+ {
+  "id": 20,
+  "tema": "Maniobras, giros y estacionamiento",
+  "familia": "Girar y cambiar de carril",
+  "idea": "Señalizar antes y ubicarse en el carril correcto",
+  "ejercicio": "Ordenar los pasos",
+  "preguntas": [
+   13,
+   14,
+   42,
+   82
+  ]
+ },
+ {
+  "id": 21,
+  "tema": "Maniobras, giros y estacionamiento",
+  "familia": "Señales con el brazo",
+  "idea": "Hacia abajo: frenar. Hacia arriba: derecha",
+  "ejercicio": "Unir gesto y maniobra",
+  "preguntas": [
+   34,
+   44
+  ]
+ },
+ {
+  "id": 22,
+  "tema": "Maniobras, giros y estacionamiento",
+  "familia": "Distancia para señalizar",
+  "idea": "20 m en vía urbana, 30 m en carretera",
+  "ejercicio": "Unir número y regla",
+  "preguntas": [
+   194,
+   195
+  ]
+ },
+ {
+  "id": 23,
+  "tema": "Maniobras, giros y estacionamiento",
+  "familia": "Adelantar",
+  "idea": "Por la izquierda, sin bocina y sin acelerar si te pasan",
+  "ejercicio": "Verdadero o falso",
+  "preguntas": [
+   20,
+   38,
+   69
+  ]
+ },
+ {
+  "id": 24,
+  "tema": "Maniobras, giros y estacionamiento",
+  "familia": "Detenerse, estacionar y retroceder",
+  "idea": "Dónde y cómo se puede",
+  "ejercicio": "¿Se puede o no?",
+  "preguntas": [
+   1,
+   17,
+   52,
+   161,
+   163,
+   164,
+   167,
+   169
+  ]
+ },
+ {
+  "id": 25,
+  "tema": "Velocidad y luces",
+  "familia": "Límites de velocidad",
+  "idea": "Tabla completa de límites por tipo de vía",
+  "ejercicio": "Unir vía y límite",
+  "preguntas": [
+   21,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   74,
+   160
+  ]
+ },
+ {
+  "id": 26,
+  "tema": "Velocidad y luces",
+  "familia": "Luces",
+  "idea": "Bajas en ciudad, altas en carretera, bajas al cruzarse",
+  "ejercicio": "Elegir la luz",
+  "preguntas": [
+   22,
+   98,
+   159,
+   162,
+   168
+  ]
+ },
+ {
+  "id": 27,
+  "tema": "Velocidad y luces",
+  "familia": "Luces de emergencia y vehículo detenido",
+  "idea": "Intermitentes y triángulo: aviso de vehículo detenido",
+  "ejercicio": "Elegir la acción",
+  "preguntas": [
+   27,
+   29,
+   68
+  ]
+ },
+ {
+  "id": 28,
+  "tema": "Conducción segura",
+  "familia": "Cansancio y distracciones",
+  "idea": "Sueño, medicinas y celular reducen la atención",
+  "ejercicio": "Elegir la acción",
+  "preguntas": [
+   39,
+   185,
+   186,
+   188
+  ]
+ },
+ {
+  "id": 29,
+  "tema": "Conducción segura",
+  "familia": "Ocupantes, puertas y carga",
+  "idea": "Cinturón, número de personas, puertas y carga",
+  "ejercicio": "¿Se puede o no?",
+  "preguntas": [
+   81,
+   85,
+   165,
+   193
+  ]
+ },
+ {
+  "id": 30,
+  "tema": "Conducción segura",
+  "familia": "Conductas permitidas y prohibidas",
+  "idea": "Neutro, bocina, combustible, remolcar bicicletas, carreras",
+  "ejercicio": "¿Se puede o no?",
+  "preguntas": [
+   43,
+   83,
+   86,
+   87,
+   88,
+   153,
+   166
+  ]
+ },
+ {
+  "id": 31,
+  "tema": "Conducción segura",
+  "familia": "Respeto en la vía",
+  "idea": "Usuarios vulnerables y comportamiento",
+  "ejercicio": "Verdadero o falso",
+  "preguntas": [
+   149,
+   150
+  ]
+ },
+ {
+  "id": 32,
+  "tema": "Licencia, infracciones y alcohol",
+  "familia": "Alcohol y drogas",
+  "idea": "Someterse es obligatorio; la sanción cambia si hubo accidente",
+  "ejercicio": "Comparar lado a lado",
+  "preguntas": [
+   60,
+   61,
+   94,
+   154,
+   173
+  ]
+ },
+ {
+  "id": 33,
+  "tema": "Licencia, infracciones y alcohol",
+  "familia": "Licencia A-I: quién y qué",
+  "idea": "Qué vehículos, edad, vigencia y restricciones",
+  "ejercicio": "¿Se puede o no?",
+  "preguntas": [
+   45,
+   66,
+   152,
+   155,
+   156,
+   157,
+   196
+  ]
+ },
+ {
+  "id": 34,
+  "tema": "Licencia, infracciones y alcohol",
+  "familia": "Puntos, sanciones y reincidencia",
+  "idea": "100 puntos en 24 meses, 12 meses, 3 años",
+  "ejercicio": "Unir número y regla",
+  "preguntas": [
+   19,
+   46,
+   47,
+   174,
+   175,
+   176,
+   178
+  ]
+ },
+ {
+  "id": 35,
+  "tema": "Licencia, infracciones y alcohol",
+  "familia": "Reconocer infracciones",
+  "idea": "Qué conductas son infracción",
+  "ejercicio": "Clasificar en 2 grupos",
+  "preguntas": [
+   77,
+   79,
+   89,
+   95
+  ]
+ },
+ {
+  "id": 36,
+  "tema": "Documentos, SOAT y accidentes",
+  "familia": "Documentos del vehículo",
+  "idea": "DNI, SOAT, tarjeta de identificación y placa",
+  "ejercicio": "Marcar lo que llevas",
+  "preguntas": [
+   40,
+   171,
+   172
+  ]
+ },
+ {
+  "id": 37,
+  "tema": "Documentos, SOAT y accidentes",
+  "familia": "SOAT e inspección técnica",
+  "idea": "SOAT 1 año; inspección anual desde el cuarto año",
+  "ejercicio": "Unir número y regla",
+  "preguntas": [
+   23,
+   24,
+   62,
+   63,
+   64
+  ]
+ },
+ {
+  "id": 38,
+  "tema": "Documentos, SOAT y accidentes",
+  "familia": "Qué hacer en un accidente",
+  "idea": "Avisar a la policía y a la aseguradora",
+  "ejercicio": "Ordenar los pasos",
+  "preguntas": [
+   65,
+   170
+  ]
+ },
+ {
+  "id": 39,
+  "tema": "Partes de la vía",
+  "familia": "Partes de la vía",
+  "idea": "Calzada, carril, berma y acera",
+  "ejercicio": "Señalar en un dibujo",
+  "preguntas": [
+   48,
+   180,
+   189,
+   190,
+   191
+  ]
+ }
+]

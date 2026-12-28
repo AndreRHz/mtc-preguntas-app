@@ -1,0 +1,27 @@
+# Guía para trabajar en este proyecto
+
+## Al empezar
+Lee `docs/task_plan.md` (siguiente paso), `docs/findings.md` (decisiones) y `docs/progress.md` (avance). Al terminar, actualízalos.
+
+## Qué es
+PWA en español para aprender las 200 preguntas del balotario A-I del MTC. Al fallar, se muestra la ficha de la familia completa con el error resaltado.
+
+## Reglas
+- La clave de cada pregunta es la del balotario. No la cambies aunque la norma sea otra: explica la diferencia con "Examen" y "Al manejar".
+- No inventes normas. Cada ficha necesita una fuente, anotada en `docs/findings.md`.
+- Las alternativas se mezclan, pero "Todas…" y "Ninguna…" van al final. Si una alternativa cita letras, no mezcles esa pregunta.
+- El simulacro no da ayudas: 40 preguntas, 40 minutos, 35 para aprobar.
+- Textos cortos y claros, en español de Perú.
+- Sin cuentas ni servidor en la primera versión.
+
+## Datos
+- `datos/preguntas.json`: `n`, `tema`, `familia`, `q`, `alts`, `clave`, `img`, `senal`, `fijo`, `nota`.
+- `datos/familias.json`: las 39 familias, con la idea y el ejercicio.
+- `datos/imagenes/NNN.png`: la imagen de la pregunta NNN.
+- No edites a mano los JSON: cambia `scripts/2_asignar_familias.py` y vuelve a ejecutarlo.
+
+## Stack propuesto para la app
+React, TypeScript, Vite, Tailwind y shadcn/ui. Todavía no se ha creado.
+
+## Git
+Commits pequeños, en español, que digan qué cambió. No subas claves ni archivos `.env`.

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Practica tu balotario</title>
+<meta name="claude:search" content="Página de práctica para el examen de conocimientos de la licencia de conducir A-I de Perú. Enseña por familias: primero una ficha completa, luego un ejercicio de comparar y al final las preguntas del balotario. Al fallar muestra la regla completa. Incluye límites de velocidad y señales de ciclistas, peatones y escolares, con estética de señales de tránsito.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17191b);--ink:light-dark(#16181a,#f3f3ef);--soft:light-dark(#5a5e62,#b4b8bb);--line:light-dark(#d9dadb,#3b3f43);--card:light-dark(#f4f4f1,#222528);--sign:#ffc20e;--red:#d3121b;--ok:light-dark(#dcefdf,#1d3a26);--okt:light-dark(#14532b,#a9e2b8);--no:light-dark(#fde3e1,#47201f);--not:light-dark(#8c1210,#ffc0ba);--hi:light-dark(#fff0b8,#57470f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:800}h2{font-size:clamp(25px,4vw,32px);line-height:1.15;font-weight:800}h3{font-size:19px;line-height:1.25}
+header,main,footer{padding-inline:max(5vw,16px)}main>*,header>*,footer>*{max-width:860px;margin-inline:auto}
+button{font-family:inherit;font-size:17px;line-height:1.35;font-weight:600;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:12px 16px;min-height:48px;cursor:pointer;text-align:start}
+button:hover{border-color:var(--ink)}button:focus-visible{outline:3px solid #2b7de9;outline-offset:2px}
+.go{background:var(--ink);color:var(--bg);border-color:var(--ink);text-align:center}
+.soft{color:var(--soft);font-size:15px}
+.disc{display:inline-grid;place-items:center;width:var(--d,74px);aspect-ratio:1;border-radius:50%;background:#fff;color:#16181a;border:calc(var(--d,74px)*.13) solid var(--red);font-weight:800;font-size:calc(var(--d,74px)*.38);line-height:1;padding-top:.12em;flex:none}
+img{max-width:100%;display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--sign);color:#16181a;padding-block:18px}
+header .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header button{background:transparent;border-color:#16181a;color:#16181a}
+header b{font-size:19px;font-weight:800;flex:1}
+main{padding-block:26px 44px}
+.fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:26px}
+.fam button{display:flex;flex-direction:column;gap:12px;padding:20px;background:var(--card)}
+.pic{height:190px;display:flex;align-items:center;justify-content:center;gap:10px}
+.pic img{height:150px;width:auto}.pic .disc:nth-child(2){--d:104px}
+.steps{display:flex;gap:8px;margin-block:0 22px}.steps button{flex:1;text-align:center;padding-inline:6px}.steps [aria-current]{background:var(--sign);border-color:var(--sign);color:#16181a}
+.stack{display:grid;gap:16px}
+.lim{list-style:none;padding:0;margin:0}.lim li{display:flex;align-items:center;gap:16px;padding:10px;border-top:1px solid var(--line)}.lim div{flex:1}
+.lim .old{font-size:15px;color:var(--soft)}
+.lim .dos>:not(div){width:58px;text-align:center}.lim .dos{gap:clamp(14px,5vw,40px)}.lim .cab{border:0;padding-block:0 6px;font-size:15px;line-height:1.2;align-items:end}
+.on{background:var(--hi)}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.g>*{border-radius:10px;background:var(--card);padding:10px 6px;text-align:center;font-size:15px;line-height:1.3;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px}
+.g .h{background:none;padding:4px;font-weight:800}.g img{height:clamp(80px,17vw,128px);width:auto;object-fit:contain}
+.g .on{background:var(--hi);outline:3px solid var(--sign)}
+.g button{border:2px dashed var(--line);min-height:112px;justify-content:center;font-weight:600}
+.tip{background:var(--card);border-radius:10px;padding:14px 16px}
+.say{min-height:28px;font-weight:600}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.bins button{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:15px}
+.big{font-size:26px;font-weight:800;text-align:center;padding:18px;border-radius:12px;background:var(--sign);color:#16181a}
+.show{display:flex;justify-content:center}.show img{height:190px;width:auto}
+.alts{display:grid;gap:10px}.alts button{display:flex;gap:12px}.alts b{flex:none}
+.ok{background:var(--ok)!important;color:var(--okt);border-color:currentColor!important}.no{background:var(--no)!important;color:var(--not);border-color:currentColor!important}
+.box{border-radius:12px;padding:16px;display:grid;gap:6px}
+.bar{height:8px;border-radius:4px;background:var(--line)}.bar i{display:block;height:100%;border-radius:4px;background:var(--ink)}
+footer{padding-block:18px 32px;border-top:1px solid var(--line)}
+@media(max-width:520px){.steps button{font-size:15px}.lim li{gap:12px;padding-inline:6px}}
+</style>
+<header><div class="row"><b>Practica tu balotario A-I</b><button id="home" hidden>Familias</button></div></header>
+<main id="m" tabindex="-1" style="outline:0"></main>
+<footer><p class="soft">Versión de prueba con 2 de 39 familias. Proyecto independiente: no es una página del MTC. Preguntas del balotario publicado en gob.pe.</p></footer>
+<script>
+{
+const Q={"21": {"q": "¿Cuál de las siguientes afirmaciones es correcta?", "a": ["El conductor debe respetar los límites máximos y mínimos de velocidad establecidos.", "El conductor debe respetar únicamente los límites máximos de velocidad, pues no existen límites mínimos.", "El conductor puede conducir a la velocidad que desee, siempre que lo haga de manera prudente.", "Ninguna de las alternativas es correcta."], "k": 0}, "54": {"q": "Siempre que no exista una señal de límite de velocidad, en zonas urbanas el límite máximo de velocidad en calles y jirones es de:", "a": ["30 km/h.", "40 km/h.", "60 km/h.", "80 km/h."], "k": 1}, "55": {"q": "Siempre que no exista una señal de límite de velocidad, en zonas urbanas el límite máximo de velocidad en avenidas es de:", "a": ["30 km/h.", "40 km/h.", "60 km/h.", "80 km/h."], "k": 2}, "56": {"q": "Siempre que no exista una señal de límite de velocidad, en zonas urbanas el límite máximo de velocidad en vías expresas es de:", "a": ["60 km/h.", "70 km/h.", "80 km/h.", "100 km/h."], "k": 2}, "57": {"q": "Siempre que no exista una señal de límite de velocidad en zonas urbanas, el límite máximo de velocidad en zona escolar es de:", "a": ["20 km/h.", "30 km/h.", "35 km/h.", "50 km/h."], "k": 1}, "58": {"q": "Siempre que no exista una señal de límite de velocidad en carreteras, el límite máximo de velocidad para automóviles, camionetas y motocicletas es de:", "a": ["80 km/h.", "90 km/h.", "100 km/h.", "110 km/h."], "k": 2}, "59": {"q": "Siempre que no exista una señal de límite de velocidad mínima, el límite mínimo de velocidad en zona urbana y en carreteras es de:", "a": ["30 km/h.", "La mitad de la velocidad máxima establecida para cada tipo de vía.", "20 km/h.", "15 km/h."], "k": 1}, "74": {"q": "Si se aproxima a una zona escolar, ¿qué acción debe realizar?", "a": ["No tiene ninguna obligación si no hay señalización.", "Disminuir la velocidad a 40 Km/h.", "Disminuir la velocidad a 30 Km/h.", "Disminuir la velocidad a 35 km/h."], "k": 2}, "120": {"q": "La siguiente señal (P-46), indica:", "a": ["Existencia de una ciclovía.", "Autorización para el cruce de ciclistas.", "Ciclistas en la vía.", "Cercanía de una ciclovía."], "k": 2}, "121": {"q": "La siguiente señal (P-46-a), indica:", "a": ["Que los ciclistas deben usar la ciclovía.", "Que nos aproximamos a un cruce de ciclovía.", "Que la ciclovía es solo para los ciclistas.", "Todas las alternativas son correctas."], "k": 1}, "122": {"q": "La siguiente señal (P-46b), indica:", "a": ["Que los ciclistas deben detenerse en ese punto.", "Que nos aproximamos a un cruce de ciclovía.", "Que la ciclovía es solo para los ciclistas.", "La ubicación de un cruce de ciclistas."], "k": 3}, "123": {"q": "La siguiente señal (P-48), indica:", "a": ["Vía es de uso exclusivo de los peatones.", "Zona con presencia de peatones.", "Ubicación de un cruce escolar.", "Ninguna de las alternativas es correcta."], "k": 1}, "124": {"q": "La siguiente señal (P-48a), indica:", "a": ["Vía es de uso exclusivo de peatones.", "Proximidad a un cruce peatonal.", "Ubicación de un cruce escolar.", "Ninguna de las alternativas es correcta."], "k": 1}, "125": {"q": "La siguiente señal (P-48-b), indica:", "a": ["Ubicación de un cruce escolar.", "Proximidad a una calzada.", "Ubicación de un cruce peatonal.", "Ninguna de las alternativas es correcta."], "k": 2}, "126": {"q": "La siguiente señal (P-49), indica:", "a": ["Zona escolar.", "Proximidad a un cruce peatonal.", "Zona transitada.", "Ninguna de las alternativas es correcta."], "k": 0}, "127": {"q": "La siguiente señal (P-49a), indica:", "a": ["Zona escolar.", "Proximidad a un cruce escolar.", "Ubicación de un cruce escolar.", "Ninguna de las alternativas es correcta."], "k": 1}, "128": {"q": "La siguiente señal (P-49b), indica:", "a": ["Zona transitada.", "Proximidad a un cruce peatonal.", "Ubicación de un cruce escolar", "Ninguna de las alternativas es correcta."], "k": 2}, "160": {"q": "Si al conducir por una avenida se encuentra con una señal en la vía que indica un límite máximo de 50 km/h, sin embargo, conforme a lo dispuesto en la norma el límite máximo de velocidad en dicha vía es de 60 km/h; usted:", "a": ["Debe obedecer la señal de velocidad instalada en la vía.", "Puede ir a una velocidad máxima de 60 km/h.", "Debe ir a una velocidad máxima de 60 km/h.", "Debe ir a una velocidad entre 50 y 60 km/h."], "k": 0}};
+const LIM=[
+ {id:'esc',v:'Zona escolar',k:30},
+ {id:'cal',v:'Calles y jirones',k:40,hoy:30},
+ {id:'ave',v:'Avenidas',k:60,hoy:50},
+ {id:'exp',v:'Vías expresas',k:80},
+ {id:'car',v:'Carretera, en auto, camioneta o moto',k:100}];
+const QUI=['Ciclistas','Peatones','Escolares'],DON=['Sin líneas','Con líneas','Con flecha'],DOS=['están en la zona','te acercas al cruce','el cruce está aquí'];
+const SIG=['Ciclistas en la vía','Proximidad a un cruce de ciclovía','Ubicación de un cruce de ciclistas','Zona con presencia de peatones','Proximidad a un cruce peatonal','Ubicación de un cruce peatonal','Zona escolar','Proximidad a un cruce escolar','Ubicación de un cruce escolar'];
+const F={
+ vel:{t:'Límites de velocidad',q:[57,56,58,54,55,59,74,160,21],on:{21:['min'],54:['cal'],55:['ave'],56:['exp'],57:['esc'],58:['car'],59:['min'],74:['esc'],160:['sen']}},
+ sen:{t:'Ciclistas, peatones y escolares',q:[120,121,122,123,124,125,126,127,128],on:{}}};
+for(let n=120;n<129;n++)F.sen.on[n]=[n-120];
+const WHY={
+ 21:'Existen los dos límites: el máximo de cada vía y el mínimo, que es la mitad del máximo.',
+ 54:'En el examen marca 40: es la clave del balotario y del simulador del MTC. Al manejar, el límite vigente es 30.',
+ 55:'En el examen marca 60: es la clave del balotario y del simulador del MTC. Al manejar, el límite vigente es 50.',
+ 56:'La vía expresa es la más rápida de la ciudad: 80. El 100 es de carretera.',
+ 57:'Donde hay escolares, el límite baja a 30.',
+ 58:'En carretera, autos, camionetas y motos llegan a 100. Los buses de pasajeros, a 90.',
+ 59:'El mínimo no es un número fijo: es la mitad del máximo de esa vía.',
+ 74:'En zona escolar siempre bajas a 30, aunque no veas una señal.',
+ 160:'La señal instalada manda sobre el límite general. La tabla solo se usa cuando no hay señal.'};
+for(let n=120;n<129;n++){const c=(n-120)%3,s=['No tiene líneas: avisa que están en la zona, no que haya un cruce.','Tiene líneas en el dibujo, pero no flecha: el cruce está más adelante.','La flecha señala el lugar exacto: el cruce está aquí.'][c];WHY[n]=s}
+const KEY='balotario-a1-prueba-v1';let P={};try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let S={f:null,p:'ficha'};const m=document.getElementById('m'),home=document.getElementById('home');
+const pf=f=>P[f]||(P[f]={ok:[],mal:[],ej:0});
+const disc=(n,d)=>`<span class="disc" style="--d:${d}px">${n}</span>`;
+function ficha(f,on=[]){
+ if(f==='vel')return `<ul class="lim"><li class="dos cab"><div></div><b>Examen</b><b>Al manejar</b></li>${LIM.map(l=>`<li class="dos ${on.includes(l.id)?'on':''}"><div><h3>${l.v}</h3>${l.hoy?'<p class="old">Cambia: la norma bajó 10</p>':''}</div>${disc(l.k,58)}${disc(l.hoy||l.k,58)}</li>`).join('')}
+ <li class="${on.includes('min')?'on':''}">${disc('½',62)}<div><h3>Límite mínimo: la mitad del máximo</h3><p class="old">En una vía expresa de 80, el mínimo es 40</p></div></li>
+ <li class="${on.includes('sen')?'on':''}"><div><h3>Si hay una señal, manda la señal</h3><p class="old">Esta tabla se usa cuando no hay señal de velocidad</p></div></li></ul>`;
+ return `<div class="g">${DON.map((d,i)=>`<div class="h">${d}: ${DOS[i]}</div>`).join('')}${SIG.map((s,i)=>`<div class="${on.includes(i)?'on':''}"><img src="img/${120+i}.png" alt="${QUI[i/3|0]}, ${DON[i%3].toLowerCase()}">${s}</div>`).join('')}</div>`}
+const TIP={vel:'<b>Para recordarlo:</b> mientras más gente a pie hay cerca, más bajo es el límite. Para el examen: escolar 30, calle 40, avenida 60, vía expresa 80, carretera 100. Al manejar, calle y avenida bajan 10.',
+ sen:'<b>Para recordarlo:</b> primero mira quién aparece y luego busca líneas y flecha. No necesitas el código: el dibujo te da la respuesta.'};
+const VIA=[...LIM.map(l=>({t:l.v,k:l.k,hoy:l.hoy})),{t:'Mínimo en una vía expresa de 80',k:40},{t:'Mínimo en una carretera de 100',k:50}];
+function ej0(f){S.e={c:f==='vel'?mix(VIA.map((_,i)=>i)):mix(SIG.map((_,i)=>i)),h:[],s:'',b:0,err:0}}
+function pr0(f,q){q=mix(q||F[f].q);S.r={c:q,n:q.length,h:[],mal:[],sel:null,o:null};orden()}
+function orden(){const q=Q[S.r.c[0]];if(!q)return;const x=q.a.map((_,i)=>i),z=x.filter(i=>/^(Todas|Ninguna)/.test(q.a[i]));S.r.o=[...mix(x.filter(i=>!z.includes(i))),...z]}
+function ejer(f){const e=S.e,i=e.c[0],fin=!e.c.length;
+ if(f==='vel'){const L=[30,40,50,60,80,100];return `<h2>${fin?'Todas en su sitio':'¿Qué límite le toca en el examen?'}</h2>${fin?'':`<p class="big">${VIA[i].t}</p>`}<p class="say" aria-live="polite">${e.s}</p>
+ <div class="bins">${L.map(k=>`<button data-bin="${k}" ${fin?'disabled':''} aria-label="${k} kilómetros por hora">${disc(k,70)}${e.h.filter(j=>VIA[j].k===k).map(j=>`<span>${VIA[j].t}</span>`).join('')}</button>`).join('')}</div>${finE(fin)}`}
+ return `<h2>${fin?'Las 9 señales en su sitio':'¿En qué casilla va esta señal?'}</h2>${fin?'':`<div class="show"><img src="img/${120+i}.png" alt="Señal por ubicar"></div>`}<p class="say" aria-live="polite">${e.s}</p>
+ <div class="g">${DON.map((d,j)=>`<div class="h">${DOS[j][0].toUpperCase()+DOS[j].slice(1)}</div>`).join('')}${SIG.map((s,j)=>e.h.includes(j)?`<div><img src="img/${120+j}.png" alt="">${s}</div>`:`<button data-bin="${j}" aria-label="${QUI[j/3|0]}, ${DOS[j%3]}">${QUI[j/3|0]}</button>`).join('')}</div>${finE(fin)}`}
+const finE=f=>f?`<p>${S.e.err?`Tuviste ${S.e.err} ${S.e.err>1?'errores':'error'}. Puedes repetirlo o pasar a las preguntas.`:'Sin errores. Ya puedes pasar a las preguntas.'}</p><div class="stack"><button class="go" data-go="preg">Ir a las preguntas</button><button data-go="ejer">Repetir el ejercicio</button></div>`:'';
+function preg(f){const r=S.r;
+ if(!r.c.length){const b=r.n-r.mal.length;return `<h2>Acertaste ${b} de ${r.n} a la primera</h2><div class="bar"><i style="width:${b/r.n*100}%"></i></div>
+ ${r.mal.length?`<p>Estas te costaron. Ya las respondiste bien al final, pero conviene repetirlas mañana:</p><div class="stack">${r.mal.map(n=>`<div class="tip"><b>${f==='sen'?SIG[n-120]:Q[n].q}</b><br>${WHY[n]}</div>`).join('')}</div><button class="go" data-go="mal">Repetir solo las que fallé</button>`:'<p>Dominaste esta familia hoy. Vuelve mañana para comprobar que no se te olvidó.</p>'}
+ <button data-go="preg">Repetir las ${F[f].q.length}</button><button data-go="inicio">Ver las familias</button>`}
+ const n=r.c[0],q=Q[n],s=r.sel,ya=s!==null,bien=s===q.k,vig=(n===54&&/^30/.test(q.a[s]));
+ return `<div><p class="soft">Pregunta ${n} del balotario. ${r.h.length} de ${r.n} resueltas</p><div class="bar"><i style="width:${r.h.length/r.n*100}%"></i></div></div>
+ <h2 style="font-size:23px">${q.q}</h2>${f==='sen'?`<div class="show"><img src="img/${n}.png" alt="Señal de la pregunta"></div>`:''}
+ <div class="alts">${r.o.map((i,j)=>`<button data-alt="${i}" ${ya?'disabled':''} class="${ya&&i===q.k?'ok':ya&&i===s?'no':''}"><b>${'ABCD'[j]}</b><span>${q.a[i]}</span></button>`).join('')}</div>
+ <div aria-live="polite">${ya?`<div class="box ${bien?'ok':'no'}"><h3>${bien?'Correcto':vig?'30 es lo que cumples al manejar, pero el examen usa 40':'No es esa'}</h3><p>${WHY[n]}</p>${bien?'':'<p>La volverás a ver en un momento.</p>'}</div>`:''}</div>
+ ${ya?`<button class="go" id="sig">Siguiente</button>${bien?`<details><summary style="cursor:pointer;padding:10px 0;font-weight:600">Ver la ficha completa</summary>${ficha(f,F[f].on[n])}</details>`:`<h3>La familia completa</h3>${ficha(f,F[f].on[n])}`}`:''}`}
+function draw(){home.hidden=!S.f;
+ if(!S.f){m.innerHTML=`<h1>Aprende la regla completa, no solo la respuesta</h1><div class="fam">
+ <button data-f="vel"><span class="pic">${disc(30,78)}${disc(50,104)}${disc(80,78)}</span><h2>${F.vel.t}</h2><span>${est('vel')}</span></button>
+ <button data-f="sen"><span class="pic"><img src="img/120.png" alt="" style="height:110px"><img src="img/128.png" alt=""><img src="img/123.png" alt="" style="height:110px"></span><h2>${F.sen.t}</h2><span>${est('sen')}</span></button></div>`;return}
+ const f=S.f;m.innerHTML=`<nav class="steps">${[['ficha','Ficha'],['ejer','Comparar'],['preg','Preguntas']].map(([k,t])=>`<button data-go="${k}" ${S.p===k?'aria-current="step"':''}>${t}</button>`).join('')}</nav><div class="stack">${
+ S.p==='ficha'?`<h2>${F[f].t}</h2>${f==='vel'?'<p>Máximos en km/h cuando no hay una señal. En calles y avenidas, el simulador oficial todavía usa los límites antiguos.</p>':'<p>Son 9 señales, pero solo 2 ideas: quién aparece y dónde está el cruce.</p>'}${ficha(f)}<p class="tip">${TIP[f]}</p><button class="go" data-go="ejer">Ya la vi, a comparar</button>`:S.p==='ejer'?ejer(f):preg(f)}</div>`}
+const est=f=>{const p=pf(f),t=F[f].q.length;return p.ok.length?`Dominas ${p.ok.length} de ${t} preguntas`:`${t} preguntas del balotario, sin empezar`};
+function go(p){if(p==='inicio'){S={f:null,p:'ficha'}}else if(p==='mal'){pr0(S.f,S.r.mal);S.p='preg'}else{S.p=p;if(p==='ejer')ej0(S.f);if(p==='preg')pr0(S.f)}top0()}
+function top0(){draw();scrollTo(0,0);m.focus({preventScroll:true})}
+function alt(i){const r=S.r,n=r.c[0],p=pf(S.f);if(r.sel!==null)return;r.sel=i;const ok=i===Q[n].k,pri=!r.mal.includes(n);
+ if(ok){if(pri&&!p.ok.includes(n))p.ok.push(n)}else{if(pri)r.mal.push(n);p.ok=p.ok.filter(x=>x!==n)}save();draw();document.getElementById('sig').focus({preventScroll:true});m.querySelector('.box').scrollIntoView({block:'nearest'})}
+function sig(){const r=S.r,n=r.c.shift();if(r.sel===Q[n].k)r.h.push(n);else r.c.splice(Math.min(3,r.c.length),0,n);r.sel=null;orden();top0()}
+function bin(v){const e=S.e,i=e.c[0],f=S.f,ok=f==='vel'?VIA[i].k===v:i===v;
+ if(ok){e.c.shift();e.h.push(i);e.s=(f==='vel'?`${VIA[i].t}: ${v}.`:`${SIG[i]}.`)+' Correcto.'+(f==='vel'&&VIA[i].hoy?` Al manejar, hoy es ${VIA[i].hoy}.`:'');if(!e.c.length){pf(f).ej=1;save()}}
+ else{e.err++;if(f==='vel')e.s=/^Mín/.test(VIA[i].t)?`${v} no. El mínimo es la mitad del máximo.`:`${v} no. ${VIA[i].k<v?'Es más bajo.':'Es más alto.'}`;
+ else e.s=(i/3|0)!==(v/3|0)?`Mira quién aparece: ${['es una bicicleta','es una persona sola','son dos escolares'][i/3|0]}.`:['No tiene líneas ni flecha.','Tiene líneas, pero no flecha.','Tiene flecha.'][i%3]+' Prueba otra columna.'}draw()}
+m.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.f){S={f:d.f,p:'ficha'};top0()}else if(d.go)go(d.go);else if(d.bin!==undefined)bin(+d.bin);else if(d.alt!==undefined)alt(+d.alt);else if(b.id==='sig')sig()});
+home.onclick=()=>go('inicio');
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||S.p!=='preg'||!S.f||!S.r.c.length||S.r.sel!==null)return;const i='abcd'.indexOf(e.key.toLowerCase());if(i>=0&&e.key.length===1)alt(S.r.o[i])});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+const ini=d=>{if(d&&('f' in d)&&(!d.f||F[d.f]))S=d;draw()};hot?.ready?hot.ready(ini):ini(hot?.data);
+}
+</script></body></html>
