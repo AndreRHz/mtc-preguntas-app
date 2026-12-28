@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource/overpass/400.css";
+@import "@fontsource/overpass/600.css";
+@import "@fontsource/overpass/800.css";
+
+/* Colores del prototipo. light-dark() elige según el modo del sistema. */
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#fff, #17191b);
+  --foreground: light-dark(#16181a, #f3f3ef);
+  --muted-foreground: light-dark(#5a5e62, #b4b8bb);
+  --border: light-dark(#d9dadb, #3b3f43);
+  --card: light-dark(#f4f4f1, #222528);
+  --senal: #ffc20e;
+  --rojo: #d3121b;
+  --ok: light-dark(#dcefdf, #1d3a26);
+  --ok-texto: light-dark(#14532b, #a9e2b8);
+  --no: light-dark(#fde3e1, #47201f);
+  --no-texto: light-dark(#8c1210, #ffc0ba);
+  --resaltado: light-dark(#fff0b8, #57470f);
+  --enfoque: #2b7de9;
+
+  /* Nombres que usan los componentes de shadcn */
+  --card-foreground: var(--foreground);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --secondary: var(--card);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--border);
+  --accent: var(--card);
+  --accent-foreground: var(--foreground);
+  --destructive: var(--rojo);
+  --input: var(--border);
+  --ring: var(--enfoque);
+  --radius: 0.625rem;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@theme inline {
+  --font-sans: "Overpass", "Segoe UI", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-senal: var(--senal);
+  --color-rojo: var(--rojo);
+  --color-ok: var(--ok);
+  --color-ok-texto: var(--ok-texto);
+  --color-no: var(--no);
+  --color-no-texto: var(--no-texto);
+  --color-resaltado: var(--resaltado);
+  --color-tinta: #16181a;
+  --radius-lg: var(--radius);
+}
+
+@layer base {
+  * { @apply border-border; min-width: 0; }
+  html { @apply font-sans; }
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+  h1 { font-size: clamp(32px, 6vw, 50px); line-height: 1.05; font-weight: 800; }
+  h2 { font-size: clamp(25px, 4vw, 32px); line-height: 1.15; font-weight: 800; }
+  h3 { font-size: 19px; line-height: 1.25; font-weight: 700; }
+  img { max-width: 100%; display: block; }
+  button:not(:disabled) { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--enfoque); outline-offset: 2px; }
+}
+
+/* Disco rojo de las señales de velocidad. El tamaño va en --d. */
+.disco {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--d, 74px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  color: #16181a;
+  border: calc(var(--d, 74px) * 0.13) solid var(--rojo);
+  font-weight: 800;
+  font-size: calc(var(--d, 74px) * 0.38);
+  line-height: 1;
+  padding-top: 0.12em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

@@ -9,6 +9,23 @@
 | Empezar con dos familias | Probar el método antes de escribir todas las fichas |
 | Stack propuesto: React, TypeScript, Vite, Tailwind, shadcn/ui | Preguntas en un JSON, sin base de datos |
 | Organización con tres archivos | Método de planning-with-files, sin instalar la skill |
+| La app lee `datos/preguntas.json` sin copiarlo | Una sola fuente. Vite lo incluye al compilar; en desarrollo lo permite `server.fs.allow` |
+| Cada familia es solo datos (`app/src/familias/`) | Los ejercicios son componentes comunes. Una familia nueva con un ejercicio existente no necesita código |
+| Dos ejercicios, por ahora | "Llevar cada elemento a su valor" (velocidad) y "ubicar en una cuadrícula" (señales) |
+| Imágenes de la app con `scripts/5_imagenes_app.py` | Recorta solo una lista fija (120 a 128); otras imágenes no tienen código debajo y se dañarían |
+| Fuente Overpass instalada, no desde Google | Para que funcione sin internet cuando sea PWA |
+| Direcciones como `#/velocidad/preguntas` | El botón "atrás" del celular funciona sin librería de rutas |
+
+## Avance guardado
+- Clave `balotario-a1-avance` en el navegador, con `version: 1`.
+- Por pregunta: `aciertos`, `fallos`, `ultima` (fecha ISO) y `alPrimero` (si la última vez la acertó al primer intento). Se cuentan todas las respuestas, también las repeticiones dentro de una ronda.
+- "Dominas N de 9" cuenta las preguntas con `alPrimero`, igual que el prototipo.
+- El avance del prototipo no se traslada: estaba en otra dirección y con otro formato.
+
+## Orden de las alternativas
+- El campo `fijo` marca 96 preguntas, pero incluye frases con "todas las" en medio (85, 87). La app no lo usa.
+- La app sigue la regla de CLAUDE.md: si una alternativa cita letras ("a y c son correctas"), no se mezcla. Pasa en la 19, 27 y 83.
+- "Todas…" y "Ninguna…" al inicio de la alternativa van al final; el resto se mezcla.
 
 ## Sobre el balotario
 - El PDF es de enero de 2018 y es el que publica gob.pe.

@@ -20,8 +20,12 @@ PWA en español para aprender las 200 preguntas del balotario A-I del MTC. Al fa
 - `datos/imagenes/NNN.png`: la imagen de la pregunta NNN.
 - No edites a mano los JSON: cambia `scripts/2_asignar_familias.py` y vuelve a ejecutarlo.
 
-## Stack propuesto para la app
-React, TypeScript, Vite, Tailwind y shadcn/ui. Todavía no se ha creado.
+## App
+React, TypeScript, Vite, Tailwind y shadcn/ui, en `app/`.
+- Cada familia es solo datos, en `app/src/familias/`. Los ejercicios están en `app/src/componentes/ejercicios/`.
+- Para una familia nueva con un ejercicio existente, no escribas código: agrega su archivo y súmala en `familias/index.ts`.
+- Las imágenes de `app/public/img/` las genera `scripts/5_imagenes_app.py`.
+- Prueba: `python pruebas/probar_app.py URL`, con la app abierta en celular y PC.
 
 ## Git
 Commits pequeños, en español, que digan qué cambió. No subas claves ni archivos `.env`.

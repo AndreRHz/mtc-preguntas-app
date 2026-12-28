@@ -4,7 +4,7 @@
 Web instalable (PWA) para aprender las 200 preguntas del balotario A-I del MTC y aprobar el examen de conocimientos. Al fallar, enseña la familia completa, no solo la respuesta correcta.
 
 ## Siguiente paso
-Christian estudia con las dos familias de prueba y dice si recuerda mejor.
+Christian estudia con las dos familias en la app nueva (`app/`) y dice si recuerda mejor. Si el método funciona, se escriben las fichas que usan los dos ejercicios que ya existen.
 
 ## Fases
 ### Fase 1. Contenido base (en curso)
@@ -24,6 +24,9 @@ Lista cuando: cada pregunta tiene familia aprobada, imagen si le toca y alerta s
 Lista cuando: Christian confirma que así recuerda mejor. Si no, se cambia el método antes de seguir.
 
 ### Fase 3. Aprender
+- [x] App en React con las 2 familias de prueba: ficha, comparar y preguntas
+- [x] Ejercicios reutilizables: "llevar a su valor" y "ubicar en una cuadrícula"
+- [x] Avance guardado por pregunta: aciertos, fallos y fecha
 - [ ] Pantallas: temas, familia, ficha, ejercicio y preguntas
 - [ ] Practicar por tema o las 200
 - [ ] Mis errores, con repaso en días distintos

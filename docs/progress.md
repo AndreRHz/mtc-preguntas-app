@@ -38,3 +38,24 @@ Hecho
 Comprobado
 - El simulador oficial coincide con el balotario en 6 preguntas de velocidad.
 - La prueba automática pasa en tamaño celular y computadora.
+
+## 28 de diciembre de 2026, cuarta parte
+Hecho
+- App en `app/` con React, TypeScript, Vite, Tailwind y shadcn/ui, con las 2 familias del prototipo y el mismo flujo: ficha, comparar y preguntas.
+- Familias como datos y dos ejercicios reutilizables.
+- Avance por pregunta con aciertos, fallos y fecha, y número de versión.
+- `scripts/5_imagenes_app.py`: 9 señales recortadas y 58 imágenes copiadas.
+- `pruebas/probar_app.py`: recorrido automático de la app.
+
+Comprobado
+- Recorrido completo de las 2 familias en celular (390 px, modo claro) y PC (1280 px, modo oscuro), en desarrollo y en la versión compilada: sin errores, sin desborde horizontal, sin imágenes rotas.
+- Vite lee `../datos` en desarrollo y al compilar.
+- Las 9 señales recortadas son idénticas a las del prototipo.
+- Una pregunta fallada vuelve hasta que se acierta; el resultado cuenta las acertadas a la primera.
+- La 19, la 27 y la 83 no se mezclan; "Todas" y "Ninguna" quedan al final en las 200.
+- El botón "atrás" vuelve al paso anterior.
+- Capturas revisadas a ojo: el diseño coincide con el prototipo.
+
+Sin comprobar
+- Uso en el celular real de Christian.
+- Si el método ayuda a recordar.
