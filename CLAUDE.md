@@ -25,7 +25,8 @@ React, TypeScript, Vite, Tailwind y shadcn/ui, en `app/`.
 - Cada familia es solo datos, en `app/src/familias/`. Los ejercicios están en `app/src/componentes/ejercicios/`.
 - Para una familia nueva con un ejercicio existente, no escribas código: agrega su archivo y súmala en `familias/index.ts`.
 - Las imágenes de `app/public/img/` las genera `scripts/5_imagenes_app.py`.
-- Prueba: `python pruebas/probar_app.py URL`, con la app abierta en celular y PC.
+- Pruebas, con la app abierta: `python pruebas/probar_app.py URL` (recorrido en celular y PC) y `python pruebas/probar_dias.py URL` (días distintos, ronda guardada y conversión del avance).
+- Si cambias el formato del avance, sube `version` en `app/src/lib/avance.ts` y convierte lo guardado sin perder datos.
 
 ## Git
 Commits pequeños, en español, que digan qué cambió. No subas claves ni archivos `.env`.

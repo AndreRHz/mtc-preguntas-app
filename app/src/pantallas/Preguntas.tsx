@@ -6,24 +6,18 @@ import { Progress } from '@/components/ui/progress'
 import { FichaVista } from '@/componentes/FichaVista'
 import { imagen, PREGUNTAS, preguntasDe } from '@/datos/preguntas'
 import type { Familia } from '@/familias/tipos'
+import type { Ronda } from '@/lib/avance'
 import { mezclar, ordenAlternativas } from '@/lib/orden'
 import { cn } from 'cn'
 
 type Props = {
   familia: Familia
-  responder: (n: number, bien: boolean, primerIntento: boolean) => void
+  responder: (n: number, bien: boolean) => void
+  /** Ronda sin terminar de esta familia, si hay una guardada. */
+  guardada?: Ronda
+  guardarRonda: (familia: string, r: Ronda | null) => void
   irAlInicio: () => void
   arriba: () => void
-}
-
-type Ronda = {
-  cola: number[]
-  total: number
-  resueltas: number[]
-  /** Falladas en esta ronda, en orden. */
-  malas: number[]
-  orden: number[]
-  elegida: number | null
 }
 
 /** Una pregunta fallada vuelve después de estas otras. */
@@ -35,9 +29,21 @@ function nuevaRonda(lista: number[]): Ronda {
 }
 const ordenDe = (n: number | undefined) => (n === undefined ? [] : ordenAlternativas(PREGUNTAS[n]))
 
-export function Preguntas({ familia, responder, irAlInicio, arriba }: Props) {
+/** Una ronda guardada sirve si sus preguntas siguen siendo de la familia. */
+function sirve(r: Ronda | undefined, todas: number[]): r is Ronda {
+  if (!r?.cola?.length || !Array.isArray(r.resueltas) || !Array.isArray(r.malas)) return false
+  const p = PREGUNTAS[r.cola[0]]
+  const ordenBien = [...r.orden].sort().join() === p.alternativas.map((_, i) => i).join()
+  return r.cola.every((n) => todas.includes(n)) && ordenBien
+}
+
+export function Preguntas({ familia, responder, guardada, guardarRonda, irAlInicio, arriba }: Props) {
   const todas = preguntasDe(familia.nombre)
-  const [r, setR] = useState(() => nuevaRonda(todas))
+  const [continuada, setContinuada] = useState(() => sirve(guardada, todas))
+  const [r, setR] = useState(() => (sirve(guardada, todas) ? guardada : nuevaRonda(todas)))
+
+  // Guarda la ronda en cada cambio; al terminarla, la borra.
+  useEffect(() => guardarRonda(familia.id, r.cola.length ? r : null), [r, familia.id, guardarRonda])
   const siguienteRef = useRef<HTMLButtonElement>(null)
   const cajaRef = useRef<HTMLDivElement>(null)
 
@@ -49,7 +55,7 @@ export function Preguntas({ familia, responder, irAlInicio, arriba }: Props) {
     if (!p || ya) return
     const bien = i === p.clave
     const primerIntento = !r.malas.includes(p.n)
-    responder(p.n, bien, primerIntento)
+    responder(p.n, bien)
     setR({ ...r, elegida: i, malas: !bien && primerIntento ? [...r.malas, p.n] : r.malas })
   }
 
@@ -59,11 +65,13 @@ export function Preguntas({ familia, responder, irAlInicio, arriba }: Props) {
     const bien = r.elegida === p.clave
     if (!bien) cola.splice(Math.min(VUELVE_TRAS, cola.length), 0, p.n)
     setR({ ...r, cola, resueltas: bien ? [...r.resueltas, p.n] : r.resueltas, orden: ordenDe(cola[0]), elegida: null })
+    setContinuada(false)
     arriba()
   }
 
   function empezar(lista: number[]) {
     setR(nuevaRonda(lista))
+    setContinuada(false)
     arriba()
   }
 
@@ -98,6 +106,14 @@ export function Preguntas({ familia, responder, irAlInicio, arriba }: Props) {
 
   return (
     <>
+      {continuada && (
+        <p className="flex flex-wrap items-center gap-x-3 text-[15px]" id="continuada">
+          Sigues la ronda que dejaste.
+          <button type="button" className="cursor-pointer py-2 font-semibold underline" onClick={() => empezar(todas)}>
+            Empezar de nuevo
+          </button>
+        </p>
+      )}
       <div>
         <p className="text-[15px] text-muted-foreground">
           Pregunta {p.n} del balotario. {r.resueltas.length} de {r.total} resueltas

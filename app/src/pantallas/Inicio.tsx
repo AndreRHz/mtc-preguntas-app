@@ -1,7 +1,7 @@
 import { Disco } from '@/componentes/Disco'
 import { imagen, preguntasDe } from '@/datos/preguntas'
 import { FAMILIAS } from '@/familias'
-import type { Avance } from '@/lib/avance'
+import { estado, type Avance } from '@/lib/avance'
 import { Button } from '@/components/ui/button'
 
 export function Inicio({ avance, abrir }: { avance: Avance; abrir: (id: string) => void }) {
@@ -11,7 +11,8 @@ export function Inicio({ avance, abrir }: { avance: Avance; abrir: (id: string) 
       <div className="mt-[26px] grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-[18px]">
         {FAMILIAS.map((f) => {
           const lista = preguntasDe(f.nombre)
-          const dominadas = lista.filter((n) => avance.preguntas[n]?.alPrimero).length
+          const cuenta = (e: string) => lista.filter((n) => estado(avance.preguntas[n]) === e).length
+          const empezada = lista.some((n) => avance.preguntas[n])
           return (
             <Button key={f.id} variant="tarjeta" data-familia={f.id} onClick={() => abrir(f.id)} className="flex-col items-stretch gap-3 p-5">
               <span className="flex h-[190px] items-center justify-center gap-2.5" aria-hidden>
@@ -24,9 +25,16 @@ export function Inicio({ avance, abrir }: { avance: Avance; abrir: (id: string) 
                 )}
               </span>
               <h2>{f.nombre}</h2>
-              <span className="font-semibold">
-                {dominadas ? `Dominas ${dominadas} de ${lista.length} preguntas` : `${lista.length} preguntas del balotario, sin empezar`}
-              </span>
+              {empezada ? (
+                <span className="font-semibold" data-estado>
+                  Dominas {cuenta('dominada')} de {lista.length}
+                  <span className="block font-normal text-muted-foreground">{cuenta('en camino')} en camino</span>
+                </span>
+              ) : (
+                <span className="font-semibold" data-estado>
+                  {lista.length} preguntas del balotario, sin empezar
+                </span>
+              )}
             </Button>
           )
         })}

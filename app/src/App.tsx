@@ -14,7 +14,7 @@ const bloque = 'px-[max(5vw,16px)] *:mx-auto *:max-w-[860px]'
 
 export default function App() {
   const ruta = useRuta()
-  const { avance, responder, terminarEjercicio } = useAvance()
+  const { avance, responder, terminarEjercicio, guardarRonda } = useAvance()
   const main = useRef<HTMLElement>(null)
   const familia = ruta.familia ? buscarFamilia(ruta.familia) : undefined
 
@@ -54,7 +54,14 @@ export default function App() {
                 />
               )}
               {ruta.paso === 'preguntas' && (
-                <Preguntas familia={familia} responder={responder} irAlInicio={() => ir(null)} arriba={arriba} />
+                <Preguntas
+                  familia={familia}
+                  responder={responder}
+                  guardada={avance.rondas[familia.id]}
+                  guardarRonda={guardarRonda}
+                  irAlInicio={() => ir(null)}
+                  arriba={arriba}
+                />
               )}
             </div>
           </div>

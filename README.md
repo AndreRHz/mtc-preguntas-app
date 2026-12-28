@@ -42,4 +42,4 @@ python scripts/4_armar_prototipo.py
 python scripts/5_imagenes_app.py
 ```
 
-Para las pruebas automáticas, instala antes el navegador con `playwright install chromium`. Prototipo: `python pruebas/probar_prototipo.py`. App: con la app abierta, `python pruebas/probar_app.py http://localhost:5173/`.
+Para las pruebas automáticas, instala antes el navegador con `playwright install chromium`. Prototipo: `python pruebas/probar_prototipo.py`. App: con la app abierta, `python pruebas/probar_app.py http://localhost:5173/` y `python pruebas/probar_dias.py http://localhost:5173/`.

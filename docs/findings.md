@@ -17,9 +17,13 @@
 | Direcciones como `#/velocidad/preguntas` | El botón "atrás" del celular funciona sin librería de rutas |
 
 ## Avance guardado
-- Clave `balotario-a1-avance` en el navegador, con `version: 1`.
-- Por pregunta: `aciertos`, `fallos`, `ultima` (fecha ISO) y `alPrimero` (si la última vez la acertó al primer intento). Se cuentan todas las respuestas, también las repeticiones dentro de una ronda.
-- "Dominas N de 9" cuenta las preguntas con `alPrimero`, igual que el prototipo.
+- Clave `balotario-a1-avance` en el navegador, con `version: 2`.
+- Por pregunta: `aciertos`, `fallos`, `ultima` (fecha y hora ISO) y `diasBien`. Se cuentan todas las respuestas, también las repeticiones dentro de una ronda.
+- `diasBien`: días en que la primera respuesta del día fue correcta. Si la primera respuesta de un día es incorrecta, vuelve a 0. Las demás respuestas del día no lo cambian.
+- El día es el del reloj del celular (fecha local), no UTC. En Lima, una respuesta a las 10 p. m. es del mismo día aunque en UTC ya sea el siguiente.
+- Dominada: `diasBien` de 2 o más. En camino: 1. El inicio muestra "Dominas X de 9" y "Y en camino".
+- Conversión de la versión 1: se conservan aciertos, fallos y fecha. La v1 no sabía en cuántos días se acertó, así que `alPrimero` pasa a 1 día y lo demás a 0. Se guarda convertido al abrir la app.
+- `rondas`: la ronda sin terminar de cada familia (preguntas pendientes, resueltas, falladas, orden de las alternativas y respuesta elegida). Se retoma al recargar o volver a la familia, con el aviso "Sigues la ronda que dejaste" y la opción "Empezar de nuevo". Se borra al terminarla o al empezar otra.
 - El avance del prototipo no se traslada: estaba en otra dirección y con otro formato.
 
 ## Orden de las alternativas

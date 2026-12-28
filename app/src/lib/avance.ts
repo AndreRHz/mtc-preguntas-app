@@ -6,28 +6,82 @@ export type AvancePregunta = {
   fallos: number
   /** Fecha y hora de la última respuesta, en formato ISO. */
   ultima: string
-  /** Si la última vez que se practicó la acertó al primer intento. */
-  alPrimero: boolean
+  /**
+   * Días seguidos de práctica en que la primera respuesta del día fue correcta.
+   * Vuelve a 0 si la primera respuesta de un día es incorrecta.
+   */
+  diasBien: number
+}
+
+/** Ronda de preguntas sin terminar, para continuarla al volver. */
+export type Ronda = {
+  cola: number[]
+  total: number
+  resueltas: number[]
+  /** Falladas en esta ronda, en orden. */
+  malas: number[]
+  /** Orden en que se muestran las alternativas de la pregunta actual. */
+  orden: number[]
+  /** Alternativa elegida en la pregunta actual, si ya respondió. */
+  elegida: number | null
 }
 
 export type Avance = {
-  version: 1
+  version: 2
   preguntas: Record<string, AvancePregunta>
   /** Familias cuyo ejercicio de comparar se completó. */
   ejercicios: Record<string, true>
+  /** Ronda en curso de cada familia. */
+  rondas: Record<string, Ronda>
+}
+
+export type Estado = 'dominada' | 'en camino' | 'pendiente'
+
+/** Dominada: acertada en la primera respuesta del día en 2 días o más. */
+export const estado = (p: AvancePregunta | undefined): Estado =>
+  !p ? 'pendiente' : p.diasBien >= 2 ? 'dominada' : p.diasBien === 1 ? 'en camino' : 'pendiente'
+
+/** Día según el reloj del celular (no UTC), como "2026-12-28". */
+export function diaLocal(fecha: Date = new Date()): string {
+  const dos = (n: number) => String(n).padStart(2, '0')
+  return `${fecha.getFullYear()}-${dos(fecha.getMonth() + 1)}-${dos(fecha.getDate())}`
 }
 
 const CLAVE = 'balotario-a1-avance'
-const vacio = (): Avance => ({ version: 1, preguntas: {}, ejercicios: {} })
+const vacio = (): Avance => ({ version: 2, preguntas: {}, ejercicios: {}, rondas: {} })
+
+type PreguntaV1 = { aciertos: number; fallos: number; ultima: string; alPrimero: boolean }
+
+/**
+ * Convierte lo guardado por versiones anteriores.
+ * v1 no sabía en cuántos días se acertó: si la última vez la acertó al primer
+ * intento cuenta como 1 día ("en camino"); si no, 0.
+ */
+export function migrar(guardado: unknown): Avance {
+  const a = guardado as { version?: number } | null
+  if (a?.version === 2) return { ...vacio(), ...(a as Avance) }
+  if (a?.version === 1) {
+    const v1 = a as { preguntas?: Record<string, PreguntaV1>; ejercicios?: Record<string, true> }
+    const preguntas = Object.fromEntries(
+      Object.entries(v1.preguntas ?? {}).map(([n, p]) => [
+        n,
+        { aciertos: p.aciertos, fallos: p.fallos, ultima: p.ultima, diasBien: p.alPrimero ? 1 : 0 },
+      ]),
+    )
+    return { ...vacio(), preguntas, ejercicios: v1.ejercicios ?? {} }
+  }
+  return vacio()
+}
 
 export function leerAvance(): Avance {
   try {
-    const a = JSON.parse(localStorage.getItem(CLAVE) ?? 'null')
-    if (a?.version === 1) return { ...vacio(), ...a }
+    const crudo = JSON.parse(localStorage.getItem(CLAVE) ?? 'null')
+    const avance = migrar(crudo)
+    if (crudo && crudo.version !== avance.version) guardar(avance) // queda convertido
+    return avance
   } catch {
-    // Si está dañado, se empieza de cero.
+    return vacio() // Si está dañado, se empieza de cero.
   }
-  return vacio()
 }
 
 function guardar(a: Avance) {
@@ -35,6 +89,18 @@ function guardar(a: Avance) {
     localStorage.setItem(CLAVE, JSON.stringify(a))
   } catch {
     // Sin espacio o en modo privado: la app sigue, sin guardar.
+  }
+}
+
+/** Suma una respuesta. Solo la primera del día cambia `diasBien`. */
+export function anotar(p: AvancePregunta | undefined, bien: boolean, ahora = new Date()): AvancePregunta {
+  const primeraDelDia = !p?.ultima || diaLocal(new Date(p.ultima)) !== diaLocal(ahora)
+  const dias = p?.diasBien ?? 0
+  return {
+    aciertos: (p?.aciertos ?? 0) + (bien ? 1 : 0),
+    fallos: (p?.fallos ?? 0) + (bien ? 0 : 1),
+    ultima: ahora.toISOString(),
+    diasBien: primeraDelDia ? (bien ? dias + 1 : 0) : dias,
   }
 }
 
@@ -49,19 +115,9 @@ export function useAvance() {
     })
   }, [])
 
-  /** Anota una respuesta. primerIntento: es la primera vez que sale en esta ronda. */
   const responder = useCallback(
-    (n: number, bien: boolean, primerIntento: boolean) =>
-      cambiar((a) => {
-        const p = a.preguntas[n] ?? { aciertos: 0, fallos: 0, ultima: '', alPrimero: false }
-        const nueva: AvancePregunta = {
-          aciertos: p.aciertos + (bien ? 1 : 0),
-          fallos: p.fallos + (bien ? 0 : 1),
-          ultima: new Date().toISOString(),
-          alPrimero: primerIntento ? bien : bien ? p.alPrimero : false,
-        }
-        return { ...a, preguntas: { ...a.preguntas, [n]: nueva } }
-      }),
+    (n: number, bien: boolean) =>
+      cambiar((a) => ({ ...a, preguntas: { ...a.preguntas, [n]: anotar(a.preguntas[n], bien) } })),
     [cambiar],
   )
 
@@ -70,5 +126,17 @@ export function useAvance() {
     [cambiar],
   )
 
-  return { avance, responder, terminarEjercicio }
+  /** Guarda la ronda en curso de una familia, o la borra con null. */
+  const guardarRonda = useCallback(
+    (familia: string, ronda: Ronda | null) =>
+      cambiar((a) => {
+        const rondas = { ...a.rondas }
+        if (ronda) rondas[familia] = ronda
+        else delete rondas[familia]
+        return { ...a, rondas }
+      }),
+    [cambiar],
+  )
+
+  return { avance, responder, terminarEjercicio, guardarRonda }
 }

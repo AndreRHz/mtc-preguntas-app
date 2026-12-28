@@ -111,14 +111,16 @@ with sync_playwright() as p:
 
         # Lo guardado
         guardado = pag.evaluate("JSON.parse(localStorage.getItem('balotario-a1-avance'))")
-        assert guardado['version'] == 1
+        assert guardado['version'] == 2
+        assert guardado['rondas'] == {}, 'las rondas terminadas se borran'
         assert set(guardado['ejercicios']) == {'velocidad', 'ciclistas'}
         assert len(guardado['preguntas']) == 18
         p54 = guardado['preguntas']['54']
-        assert p54['aciertos'] == 1 and p54['fallos'] == 1 and not p54['alPrimero'] and p54['ultima'][:4] == '2026', p54
-        assert guardado['preguntas']['56'] == {**guardado['preguntas']['56'], 'aciertos': 1, 'fallos': 0, 'alPrimero': True}
-        inicio = pag.inner_text('main')
-        assert 'Dominas 7 de 9' in inicio, inicio
+        assert p54['aciertos'] == 1 and p54['fallos'] == 1 and p54['diasBien'] == 0 and p54['ultima'][:2] == '20', p54
+        assert guardado['preguntas']['56'] == {**guardado['preguntas']['56'], 'aciertos': 1, 'fallos': 0, 'diasBien': 1}
+        # Un solo día: nada está dominado todavía (más casos en probar_dias.py)
+        estados = pag.locator('[data-estado]').all_inner_texts()
+        assert estados == ['Dominas 0 de 9\n7 en camino'] * 2, estados
         revisar('6-inicio-con-avance')
 
         # El botón "atrás" del navegador

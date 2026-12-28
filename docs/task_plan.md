@@ -27,6 +27,8 @@ Lista cuando: Christian confirma que así recuerda mejor. Si no, se cambia el m�
 - [x] App en React con las 2 familias de prueba: ficha, comparar y preguntas
 - [x] Ejercicios reutilizables: "llevar a su valor" y "ubicar en una cuadrícula"
 - [x] Avance guardado por pregunta: aciertos, fallos y fecha
+- [x] "Dominada": acertada a la primera del día en 2 días distintos
+- [x] Continuar la ronda si se recarga o se cierra la app
 - [ ] Pantallas: temas, familia, ficha, ejercicio y preguntas
 - [ ] Practicar por tema o las 200
 - [ ] Mis errores, con repaso en días distintos

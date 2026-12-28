@@ -59,3 +59,20 @@ Comprobado
 Sin comprobar
 - Uso en el celular real de Christian.
 - Si el método ayuda a recordar.
+
+## 28 de diciembre de 2026, quinta parte
+Hecho
+- "Dominada" ahora significa acertada en la primera respuesta del día en al menos 2 días. El inicio muestra dominadas y "en camino".
+- Avance en versión 2, con conversión automática de la versión 1.
+- La ronda en curso de cada familia se guarda y se retoma al recargar o volver.
+- `pruebas/probar_dias.py`: simula días distintos en la hora de Lima, la ronda guardada y la conversión.
+
+Comprobado
+- Con fechas simuladas: fallar la primera del día vuelve a 0, acertar después el mismo día no suma, y dos días en Lima que son el mismo día en UTC cuentan como dos (y al revés).
+- Si la app usara UTC, la prueba falla (lo probé cambiándolo a propósito).
+- Al recargar o cerrar y volver, la ronda sigue en la misma pregunta, con la respuesta y el orden; no anota una respuesta de más.
+- La versión 1 pasa a la 2 sin perder aciertos, fallos ni fechas.
+- Las dos pruebas pasan en desarrollo y en la versión compilada, en celular y PC.
+
+Sin comprobar
+- Uso en el celular real de Christian, durante varios días.
