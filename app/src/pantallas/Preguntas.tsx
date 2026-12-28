@@ -96,12 +96,7 @@ export function Preguntas({ familia, responder, guardada, guardarRonda, irAlInic
   if (!p) return <Resultado r={r} familia={familia} empezar={empezar} todas={todas} irAlInicio={irAlInicio} />
 
   const bien = r.elegida === p.clave
-  const aviso = familia.avisos?.[p.n]
-  const titulo = bien
-    ? 'Correcto'
-    : aviso && r.elegida === 'abcd'.indexOf(aviso.alternativa)
-      ? aviso.titulo
-      : 'No es esa'
+  const titulo = bien ? 'Correcto' : 'No es esa'
   const ficha = <FichaVista ficha={familia.ficha} resaltar={familia.resaltar[p.n]} />
 
   return (

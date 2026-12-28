@@ -197,7 +197,51 @@ with sync_playwright() as p:
     print('OK empezar otra ronda reemplaza la guardada')
     ctx.close()
 
-    # ---------- 3. Conversión de la versión 1 ----------
+    # ---------- 3. Dos pestañas a la vez ----------
+    ctx = nueva()
+    a = ctx.new_page()
+    a.goto(URL)
+    a.evaluate('localStorage.clear()')
+    a.goto(URL + '#/velocidad/preguntas')
+    a.wait_for_selector(LISTO)  # la pestaña A leyó el avance vacío
+    b = ctx.new_page()
+    b.goto(URL + '#/ciclistas/preguntas')
+    b.wait_for_selector(LISTO)
+    nb1 = responder(b, True)
+    siguiente(b)
+    nb2 = responder(b, True)
+    esperar(b, f"a.preguntas['{nb2}']")
+    na = responder(a, True)  # A no recargó desde que B guardó
+    esperar(a, f"a.preguntas['{na}']")
+    g = guardado(a)
+    assert {str(nb1), str(nb2), str(na)} <= set(g['preguntas']), g['preguntas'].keys()
+    assert set(g['rondas']) == {'velocidad', 'ciclistas'}, g['rondas'].keys()
+    print('OK dos pestañas: se guardan las respuestas y rondas de ambas')
+
+    # A se pone al día sin recargar
+    a.click('#familias')
+    a.wait_for_selector('[data-estado]')
+    ciclistas = a.locator('[data-familia=ciclistas] [data-estado]').inner_text().replace('\n', ' | ')
+    assert ciclistas == 'Dominas 0 de 9 | 2 en camino', ciclistas
+    print('OK la otra pestaña muestra el avance sin recargar')
+
+    # Un cambio del que esta pestaña no recibió aviso tampoco se pierde
+    otro = {'aciertos': 7, 'fallos': 0, 'ultima': '2026-01-01T00:00:00.000Z', 'diasBien': 3}
+    a.evaluate("""o => { const g = JSON.parse(localStorage.getItem('balotario-a1-avance'));
+        g.preguntas['1'] = o; localStorage.setItem('balotario-a1-avance', JSON.stringify(g)) }""", otro)
+    a.click('[data-familia=velocidad]')
+    a.click('nav >> text=Preguntas')
+    a.wait_for_selector('#siguiente')  # sigue la ronda en la pregunta ya respondida
+    siguiente(a)
+    nc = responder(a, True)
+    esperar(a, f"a.preguntas['{nc}']?.aciertos >= 1")
+    g = guardado(a)
+    assert g['preguntas']['1'] == otro, g['preguntas'].get('1')
+    assert str(na) in g['preguntas'] and str(nb2) in g['preguntas']
+    print('OK guardar parte de lo último guardado, aunque no haya llegado el aviso')
+    ctx.close()
+
+    # ---------- 4. Conversión de la versión 1 ----------
     ctx = nueva()
     pag = ctx.new_page()
     pag.goto(URL)

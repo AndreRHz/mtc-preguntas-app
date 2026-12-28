@@ -38,7 +38,10 @@ with sync_playwright() as p:
         def revisar(n):
             pag.wait_for_load_state('networkidle')
             desborde.append((n, pag.evaluate('document.documentElement.scrollWidth - innerWidth')))
-            rotas = pag.evaluate('[...document.images].filter(i => !i.complete || !i.naturalWidth).map(i => i.src)')
+            texto = pag.inner_text('body').lower()
+            assert 'manejar' not in texto and 'norma' not in texto, ('la app es solo para el examen', n)
+            pag.wait_for_function('[...document.images].every(i => i.complete)', timeout=10000)
+            rotas = pag.evaluate('[...document.images].filter(i => !i.naturalWidth).map(i => i.src)')
             assert not rotas, ('imágenes rotas', n, rotas)
             foto(n)
 
@@ -48,7 +51,17 @@ with sync_playwright() as p:
             pag.click(f'[data-familia={fam}]')
             assert pag.url.endswith(f'#/{fam}/ficha')
             revisar(f'{fam}-1-ficha')
+            if fam == 'velocidad':
+                # Un solo valor por vía, el disco a la izquierda y sin encabezado
+                filas = pag.locator('li[data-id]')
+                assert filas.count() == 7 and 'Examen' not in pag.inner_text('main')
+                discos = [filas.nth(i).locator('.disco').all_inner_texts() for i in range(5)]
+                assert discos == [['30'], ['40'], ['60'], ['80'], ['100']], discos
+                primero = pag.evaluate("[...document.querySelector('li[data-id=cal]').children].map(e => e.className.includes('disco'))")
+                assert primero == [True, False], primero
             pag.click('text=Ya la vi, a comparar')
+            if fam == 'velocidad':
+                pag.wait_for_selector('h2:text-is("¿Qué límite le toca?")')
 
             # Comparar: prueba casillas en orden hasta ubicar todo (incluye errores).
             boton = '[data-valor]' if fam == 'velocidad' else '[data-casilla]'
@@ -81,14 +94,10 @@ with sync_playwright() as p:
                 if n in FALLAR and n not in fallos_hechos:
                     fallos_hechos.add(n)
                     mala = 0 if k else 1
-                    if fam == 'velocidad' and n == 54:
-                        mala = 0  # "30 km/h": muestra el aviso del examen
                     pag.click(f'[data-alt="{mala}"]')
                     texto = pag.inner_text('main')
-                    assert 'La familia completa' in texto and 'La volverás a ver' in texto
+                    assert 'No es esa' in texto and 'La familia completa' in texto and 'La volverás a ver' in texto
                     assert pag.locator('.bg-resaltado').count() >= 1, n
-                    if n == 54:
-                        assert '30 es lo que cumples al manejar' in texto
                     revisar(f'{fam}-4-fallo-{n}')
                 else:
                     # Responde con el teclado: la letra que se muestra junto a la clave

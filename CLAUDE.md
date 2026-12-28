@@ -7,7 +7,7 @@ Lee `docs/task_plan.md` (siguiente paso), `docs/findings.md` (decisiones) y `doc
 PWA en español para aprender las 200 preguntas del balotario A-I del MTC. Al fallar, se muestra la ficha de la familia completa con el error resaltado.
 
 ## Reglas
-- La clave de cada pregunta es la del balotario. No la cambies aunque la norma sea otra: explica la diferencia con "Examen" y "Al manejar".
+- La app es solo para el examen. Enseña la clave del balotario aunque la norma vigente sea otra, y no muestres valores "al manejar". Si la norma cambió, anótalo en `docs/findings.md` solo como referencia interna.
 - No inventes normas. Cada ficha necesita una fuente, anotada en `docs/findings.md`.
 - Las alternativas se mezclan, pero "Todas…" y "Ninguna…" van al final. Si una alternativa cita letras, no mezcles esa pregunta.
 - El simulacro no da ayudas: 40 preguntas, 40 minutos, 35 para aprobar.

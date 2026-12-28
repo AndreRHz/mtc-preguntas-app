@@ -14,7 +14,7 @@ Christian estudia con las dos familias en la app nueva (`app/`) y dice si recuer
 - [x] Recortar las 67 imágenes
 - [ ] Contrastar las 200 respuestas con el reglamento vigente
 
-Lista cuando: cada pregunta tiene familia aprobada, imagen si le toca y alerta si la norma cambió.
+Lista cuando: cada pregunta tiene familia aprobada, imagen si le toca y nota interna en `docs/findings.md` si la norma cambió.
 
 ### Fase 2. Dos familias de prueba (en curso)
 - [x] Ficha, ejercicio y 9 preguntas de "Límites de velocidad"

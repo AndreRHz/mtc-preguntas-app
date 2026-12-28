@@ -10,16 +10,12 @@ export type FilaTabla = {
   id: string
   titulo: string
   detalle?: string
-  /** Un disco por columna de `columnas`. */
-  valores?: Valor[]
-  /** Disco a la izquierda del título, en filas sin columnas. */
-  icono?: Valor
+  /** Disco a la izquierda del título. */
+  valor?: Valor
 }
 
 export type FichaTabla = {
   tipo: 'tabla'
-  /** Encabezados de las columnas de valores, como "Examen" y "Al manejar". */
-  columnas: string[]
   filas: FilaTabla[]
 }
 
@@ -57,8 +53,6 @@ export type EjercicioValores = {
   elementos: {
     texto: string
     valor: number
-    /** Se agrega al acertar, como "Al manejar, hoy es 30." */
-    nota?: string
     /** Pista al fallar. Sin ella se dice si es más alto o más bajo. */
     pista?: string
   }[]
@@ -96,6 +90,4 @@ export type Familia = {
   explicaciones: Record<number, string>
   /** Filas o celdas de la ficha que se resaltan en cada pregunta. */
   resaltar: Record<number, string[]>
-  /** Título especial si se elige cierta alternativa equivocada (letra del balotario). */
-  avisos?: Record<number, { alternativa: 'a' | 'b' | 'c' | 'd'; titulo: string }>
 }

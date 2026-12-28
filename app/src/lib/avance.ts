@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 /** Lo que se guarda de cada pregunta. */
 export type AvancePregunta = {
@@ -84,11 +84,15 @@ export function leerAvance(): Avance {
   }
 }
 
+/** Si el último intento de guardar falló, lo guardado está desactualizado. */
+let guardadoAlDia = true
+
 function guardar(a: Avance) {
   try {
     localStorage.setItem(CLAVE, JSON.stringify(a))
+    guardadoAlDia = true
   } catch {
-    // Sin espacio o en modo privado: la app sigue, sin guardar.
+    guardadoAlDia = false // Sin espacio o en modo privado: la app sigue, sin guardar.
   }
 }
 
@@ -106,13 +110,27 @@ export function anotar(p: AvancePregunta | undefined, bien: boolean, ahora = new
 
 export function useAvance() {
   const [avance, setAvance] = useState(leerAvance)
+  const memoria = useRef(avance)
 
+  // Cada cambio parte de lo último guardado, no de lo que esta pestaña leyó al
+  // abrirse: así una pestaña no borra lo que guardó otra.
   const cambiar = useCallback((f: (a: Avance) => Avance) => {
-    setAvance((antes) => {
-      const despues = f(antes)
-      guardar(despues)
-      return despues
-    })
+    const base = guardadoAlDia ? leerAvance() : memoria.current
+    const despues = f(base)
+    guardar(despues)
+    memoria.current = despues
+    setAvance(despues)
+  }, [])
+
+  // Si otra pestaña guarda, esta se pone al día.
+  useEffect(() => {
+    const alCambiar = (e: StorageEvent) => {
+      if (e.key !== CLAVE && e.key !== null) return
+      memoria.current = leerAvance()
+      setAvance(memoria.current)
+    }
+    addEventListener('storage', alCambiar)
+    return () => removeEventListener('storage', alCambiar)
   }, [])
 
   const responder = useCallback(

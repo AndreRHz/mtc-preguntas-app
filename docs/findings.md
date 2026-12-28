@@ -5,6 +5,7 @@
 |---|---|
 | PWA y no app solo Android | Funciona en Android, iPhone y PC, y se publica sin tienda |
 | Sin login ni servidor | No hace falta: el avance se guarda en el dispositivo |
+| Solo para el examen (28 de diciembre de 2026) | Se enseña un valor: la clave del balotario. Antes se mostraba también "Al manejar"; se quitó de toda la app |
 | Enseñar por familias | Las opciones revisadas suelen mostrar solo la correcta; es el diferencial del proyecto |
 | Empezar con dos familias | Probar el método antes de escribir todas las fichas |
 | Stack propuesto: React, TypeScript, Vite, Tailwind, shadcn/ui | Preguntas en un JSON, sin base de datos |
@@ -24,6 +25,8 @@
 - Dominada: `diasBien` de 2 o más. En camino: 1. El inicio muestra "Dominas X de 9" y "Y en camino".
 - Conversión de la versión 1: se conservan aciertos, fallos y fecha. La v1 no sabía en cuántos días se acertó, así que `alPrimero` pasa a 1 día y lo demás a 0. Se guarda convertido al abrir la app.
 - `rondas`: la ronda sin terminar de cada familia (preguntas pendientes, resueltas, falladas, orden de las alternativas y respuesta elegida). Se retoma al recargar o volver a la familia, con el aviso "Sigues la ronda que dejaste" y la opción "Empezar de nuevo". Se borra al terminarla o al empezar otra.
+- Varias pestañas: cada cambio parte de lo último guardado en el dispositivo, no de lo que la pestaña leyó al abrirse. Si otra pestaña guarda, esta se pone al día sola (evento `storage`). Si guardar falla (sin espacio), se sigue con lo que hay en memoria.
+- Dos pestañas con la misma familia comparten una sola ronda guardada: queda la última que respondió.
 - El avance del prototipo no se traslada: estaba en otra dirección y con otro formato.
 
 ## Orden de las alternativas
@@ -43,10 +46,10 @@
 - El dibujo basta, sin mirar el código. Sin líneas: zona. Con líneas: te acercas a un cruce. Con flecha: el cruce está ahí.
 - Estas señales son verde limón, no amarillas. Las escolares tienen forma de casa.
 
-## Normas que cambiaron
+## Normas que cambiaron (referencia interna, no se muestra en la app)
 - D.S. 025-2021-MTC: 30 km/h en calles y jirones, 50 km/h en avenidas. El balotario marca 40 (pregunta 54) y 60 (pregunta 55), y el simulador oficial del MTC también (lo comprobó Christian el 28 de diciembre de 2026).
-- Regla de la app: enseñar dos valores, "Examen" (40 y 60) y "Al manejar" (30 y 50). Los ejercicios y preguntas usan los del examen.
 - Fuente: https://www.gob.pe/26617-nuevos-limites-de-velocidad-en-zonas-urbanas-a-nivel-nacional
+- La app enseña solo los valores del examen: escolar 30, calles y jirones 40, avenidas 60, vías expresas 80, carretera 100.
 
 ## Sobre el examen
 - 40 preguntas, 40 minutos, 35 correctas. Fuente: https://sierdgtt.mtc.gob.pe/

@@ -76,3 +76,17 @@ Comprobado
 
 Sin comprobar
 - Uso en el celular real de Christian, durante varios días.
+
+## 28 de diciembre de 2026, sexta parte
+Hecho
+- La app es solo para el examen: se quitó "Al manejar" de la ficha, el ejercicio, las explicaciones y el aviso de la 54. Cada vía tiene un solo valor, con el disco a la izquierda y sin encabezado.
+- El ejercicio pregunta "¿Qué límite le toca?". La portada muestra 30, 60 y 80 (antes 50, que era el valor al manejar).
+- Con la app abierta en dos pestañas, una ya no borra el avance de la otra.
+- Pruebas actualizadas y prueba nueva de dos pestañas.
+
+Comprobado
+- Ninguna pantalla dice "manejar" ni "norma", en celular y PC.
+- Dos pestañas a la vez: se guardan las respuestas y rondas de ambas, y una ve el avance de la otra sin recargar.
+- Un cambio guardado del que la pestaña aún no recibió aviso no se pierde. Con la forma anterior de guardar, la prueba falla (lo probé a propósito).
+- El formato del avance no cambió (sigue en la versión 2).
+- Las dos pruebas pasan en desarrollo y en la versión compilada.

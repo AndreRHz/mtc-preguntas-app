@@ -12,37 +12,18 @@ export function FichaVista({ ficha, resaltar = [] }: { ficha: Ficha; resaltar?: 
   )
 }
 
-const fila = 'flex items-center gap-4 border-t px-2.5 py-2.5 max-[520px]:gap-3 max-[520px]:px-1.5'
-const conValores = 'gap-[clamp(14px,5vw,40px)] max-[520px]:gap-[clamp(14px,5vw,40px)]'
-const columna = 'w-[58px] flex-none text-center'
+const fila = 'flex items-center gap-4 border-t px-2.5 py-2.5 first:border-t-0 max-[520px]:gap-3 max-[520px]:px-1.5'
 
 function Tabla({ ficha, resaltar }: { ficha: FichaTabla; resaltar: string[] }) {
   return (
     <ul className="m-0 list-none p-0">
-      <li className={cn(fila, conValores, 'items-end border-0 pt-0 pb-1.5 text-[15px] leading-tight')}>
-        <div className="flex-1" />
-        {ficha.columnas.map((c) => (
-          <b key={c} className={columna}>
-            {c}
-          </b>
-        ))}
-      </li>
       {ficha.filas.map((f) => (
-        <li
-          key={f.id}
-          data-id={f.id}
-          className={cn(fila, f.valores && conValores, resaltar.includes(f.id) && 'bg-resaltado')}
-        >
-          {f.icono !== undefined && <Disco valor={f.icono} tam={62} />}
+        <li key={f.id} data-id={f.id} className={cn(fila, resaltar.includes(f.id) && 'bg-resaltado')}>
+          {f.valor !== undefined && <Disco valor={f.valor} tam={62} />}
           <div className="flex-1">
             <h3>{f.titulo}</h3>
             {f.detalle && <p className="text-[15px] text-muted-foreground">{f.detalle}</p>}
           </div>
-          {f.valores?.map((v, i) => (
-            <span key={i} className={columna}>
-              <Disco valor={v} tam={58} />
-            </span>
-          ))}
         </li>
       ))}
     </ul>

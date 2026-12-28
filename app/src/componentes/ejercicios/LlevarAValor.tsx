@@ -18,7 +18,7 @@ export function LlevarAValor({ ejercicio: e, alTerminar, irAPreguntas }: Props) 
     const el = e.elementos[actual]
     if (el.valor === v) {
       const cola = s.cola.slice(1)
-      setS({ ...s, cola, hechos: [...s.hechos, actual], mensaje: `${el.texto}: ${v}. Correcto.${el.nota ? ` ${el.nota}` : ''}` })
+      setS({ ...s, cola, hechos: [...s.hechos, actual], mensaje: `${el.texto}: ${v}. Correcto.` })
       if (!cola.length) alTerminar()
     } else {
       const pista = el.pista ?? (el.valor < v ? 'Es más bajo.' : 'Es más alto.')
