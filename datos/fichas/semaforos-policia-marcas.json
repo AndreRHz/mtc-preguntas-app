@@ -1,0 +1,715 @@
+{
+  "tema": "Semáforos, policía y marcas en la vía",
+  "fuente": "Balotario A-I; Reglamento Nacional de Tránsito, TUO D.S. 016-2009-MTC (arts. 2, 38, 49, 57 y 58); Manual de Dispositivos de Control de Tránsito Automotor, R.D. 26-2024-MTC/18 (capítulo 3)",
+  "familias": [
+    {
+      "id": "semaforo",
+      "nombre": "Semáforo",
+      "portada": [
+        "luz-roja",
+        "luz-ambar-intermitente",
+        "flecha-roja-con-verde"
+      ],
+      "intro": "Mira tres cosas: el color, si es flecha y si parpadea.",
+      "recordar": "rojo que parpadea es PARE; ámbar que parpadea, baja la velocidad y sigue. La flecha manda solo en su dirección.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "fij",
+            "titulo": "Luz fija",
+            "idea": "Rojo es detención, ámbar es prevención y verde es paso.",
+            "senales": [
+              {
+                "id": "luz-roja",
+                "ilus": "luz-roja",
+                "dibujo": "Roja",
+                "significa": "Detente antes de la línea"
+              },
+              {
+                "id": "luz-ambar",
+                "ilus": "luz-ambar",
+                "dibujo": "Ámbar o amarilla",
+                "significa": "Detente antes del cruce, si puedes hacerlo",
+                "ojo": "Si ya no alcanzas a frenar, cruza y despeja. No es una orden de acelerar"
+              },
+              {
+                "id": "luz-verde",
+                "ilus": "luz-verde",
+                "dibujo": "Verde",
+                "significa": "Puedes pasar"
+              }
+            ]
+          },
+          {
+            "id": "par",
+            "titulo": "Luz intermitente",
+            "idea": "Es la que parpadea.",
+            "senales": [
+              {
+                "id": "luz-roja-intermitente",
+                "ilus": "luz-roja-intermitente",
+                "dibujo": "Roja que parpadea",
+                "significa": "Igual que una señal de PARE",
+                "ojo": "No hace falta que haya un policía. No es CEDA EL PASO"
+              },
+              {
+                "id": "luz-ambar-intermitente",
+                "ilus": "luz-ambar-intermitente",
+                "dibujo": "Ámbar que parpadea",
+                "significa": "Tienes preferencia: reduce la velocidad y sigue con precaución"
+              }
+            ]
+          },
+          {
+            "id": "fle",
+            "titulo": "Flecha",
+            "idea": "Vale solo para su dirección y para el carril que controla.",
+            "senales": [
+              {
+                "id": "flecha-verde",
+                "ilus": "flecha-verde",
+                "dibujo": "Flecha verde",
+                "significa": "Sigue con precaución, solo hacia donde apunta"
+              },
+              {
+                "id": "flecha-roja-con-verde",
+                "ilus": "flecha-roja-con-verde",
+                "dibujo": "Círculo verde y flecha roja a la izquierda",
+                "significa": "Avanza, pero no gires a la izquierda",
+                "ojo": "El verde no anula la flecha roja"
+              }
+            ]
+          },
+          {
+            "id": "def",
+            "titulo": "¿Qué son los semáforos?",
+            "idea": "Dispositivos que regulan a todos con luces: vehículos motorizados, no motorizados y peatones.",
+            "senales": []
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué haces?",
+        "fin": "Ya lees todas las luces",
+        "elementos": [
+          {
+            "ilus": "luz-ambar",
+            "correcta": "Detenerte, si puedes",
+            "opciones": [
+              "Detenerte, si puedes",
+              "Acelerar",
+              "Bajar la velocidad y seguir",
+              "Detenerte siempre"
+            ],
+            "pista": "Es fija. Piensa si alcanzas a frenar."
+          },
+          {
+            "ilus": "luz-roja-intermitente",
+            "correcta": "Lo mismo que en un PARE",
+            "opciones": [
+              "Lo mismo que en un PARE",
+              "Lo mismo que en CEDA EL PASO",
+              "Esperar la luz verde",
+              "Bajar la velocidad y seguir"
+            ],
+            "pista": "Parpadea: no tienes que esperar el verde, pero sí parar."
+          },
+          {
+            "ilus": "luz-ambar-intermitente",
+            "correcta": "Bajar la velocidad y seguir",
+            "opciones": [
+              "Bajar la velocidad y seguir",
+              "Lo mismo que en un PARE",
+              "Detenerte y esperar el verde",
+              "Seguir sin bajar la velocidad"
+            ],
+            "pista": "Es ámbar y parpadea: tienes preferencia, con cuidado."
+          },
+          {
+            "ilus": "flecha-verde",
+            "correcta": "Seguir solo hacia la flecha",
+            "opciones": [
+              "Seguir solo hacia la flecha",
+              "Seguir en cualquier sentido",
+              "Esperar la luz circular",
+              "No ir hacia la flecha"
+            ],
+            "pista": "La flecha manda en su dirección."
+          },
+          {
+            "ilus": "flecha-roja-con-verde",
+            "correcta": "Avanzar, sin girar a la izquierda",
+            "opciones": [
+              "Avanzar, sin girar a la izquierda",
+              "Avanzar en cualquier sentido",
+              "Girar solo a la izquierda",
+              "Detenerte siempre"
+            ],
+            "pista": "Mira el color de la flecha y hacia dónde apunta."
+          },
+          {
+            "ilus": "luz-roja",
+            "correcta": "Detenerte hasta el verde",
+            "opciones": [
+              "Detenerte hasta el verde",
+              "Lo mismo que en un PARE",
+              "Bajar la velocidad y seguir",
+              "Detenerte, si puedes"
+            ],
+            "pista": "Es fija, no parpadea."
+          }
+        ]
+      },
+      "explicaciones": {
+        "6": "El ámbar no es solo \"deténgase\": paras si tu velocidad y ubicación lo permiten; si no, cruzas y despejas.",
+        "7": "Rojo, detención; ámbar, prevención; verde, paso. Ninguno significa ir rápido.",
+        "8": "La flecha verde da paso solo en su dirección y desde el carril que controla.",
+        "10": "El círculo verde te deja avanzar, pero la flecha roja prohíbe ir a la izquierda.",
+        "11": "Ámbar que parpadea: tienes preferencia, pero reduces la velocidad. La roja que parpadea es PARE, no CEDA EL PASO.",
+        "12": "Sí: la roja que parpadea equivale a PARE, haya o no un policía.",
+        "184": "Regulan a todos: motorizados, no motorizados y peatones. Descarta las que dicen \"únicamente\" o \"único fin\"."
+      },
+      "resaltar": {
+        "6": [
+          "luz-ambar"
+        ],
+        "7": [
+          "fij"
+        ],
+        "8": [
+          "flecha-verde"
+        ],
+        "10": [
+          "flecha-roja-con-verde"
+        ],
+        "11": [
+          "luz-ambar-intermitente",
+          "luz-roja-intermitente"
+        ],
+        "12": [
+          "luz-roja-intermitente"
+        ],
+        "184": [
+          "def"
+        ]
+      }
+    },
+    {
+      "id": "policia",
+      "nombre": "Policía y dispositivos de control",
+      "portada": [
+        "policia-en-el-cruce"
+      ],
+      "intro": "Si hay un policía de tránsito, manda su indicación, aunque el semáforo diga otra cosa.",
+      "recordar": "primero el policía, luego el semáforo y después las demás señales. Si le ves el pecho o la espalda, detente.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "ord",
+            "titulo": "¿A quién obedeces primero?",
+            "idea": "De mayor a menor prioridad.",
+            "senales": [
+              {
+                "id": "pol",
+                "dibujo": "1. Primero",
+                "significa": "Policía Nacional asignada al tránsito"
+              },
+              {
+                "id": "sem",
+                "dibujo": "2. Después",
+                "significa": "Semáforo"
+              },
+              {
+                "id": "dem",
+                "dibujo": "3. Al final",
+                "significa": "Demás señales y marcas"
+              }
+            ]
+          },
+          {
+            "id": "pos",
+            "titulo": "La posición del policía",
+            "idea": "Fíjate en qué lado de su cuerpo ves.",
+            "senales": [
+              {
+                "id": "policia-en-el-cruce",
+                "ilus": "policia-en-el-cruce",
+                "dibujo": "Autos rojos: lo ven de frente o de espaldas. Autos verdes: lo ven de perfil",
+                "significa": "De frente o de espaldas, detente; de perfil, continúa",
+                "ojo": "De espaldas también es detenerse"
+              }
+            ]
+          },
+          {
+            "id": "tod",
+            "titulo": "¿Quiénes deben obedecer?",
+            "idea": "Todos los usuarios de la vía: conductores y peatones. Obedecen los dispositivos de control, las instrucciones de la Policía de Tránsito y las leyes.",
+            "senales": []
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué corresponde?",
+        "fin": "Ya sabes quién manda",
+        "elementos": [
+          {
+            "texto": "Semáforo en rojo y el policía te indica seguir",
+            "correcta": "Continuar",
+            "opciones": [
+              "Continuar",
+              "Esperar el verde",
+              "Quedarte prevenido"
+            ],
+            "pista": "¿Quién está primero en la lista?"
+          },
+          {
+            "texto": "Semáforo en verde y ves al policía de espaldas",
+            "correcta": "Detenerte",
+            "opciones": [
+              "Detenerte",
+              "Continuar",
+              "Seguir por la izquierda"
+            ],
+            "pista": "El policía va antes que el semáforo, y de espaldas es alto."
+          },
+          {
+            "texto": "Ves al policía de frente",
+            "correcta": "Detenerte",
+            "opciones": [
+              "Detenerte",
+              "Continuar",
+              "Seguir por la izquierda"
+            ],
+            "pista": "Le ves el pecho."
+          },
+          {
+            "texto": "Ves al policía de perfil",
+            "correcta": "Continuar",
+            "opciones": [
+              "Continuar",
+              "Detenerte",
+              "Esperar el verde"
+            ],
+            "pista": "No le ves ni el pecho ni la espalda."
+          },
+          {
+            "texto": "Hay dispositivos de control y ningún policía",
+            "correcta": "Obedecen conductores y peatones",
+            "opciones": [
+              "Obedecen conductores y peatones",
+              "Obedecen solo los conductores",
+              "Obedecen solo los peatones"
+            ],
+            "pista": "Son para todos los usuarios de la vía."
+          }
+        ]
+      },
+      "explicaciones": {
+        "2": "Conductores y peatones obedecen los dispositivos, salvo que el policía de tránsito indique lo contrario.",
+        "16": "La indicación del policía está por encima del semáforo: si te dice que sigas, continúas aunque esté en rojo.",
+        "53": "De frente o de espaldas es una orden de detenerse para quien lo ve así.",
+        "158": "La obligación es general: abarca a todos los usuarios de la vía pública, y lo que se respeta son los dispositivos de control."
+      },
+      "resaltar": {
+        "2": [
+          "tod"
+        ],
+        "16": [
+          "pol"
+        ],
+        "53": [
+          "policia-en-el-cruce"
+        ],
+        "158": [
+          "tod"
+        ]
+      }
+    },
+    {
+      "id": "lineas",
+      "nombre": "Líneas amarillas y blancas",
+      "portada": [
+        "amarilla-continua",
+        "mixta-discontinua-de-tu-lado",
+        "blanca-discontinua"
+      ],
+      "intro": "El color dice hacia dónde van los del otro lado. El trazo dice si puedes cruzar. Tú eres el auto azul.",
+      "recordar": "amarilla, los otros vienen de frente; blanca, van contigo. Discontinua, puedes cruzar si es seguro; continua, no. Si hay dos, mira la que está de tu lado.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "col",
+            "titulo": "Color",
+            "idea": "Amarillo separa sentidos opuestos. Blanco separa carriles del mismo sentido.",
+            "senales": []
+          },
+          {
+            "id": "ama",
+            "titulo": "Líneas amarillas del centro",
+            "idea": "Los autos del otro lado vienen hacia ti.",
+            "senales": [
+              {
+                "id": "amarilla-discontinua",
+                "ilus": "amarilla-discontinua",
+                "dibujo": "Discontinua",
+                "significa": "Puedes cruzar para adelantar, si es seguro"
+              },
+              {
+                "id": "amarilla-continua",
+                "ilus": "amarilla-continua",
+                "dibujo": "Continua",
+                "significa": "No puedes cruzar"
+              },
+              {
+                "id": "mixta-discontinua-de-tu-lado",
+                "ilus": "mixta-discontinua-de-tu-lado",
+                "dibujo": "Doble: la de tu lado es discontinua",
+                "significa": "Tú puedes adelantar",
+                "ojo": "El que viene de frente no puede"
+              },
+              {
+                "id": "mixta-continua-de-tu-lado",
+                "ilus": "mixta-continua-de-tu-lado",
+                "dibujo": "Doble: la de tu lado es continua",
+                "significa": "Tú no puedes adelantar",
+                "ojo": "No importa que la otra sea discontinua"
+              },
+              {
+                "id": "inicio-no-adelantar",
+                "ilus": "inicio-no-adelantar",
+                "dibujo": "La discontinua pasa a doble continua",
+                "significa": "Ahí empieza la zona de no adelantar"
+              }
+            ]
+          },
+          {
+            "id": "bla",
+            "titulo": "Líneas blancas",
+            "idea": "Los autos del otro lado van en tu mismo sentido.",
+            "senales": [
+              {
+                "id": "blanca-discontinua",
+                "ilus": "blanca-discontinua",
+                "dibujo": "Discontinua",
+                "significa": "Puedes cambiar de carril, si es seguro"
+              },
+              {
+                "id": "blanca-continua",
+                "ilus": "blanca-continua",
+                "dibujo": "Continua",
+                "significa": "Prohibido cruzarla, con algunas excepciones",
+                "ojo": "No es \"sin excepciones\""
+              },
+              {
+                "id": "borde-de-calzada",
+                "ilus": "borde-de-calzada",
+                "dibujo": "Continua entre el carril derecho y la berma",
+                "significa": "No la cruces, salvo una emergencia"
+              }
+            ]
+          },
+          {
+            "id": "eje",
+            "titulo": "El caso del balotario",
+            "idea": "El auto rojo va hacia la izquierda de la imagen.",
+            "senales": [
+              {
+                "id": "99",
+                "img": 99,
+                "dibujo": "La línea del lado del auto rojo es continua",
+                "significa": "El rojo no puede adelantar al azul",
+                "ojo": "No depende de que venga alguien"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Puede cruzar el auto azul?",
+        "fin": "Ya lees las líneas",
+        "elementos": [
+          {
+            "ilus": "amarilla-discontinua",
+            "correcta": "Sí, para adelantar si es seguro",
+            "opciones": [
+              "Sí, para adelantar si es seguro",
+              "No",
+              "Solo en una emergencia"
+            ],
+            "pista": "Mira si la línea está cortada."
+          },
+          {
+            "ilus": "amarilla-continua",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí, para adelantar si es seguro",
+              "Solo en una emergencia"
+            ],
+            "pista": "La línea no tiene cortes."
+          },
+          {
+            "ilus": "mixta-discontinua-de-tu-lado",
+            "correcta": "Sí, para adelantar si es seguro",
+            "opciones": [
+              "Sí, para adelantar si es seguro",
+              "No",
+              "Solo en una emergencia"
+            ],
+            "pista": "Mira solo la línea más cercana al auto azul."
+          },
+          {
+            "ilus": "mixta-continua-de-tu-lado",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí, para adelantar si es seguro",
+              "Solo en una emergencia"
+            ],
+            "pista": "Mira solo la línea más cercana al auto azul."
+          },
+          {
+            "ilus": "borde-de-calzada",
+            "correcta": "A la berma, solo en una emergencia",
+            "opciones": [
+              "A la berma, solo en una emergencia",
+              "A la berma, si hay congestión",
+              "A la berma, cuando quiera"
+            ],
+            "pista": "Es la línea blanca que separa el carril de la berma."
+          },
+          {
+            "ilus": "blanca-discontinua",
+            "correcta": "Sí, para cambiar de carril si es seguro",
+            "opciones": [
+              "Sí, para cambiar de carril si es seguro",
+              "No",
+              "Solo en una emergencia"
+            ],
+            "pista": "Es blanca y está cortada."
+          },
+          {
+            "ilus": "blanca-continua",
+            "correcta": "No, con algunas excepciones",
+            "opciones": [
+              "No, con algunas excepciones",
+              "Sí, porque no es amarilla",
+              "No, sin ninguna excepción"
+            ],
+            "pista": "El color no da permiso: mira el trazo."
+          }
+        ]
+      },
+      "explicaciones": {
+        "5": "Amarilla y discontinua: puedes pasar al otro carril para adelantar, si es seguro.",
+        "51": "Con dos líneas, vale la de tu lado: continua, no adelantas; discontinua, puedes.",
+        "72": "Amarillo para sentidos opuestos; blanco para carriles del mismo sentido.",
+        "84": "La blanca continua no se cruza, pero hay algunas excepciones. Desconfía de \"no hay excepciones\".",
+        "92": "Continua: no se cruza. Las que separan el mismo sentido son blancas, no amarillas.",
+        "97": "Es el borde de la calzada: solo la cruzas en una emergencia, no por congestión.",
+        "99": "La línea del lado del auto rojo es continua: no puede adelantar, venga o no alguien.",
+        "200": "La línea continua marca dónde empieza la zona de no adelantar. El dibujo del balotario solo muestra la parte discontinua."
+      },
+      "resaltar": {
+        "5": [
+          "amarilla-discontinua"
+        ],
+        "51": [
+          "mixta-discontinua-de-tu-lado",
+          "mixta-continua-de-tu-lado"
+        ],
+        "72": [
+          "col"
+        ],
+        "84": [
+          "blanca-continua"
+        ],
+        "92": [
+          "amarilla-continua"
+        ],
+        "97": [
+          "borde-de-calzada"
+        ],
+        "99": [
+          "99"
+        ],
+        "200": [
+          "inicio-no-adelantar"
+        ]
+      }
+    },
+    {
+      "id": "marcas",
+      "nombre": "Otras marcas en el pavimento",
+      "portada": [
+        "linea-de-pare",
+        199,
+        "flechas-inclinadas"
+      ],
+      "intro": "Las marcas del pavimento son la señalización horizontal: reglamentan, advierten y guían.",
+      "recordar": "línea blanca que cruza tu carril, para ahí; malla amarilla, no te detengas dentro; flechas inclinadas, cámbiate de carril; azul, movilidad reducida.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "fun",
+            "titulo": "¿Para qué sirven?",
+            "idea": "Son señalización horizontal. Reglamentan la circulación, y también advierten y guían. No están para reemplazar a las señales verticales.",
+            "senales": []
+          },
+          {
+            "id": "par",
+            "titulo": "En la intersección",
+            "idea": "Dónde parar y dónde no.",
+            "senales": [
+              {
+                "id": "linea-de-pare",
+                "ilus": "linea-de-pare",
+                "dibujo": "Línea blanca que cruza tu carril",
+                "significa": "Línea de pare o de parada: detente antes de ella",
+                "ojo": "Es transversal: va de lado a lado"
+              },
+              {
+                "id": "199",
+                "img": 199,
+                "dibujo": "Malla amarilla en el cruce",
+                "significa": "No puedes detenerte dentro de la intersección",
+                "ojo": "Es la marca de la señal R-53"
+              },
+              {
+                "id": "linea-canalizadora",
+                "ilus": "linea-canalizadora",
+                "dibujo": "Líneas que forman una isla pintada",
+                "significa": "Líneas canalizadoras: ordenan el paso en una intersección"
+              }
+            ]
+          },
+          {
+            "id": "car",
+            "titulo": "En tu carril",
+            "idea": "Qué te piden o te informan.",
+            "senales": [
+              {
+                "id": "flechas-inclinadas",
+                "ilus": "flechas-inclinadas",
+                "dibujo": "Flechas blancas inclinadas",
+                "significa": "Tu carril se acaba: cámbiate al izquierdo con precaución",
+                "ojo": "No sigas por tu carril"
+              },
+              {
+                "id": "estacionamiento-azul",
+                "ilus": "estacionamiento-azul",
+                "dibujo": "Marca azul",
+                "significa": "Complementa a las señales informativas: estacionamiento para personas con movilidad reducida"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué indica esta marca?",
+        "fin": "Ya reconoces las marcas",
+        "elementos": [
+          {
+            "ilus": "linea-de-pare",
+            "correcta": "Hasta aquí puedes llegar: detente",
+            "opciones": [
+              "Hasta aquí puedes llegar: detente",
+              "Borde de la calzada",
+              "Zona para estacionar",
+              "Subida de pasajeros"
+            ],
+            "pista": "Cruza el carril justo antes de la intersección."
+          },
+          {
+            "img": 199,
+            "correcta": "No detenerse dentro",
+            "opciones": [
+              "No detenerse dentro",
+              "Trabajos en la vía",
+              "Refugio para peatones",
+              "Detenerse solo aquí"
+            ],
+            "pista": "Está en medio del cruce."
+          },
+          {
+            "ilus": "linea-canalizadora",
+            "correcta": "Isla que ordena el paso",
+            "opciones": [
+              "Isla que ordena el paso",
+              "Zona para estacionar",
+              "Refugio para peatones",
+              "No detenerse dentro"
+            ],
+            "pista": "Los autos pasan por los lados."
+          },
+          {
+            "ilus": "flechas-inclinadas",
+            "correcta": "Cambiarse al carril izquierdo",
+            "opciones": [
+              "Cambiarse al carril izquierdo",
+              "Seguir por el mismo carril",
+              "Girar en la próxima calle",
+              "Detenerse"
+            ],
+            "pista": "Mira cómo se cierra la vía a la derecha."
+          },
+          {
+            "ilus": "estacionamiento-azul",
+            "correcta": "Estacionamiento para movilidad reducida",
+            "opciones": [
+              "Estacionamiento para movilidad reducida",
+              "Hospital",
+              "Zona de carga y descarga",
+              "No detenerse dentro"
+            ],
+            "pista": "Fíjate en la silla de ruedas."
+          }
+        ]
+      },
+      "explicaciones": {
+        "49": "Es transversal, está antes de la intersección y marca el límite para detenerte.",
+        "90": "Las marcas reglamentan, advierten y guían. No son un reemplazo de las señales verticales.",
+        "91": "Azul: complementa a las señales informativas, que también suelen ser azules.",
+        "93": "Las flechas inclinadas avisan que el carril derecho se acaba: cámbiate al izquierdo con precaución.",
+        "179": "Lo pintado en el pavimento es señalización horizontal, y sirve para reglamentar la circulación.",
+        "183": "Transversal y para detener el vehículo por completo: línea de pare. La de carril y la de borde van a lo largo.",
+        "198": "Son líneas, y forman islas para ordenar el paso en una intersección.",
+        "199": "La malla amarilla prohíbe detenerse dentro del cruce."
+      },
+      "resaltar": {
+        "49": [
+          "linea-de-pare"
+        ],
+        "90": [
+          "fun"
+        ],
+        "91": [
+          "estacionamiento-azul"
+        ],
+        "93": [
+          "flechas-inclinadas"
+        ],
+        "179": [
+          "fun"
+        ],
+        "183": [
+          "linea-de-pare"
+        ],
+        "198": [
+          "linea-canalizadora"
+        ],
+        "199": [
+          "199"
+        ]
+      }
+    }
+  ]
+}

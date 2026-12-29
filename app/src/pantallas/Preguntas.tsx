@@ -98,7 +98,12 @@ export function Preguntas({ familia, responder, avance, guardada, guardarRonda, 
   })
 
   if (!p) return (
-      <Resultado r={r} familia={familia} cuenta={contar(avance, todas)} empezar={empezar} todas={todas} irAlInicio={irAlInicio} />
+      <Resultado
+        r={r}
+        familia={familia}
+        cuenta={contar(avance, todas)}
+        practica={r.malas.filter((m) => (avance[m]?.diasBien ?? 0) > 0)}
+        empezar={empezar} todas={todas} irAlInicio={irAlInicio} />
     )
 
   const bien = r.elegida === p.clave
@@ -183,13 +188,20 @@ type PropsResultado = {
   familia: Familia
   /** Estado de las preguntas de la familia, ya con esta ronda. */
   cuenta: Cuenta
+  /**
+   * Falladas que siguen con días a favor: hoy ya se habían acertado a la primera,
+   * así que el fallo fue práctica y su avance se mantiene.
+   */
+  practica: number[]
   todas: number[]
   empezar: (lista: number[]) => void
   irAlInicio: () => void
 }
 
-function Resultado({ r, familia, cuenta, todas, empezar, irAlInicio }: PropsResultado) {
+function Resultado({ r, familia, cuenta, practica, todas, empezar, irAlInicio }: PropsResultado) {
   const aLaPrimera = r.total - r.malas.length
+  const varias = r.malas.length > 1
+  const mezcla = practica.length > 0 && practica.length < r.malas.length
   return (
     <>
       <h2>
@@ -200,9 +212,15 @@ function Resultado({ r, familia, cuenta, todas, empezar, irAlInicio }: PropsResu
       {r.malas.length ? (
         <>
           <p data-explica>
-            {r.malas.length > 1 ? 'Estas te costaron. Hoy ya no cuentan' : 'Esta te costó. Hoy ya no cuenta'}, aunque{' '}
-            {r.malas.length > 1 ? 'las aciertes' : 'la aciertes'} al repetir: mañana debes{' '}
-            {r.malas.length > 1 ? 'acertarlas' : 'acertarla'} a la primera.
+            {mezcla
+              ? 'Estas te costaron. Las que dicen "Fue práctica" ya las habías acertado hoy a la primera: su avance se mantiene. Las demás hoy ya no cuentan: mañana debes acertarlas a la primera.'
+              : practica.length
+                ? varias
+                  ? 'Hoy ya las habías acertado a la primera: estos fallos fueron práctica y su avance se mantiene.'
+                  : 'Hoy ya la habías acertado a la primera: este fallo fue práctica y su avance se mantiene.'
+                : varias
+                  ? 'Estas te costaron. Hoy ya no cuentan, aunque las aciertes al repetir: mañana debes acertarlas a la primera.'
+                  : 'Esta te costó. Hoy ya no cuenta, aunque la aciertes al repetir: mañana debes acertarla a la primera.'}
           </p>
           <div className="grid gap-4">
             {r.malas.map((n) => {
@@ -211,6 +229,12 @@ function Resultado({ r, familia, cuenta, todas, empezar, irAlInicio }: PropsResu
                 <div key={n} className="flex items-center gap-4 rounded-[10px] bg-card px-4 py-3.5">
                   {p.img && <img src={imagen(n)} alt="" className="h-16 w-auto flex-none" />}
                   <p>
+                    {mezcla && practica.includes(n) && (
+                      <>
+                        <b data-practica>Fue práctica: su avance se mantiene.</b>
+                        <br />
+                      </>
+                    )}
                     {!p.img && (
                       <>
                         <b>{p.texto}</b>

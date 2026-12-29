@@ -11,6 +11,10 @@
 | Ejercicio "elegir" | Opciones siempre mezcladas (en el JSON la correcta va primera). Al fallar: pista, otro intento y el elemento vuelve al final, mezclado otra vez. Termina cuando cada uno se acierta al primer intento |
 | Imágenes anchas encima del texto | Si la imagen es 1,4 veces más ancha que alta (hoy la 32, 141 y 197), va a lo ancho; si no, pequeña a la izquierda. Se decide por la proporción, no por el número |
 | Inicio por tema | Con 12 familias, filas compactas agrupadas por tema y el avance de cada tema |
+| Una sola carga para todos los JSON (`familias/fichas.ts`) | Un tema nuevo es una línea: importar su JSON y sumarlo en `ARCHIVOS`. `validar_fichas.py` avisa si un JSON de `datos/fichas/` no está ahí |
+| Dibujos propios ("ilus") en `datos/ilustraciones/<nombre>.svg` | Para lo que el balotario no dibuja o dibuja mal (luces, líneas). Van en señales, elementos del ejercicio y portada (un número es una imagen; un texto, un dibujo). Vite los toma de `datos/` al compilar, sin script de copia. Traen su propio fondo, así que se ven igual en claro y oscuro |
+| Dibujos a 128 px en la ficha | En las líneas hay que distinguir de qué lado está cada una. La prueba exige 120 px o más |
+| Grupos sin señales | Solo título e idea, sin cuadrícula vacía. Se resaltan igual que los demás |
 | Enseñar por familias | Las opciones revisadas suelen mostrar solo la correcta; es el diferencial del proyecto |
 | Empezar con dos familias | Probar el método antes de escribir todas las fichas |
 | Stack propuesto: React, TypeScript, Vite, Tailwind, shadcn/ui | Preguntas en un JSON, sin base de datos |
@@ -33,6 +37,7 @@
   - Familia y tema: "Dominas X de N" (o "N preguntas" si no domina ninguna), "Y en camino" y "Z por repasar". No se muestran cuentas en 0.
   - Resultado con fallos: hoy ya no cuentan aunque las acierte al repetir; mañana debe acertarlas a la primera. "Repetir solo las que fallé" es práctica: no cambia el avance de hoy.
   - Resultado sin fallos: cuántas están dominadas, en camino y por repasar, y qué le falta a cada grupo. "Dominas toda la familia" solo si las N lo están.
+  - Si la pregunta fallada sigue con días a favor (`diasBien` > 0), el fallo no fue la primera respuesta del día: el resultado dice que fue práctica y que su avance se mantiene. Si se mezclan los dos casos, cada fallo de práctica lleva "Fue práctica". Se deduce del avance, sin guardar nada nuevo.
   - En Overpass el "·" queda pegado a lo que sigue: lleva un margen propio (`componentes/Separados.tsx`).
 - Conversión de la versión 1: se conservan aciertos, fallos y fecha. La v1 no sabía en cuántos días se acertó, así que `alPrimero` pasa a 1 día y lo demás a 0. Se guarda convertido al abrir la app.
 - `rondas`: la ronda sin terminar de cada familia (preguntas pendientes, resueltas, falladas, orden de las alternativas y respuesta elegida). Se retoma al recargar o volver a la familia, con el aviso "Sigues la ronda que dejaste" y la opción "Empezar de nuevo". Se borra al terminarla o al empezar otra.
@@ -57,6 +62,13 @@
 - Fuente: Balotario A-I y Manual de Dispositivos de Control de Tránsito Automotor para Calles y Carreteras, R.D. 26-2024-MTC/18 (secciones 2.10.1, 2.10.2 e informativas). Está en el campo `fuente` de `datos/fichas/senales-verticales.json`.
 - Las preguntas 28 (P-22C) y 50 (P-17A) dicen "señal vertical reglamentaria", pero las dos son preventivas (código P). La app respeta la clave del balotario y las enseña en "Forma y estado de la vía", con las preventivas.
 - Muchas imágenes traen el código impreso (P-60, R-30F…). Se dejan así porque también aparecen en las preguntas del balotario.
+
+## Semáforos, policía y marcas en la vía
+- Fuentes (campo `fuente` de `datos/fichas/semaforos-policia-marcas.json`): Balotario A-I; Reglamento Nacional de Tránsito, TUO D.S. 016-2009-MTC (arts. 2, 38, 49, 57 y 58); Manual de Dispositivos de Control de Tránsito Automotor, R.D. 26-2024-MTC/18 (capítulo 3).
+- El dibujo de la pregunta 200 viene incompleto en el balotario: solo muestra la parte discontinua. La ficha usa un dibujo propio (`inicio-no-adelantar`).
+- Las preguntas 10, 84, 93 y 97 siguen la clave del balotario, sin confirmarla en la norma.
+- La 93 también tiene imagen en el balotario, pero es muy pequeña; la ficha usa el dibujo `flechas-inclinadas`.
+- Revisado contra preguntas.json, familias.json y los dibujos: sin errores. Las 27 explicaciones siguen la clave.
 
 ## Señales de ciclistas, peatones y escolares
 - El dibujo basta, sin mirar el código. Sin líneas: zona. Con líneas: te acercas a un cruce. Con flecha: el cruce está ahí.

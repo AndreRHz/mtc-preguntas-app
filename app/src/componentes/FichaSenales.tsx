@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ilus } from '@/datos/ilustraciones'
 import { imagen } from '@/datos/preguntas'
 import type { FichaSenales as Ficha, Senal } from '@/familias/tipos'
 import { cn } from 'cn'
@@ -6,7 +7,7 @@ import { cn } from 'cn'
 /** Más ancha que esto (ancho / alto), la imagen va encima del texto y a todo lo ancho. */
 const ANCHA = 1.4
 
-/** Ficha de señales: grupos con su idea y, en cada señal, imagen, dibujo, significado y "ojo". */
+/** Ficha de señales: grupos con su idea y, en cada señal, imagen o dibujo, descripción, significado y "ojo". */
 export function FichaSenales({ ficha, resaltar }: { ficha: Ficha; resaltar: string[] }) {
   return (
     <div className="grid gap-6">
@@ -20,11 +21,13 @@ export function FichaSenales({ ficha, resaltar }: { ficha: Ficha; resaltar: stri
             <h3>{g.titulo}</h3>
             <p className="text-muted-foreground">{g.idea}</p>
           </div>
-          <div className="grid gap-2.5 min-[700px]:grid-cols-2">
-            {g.senales.map((s) => (
-              <Tarjeta key={s.id} senal={s} marcada={resaltar.includes(s.id)} />
-            ))}
-          </div>
+          {g.senales?.length ? (
+            <div className="grid gap-2.5 min-[700px]:grid-cols-2">
+              {g.senales.map((s) => (
+                <Tarjeta key={s.id} senal={s} marcada={resaltar.includes(s.id)} />
+              ))}
+            </div>
+          ) : null}
         </section>
       ))}
     </div>
@@ -51,6 +54,10 @@ function Tarjeta({ senal: s, marcada }: { senal: Senal; marcada: boolean }) {
           onLoad={(e) => setAncha(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight > ANCHA)}
           className={ancha ? 'mx-auto max-h-48 w-full object-contain' : 'h-20 w-20 flex-none object-contain'}
         />
+      )}
+      {s.ilus !== undefined && (
+        // Grande: en las líneas hay que ver de qué lado está cada una.
+        <img src={ilus(s.ilus)} alt={s.dibujo} className="size-32 flex-none" />
       )}
       <div className="grid gap-0.5 text-[15px] leading-snug">
         <p className="text-muted-foreground">{s.dibujo}</p>

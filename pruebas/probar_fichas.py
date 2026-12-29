@@ -1,7 +1,10 @@
-"""Recorre las 10 familias de señales verticales completas, en celular y PC.
+"""Recorre completas las familias de los JSON de datos/fichas/, en celular y PC.
 
 Para cada familia: ficha, ejercicio "elegir" (con fallos a propósito) y preguntas.
-Uso: python pruebas/probar_senales.py URL   (mejor la versión compilada: npm run build && npm run preview)
+Uso: python pruebas/probar_fichas.py URL [archivo.json] [--claro-y-oscuro]
+  - Sin archivo, prueba todos los de datos/fichas/.
+  - Sin --claro-y-oscuro: celular en claro y PC en oscuro. Con él: los dos tamaños en los dos modos.
+Mejor en la versión compilada: npm run build && npm run preview
 """
 import json
 import re
@@ -14,10 +17,20 @@ from PIL import Image
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import sync_playwright
 
-URL = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:4173/'
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+URL = ARGS[0] if ARGS else 'http://localhost:4173/'
 RAIZ = Path(__file__).resolve().parents[1]
-FICHAS = json.load(open(RAIZ / 'datos/fichas/senales-verticales.json', encoding='utf-8'))['familias']
-Q = {p['n']: p for p in json.load(open(RAIZ / 'datos/preguntas.json', encoding='utf-8'))}
+leer = lambda p: json.load(open(p, encoding='utf-8'))
+TODOS = {p.name: leer(p) for p in sorted((RAIZ / 'datos/fichas').glob('*.json'))}
+PROBAR = [ARGS[1]] if len(ARGS) > 1 else list(TODOS)
+FICHAS = [f for a in PROBAR for f in TODOS[a]['familias']]
+Q = {p['n']: p for p in leer(RAIZ / 'datos/preguntas.json')}
+LISTA = leer(RAIZ / 'datos/familias.json')
+TEMA = {f['familia']: f['tema'] for f in LISTA}
+# Familias de la app: las de todos los JSON y las escritas en .ts
+EN_APP = {f['nombre'] for a in TODOS.values() for f in a['familias']} | {'Límites de velocidad', 'Ciclistas, peatones y escolares'}
+TEMAS = list(dict.fromkeys(f['tema'] for f in LISTA if f['familia'] in EN_APP))
+PREG = lambda nombre: len([n for n in Q.values() if n['familia'] == nombre])
 CLAVE = {n: 'abcd'.index(p['clave']) for n, p in Q.items()}
 CAPTURAS = tempfile.mkdtemp()
 IMAGEN_LISTA = 'i => i.complete && i.naturalWidth > 0'
@@ -29,7 +42,9 @@ def es_ancha(n):
     return w / h > 1.4
 
 
-TAMANOS = [(390, 844, 'light', 'celular'), (1280, 800, 'dark', 'pc')]
+TAMANOS = ([(390, 844, 'light', 'celular-claro'), (390, 844, 'dark', 'celular-oscuro'),
+            (1280, 800, 'light', 'pc-claro'), (1280, 800, 'dark', 'pc-oscuro')]
+           if '--claro-y-oscuro' in sys.argv else [(390, 844, 'light', 'celular'), (1280, 800, 'dark', 'pc')])
 posiciones = Counter()  # posición en que salió la opción correcta del ejercicio
 
 with sync_playwright() as p:
@@ -53,14 +68,18 @@ with sync_playwright() as p:
             desborde.append((n, pag.evaluate('document.documentElement.scrollWidth - innerWidth')))
             pag.screenshot(path=f'{CAPTURAS}/{nombre}-{n}.png', full_page=True)
 
-        # Inicio: dos temas y 12 familias
+        # Inicio: los temas en el orden de familias.json, con todas las familias
         pag.wait_for_selector('[data-familia]')
         temas = pag.locator('[data-tema]').evaluate_all('e => e.map(s => s.dataset.tema)')
-        assert temas == ['Señales verticales', 'Velocidad y luces'], temas
-        assert pag.locator('[data-familia]').count() == 12
-        tema = pag.locator('[data-tema="Señales verticales"] [data-estado-tema]').inner_text()
-        assert tema == '11 familias · 66 preguntas, sin empezar', tema
+        assert temas == TEMAS, temas
+        assert pag.locator('[data-familia]').count() == len(EN_APP)
+        del_tema = lambda t: [n for n in EN_APP if TEMA[n] == t]
+        cuantas = lambda t: f'{len(del_tema(t))} familia{"s" if len(del_tema(t)) > 1 else ""}'
+        for t in {TEMA[f['nombre']] for f in FICHAS}:
+            texto = pag.locator(f'[data-tema="{t}"] [data-estado-tema]').inner_text()
+            assert texto == f'{cuantas(t)} · {sum(map(PREG, del_tema(t)))} preguntas, sin empezar', texto
         revisar('0-inicio')
+        falladas_tema = Counter()
 
         for f in FICHAS:
             fid = f['id']
@@ -71,12 +90,22 @@ with sync_playwright() as p:
             grupos = f['ficha']['grupos']
             assert pag.locator('section[data-id]').count() == len(grupos), fid
             revisar(f'{fid}-1-ficha')
+            vacios = {g['id'] for g in grupos if not g.get('senales')}
             for g in grupos:
-                for s in g['senales']:
+                seccion = pag.locator(f'section[data-id="{g["id"]}"]')
+                assert g['titulo'] in seccion.inner_text() and g['idea'] in seccion.inner_text(), (fid, g['id'])
+                # Sin señales: solo título e idea, sin una cuadrícula vacía
+                assert seccion.locator(':scope > div').count() == (1 if g['id'] in vacios else 2), (fid, g['id'])
+                for s in g.get('senales', []):
                     tarjeta = pag.locator(f'section[data-id="{g["id"]}"] [data-id="{s["id"]}"]')
                     texto = tarjeta.inner_text()
                     assert s['dibujo'] in texto and s['significa'] in texto, (fid, s['id'])
                     assert ('ojo' not in s) or s['ojo'] in texto, (fid, s['id'])
+                    if 'ilus' in s:
+                        img = tarjeta.locator('img')
+                        assert s['ilus'] in img.get_attribute('src'), (fid, s['id'])
+                        caja = img.bounding_box()
+                        assert min(caja['width'], caja['height']) >= 120, (fid, s['id'], 'dibujo chico', caja)
                     ancha = tarjeta.get_attribute('data-ancha') is not None
                     assert ancha == ('img' in s and es_ancha(s['img'])), (fid, s['id'], 'proporción')
                     if ancha:
@@ -100,6 +129,10 @@ with sync_playwright() as p:
                 turnos += 1
                 vueltas[i] += 1
                 assert vez == vueltas[i], (fid, i, vez, vueltas[i])
+                if 'ilus' in el:
+                    assert el['ilus'] in pag.get_attribute('[data-elemento] img', 'src'), (fid, i)
+                elif 'texto' in el:
+                    assert pag.inner_text('[data-elemento]') == el['texto'], (fid, i)
                 botones = pag.locator('[data-opcion]')
                 textos = botones.all_inner_texts()
                 assert sorted(textos) == sorted(el['opciones']), (fid, textos)
@@ -134,19 +167,25 @@ with sync_playwright() as p:
             # ---------- Preguntas ----------
             pag.click('[data-go=preguntas]')
             pag.wait_for_selector(LISTO)
-            total = len([n for n in Q.values() if n['familia'] == f['nombre']])
-            fallada = None
+            total = PREG(f['nombre'])
+            # Falla la primera y las que resaltan un grupo sin señales
+            a_fallar = {int(n) for n, r in f['resaltar'].items() if vacios & set(r)}
+            falladas, primera_pregunta = set(), True
             while pag.locator('[data-alt]').count():
                 n = int(re.search(r'Pregunta (\d+)', pag.inner_text('main')).group(1))
                 k = CLAVE[n]
-                if fallada is None:
-                    fallada = n
+                fallar = n not in falladas and (primera_pregunta or n in a_fallar)
+                primera_pregunta = False
+                if fallar:
+                    falladas.add(n)
                     pag.click(f'[data-alt="{0 if k else 1}"]')
                     pag.wait_for_selector('#siguiente')
                     caja = pag.locator('[aria-live] > div').inner_text()
                     assert 'No es esa' in caja and f['explicaciones'][str(n)] in caja, (fid, n)
                     marcadas = pag.locator('.bg-resaltado[data-id]').evaluate_all('e => e.map(x => x.dataset.id)')
                     assert sorted(marcadas) == sorted(f['resaltar'][str(n)]), (fid, n, marcadas)
+                    for v in vacios & set(marcadas):
+                        assert pag.locator(f'section.bg-resaltado[data-id="{v}"]').bounding_box()['height'] > 20
                     revisar(f'{fid}-4-fallo-{n}')
                 else:
                     pag.click(f'[data-alt="{k}"]')
@@ -155,20 +194,24 @@ with sync_playwright() as p:
                     assert 'Correcto' in caja and f['explicaciones'][str(n)] in caja, (fid, n)
                 pag.click('#siguiente')
                 pag.wait_for_selector(LISTO)
-            assert pag.inner_text('h2') == f'Acertaste {total - 1} de {total} a la primera', pag.inner_text('h2')
-            print(nombre, fid, f'ejercicio: {turnos} turnos, {fallos} fallos | preguntas: {total}')
+            assert pag.inner_text('h2') == f'Acertaste {total - len(falladas)} de {total} a la primera', pag.inner_text('h2')
+            falladas_tema[TEMA[f['nombre']]] += len(falladas)
+            print(nombre, fid, f'ejercicio: {turnos} turnos, {fallos} fallos | preguntas: {total}, falladas: {sorted(falladas)}')
             pag.click('#familias')
             pag.wait_for_selector('[data-familia]')
 
         # Inicio con avance: el tema suma sus familias
-        tema = pag.locator('[data-tema="Señales verticales"] [data-estado-tema]').inner_text()
-        assert tema == '11 familias · 66 preguntas · 47 en camino · 10 por repasar', tema
+        for t, malas in falladas_tema.items():
+            jugadas = sum(PREG(f['nombre']) for f in FICHAS if TEMA[f['nombre']] == t)
+            texto = pag.locator(f'[data-tema="{t}"] [data-estado-tema]').inner_text()
+            esperado = f'{cuantas(t)} · {sum(map(PREG, del_tema(t)))} preguntas · {jugadas - malas} en camino · {malas} por repasar'
+            assert texto == esperado, (texto, esperado)
         revisar('5-inicio-con-avance')
 
         assert max(d for _, d in desborde) <= 0, ('desborde horizontal', [x for x in desborde if x[1] > 0])
         assert not errores, errores
         assert not faltan, ('archivos que no cargan', faltan)
-        print(nombre, f'{ancho}x{alto}', modo, 'OK: 10 familias, sin errores, sin desborde, sin archivos faltantes')
+        print(nombre, f'{ancho}x{alto}', modo, f'OK: {len(FICHAS)} familias, sin errores, sin desborde, sin archivos faltantes')
     nav.close()
 
 # La opción correcta viene primera en el JSON: en la app debe salir en distintas posiciones.

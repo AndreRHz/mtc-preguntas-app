@@ -43,6 +43,8 @@ export type Senal = {
   id: string
   /** Número de la imagen en datos/imagenes. Algunas señales no tienen. */
   img?: number
+  /** Nombre de un dibujo en datos/ilustraciones/<nombre>.svg. */
+  ilus?: string
   dibujo: string
   significa: string
   ojo?: string
@@ -55,7 +57,8 @@ export type FichaSenales = {
     id: string
     titulo: string
     idea: string
-    senales: Senal[]
+    /** Algunos grupos son solo título e idea. */
+    senales?: Senal[]
   }[]
 }
 
@@ -90,13 +93,15 @@ export type EjercicioCuadricula = {
   pistasColumna: string[]
 }
 
-/** Elegir la respuesta entre opciones; se muestra una imagen o un texto. */
+/** Elegir la respuesta entre opciones; se muestra una imagen, un dibujo o un texto. */
 export type EjercicioElegir = {
   tipo: 'elegir'
   pregunta: string
   fin: string
   elementos: {
     img?: number
+    /** Nombre de un dibujo en datos/ilustraciones/<nombre>.svg. */
+    ilus?: string
     texto?: string
     correcta: string
     /** Se muestran mezcladas, siempre. */
@@ -110,7 +115,7 @@ export type Ejercicio = EjercicioValores | EjercicioCuadricula | EjercicioElegir
 
 // ---------- Familia ----------
 
-export type Portada = { disco: Valor; tam: number } | { img: number; alto: number }
+export type Portada = { disco: Valor; tam: number } | { img: number; alto: number } | { ilus: string; alto: number }
 
 export type Familia = {
   /** Va en la dirección: #/velocidad/ficha */

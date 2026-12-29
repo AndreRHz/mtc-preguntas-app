@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { Disco } from '@/componentes/Disco'
 import { Separados } from '@/componentes/Separados'
+import { ilus } from '@/datos/ilustraciones'
 import { imagen, preguntasDe, TEMA_DE } from '@/datos/preguntas'
 import { FAMILIAS } from '@/familias'
 import type { Familia } from '@/familias/tipos'
@@ -62,6 +63,8 @@ function FilaFamilia({ familia: f, cuenta: c, abrir }: { familia: Familia; cuent
       <span className="flex size-16 flex-none items-center justify-center" aria-hidden>
         {'disco' in portada ? (
           <Disco valor={portada.disco} tam={56} />
+        ) : 'ilus' in portada ? (
+          <img src={ilus(portada.ilus)} alt="" className="size-16" />
         ) : (
           <img src={imagen(portada.img)} alt="" className="max-h-16 max-w-16 object-contain" />
         )}

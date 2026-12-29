@@ -121,3 +121,17 @@ Hecho
 Comprobado
 - Acierta ayer, falla hoy y acierta al repetir: queda "por repasar". Al día siguiente, si acierta, "en camino"; al otro, dominada (`probar_dias.py`).
 - Todas las pruebas pasan en la versión compilada. El formato del avance no cambió.
+
+## 29 de diciembre de 2026, segunda parte
+Hecho
+- 4 familias de `datos/fichas/semaforos-policia-marcas.json` (27 preguntas): semáforo, policía, líneas y otras marcas. La app tiene 16 de 39 familias y 102 preguntas.
+- Una sola carga para todos los JSON de `datos/fichas/` (`familias/fichas.ts`).
+- Dibujos propios ("ilus") en señales, ejercicio y portada, a 128 px en la ficha.
+- Grupos sin señales: solo título e idea, y se pueden resaltar.
+- Resultado: si hoy ya la acertó a la primera y la falla al repetir, dice que fue práctica y que su avance se mantiene.
+- `validar_fichas.py` revisa todos los JSON; `probar_senales.py` pasa a ser `probar_fichas.py` y sirve para cualquier JSON.
+
+Comprobado
+- Contenido revisado: sin errores. El validador detecta errores sembrados en una copia (id de familia repetido entre archivos, dibujo inexistente, elemento con imagen y dibujo, familia del tema que falta).
+- Las 4 familias completas en 390 px y PC, en claro y oscuro, en la versión compilada: dibujos de 120 px o más, grupos sin señales sin hueco y resaltados al fallar.
+- Las 10 de señales verticales, `probar_app.py` y `probar_dias.py` (con el caso nuevo de práctica) pasan. El formato del avance no cambió.

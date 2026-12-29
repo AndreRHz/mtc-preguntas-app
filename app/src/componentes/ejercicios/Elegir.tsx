@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
+import { ilus } from '@/datos/ilustraciones'
 import { imagen } from '@/datos/preguntas'
 import type { EjercicioElegir } from '@/familias/tipos'
 import { mezclar } from '@/lib/orden'
@@ -12,7 +13,7 @@ type Props = { ejercicio: EjercicioElegir; alTerminar: () => void; irAPreguntas:
 type Turno = { elemento: number; orden: number[]; vez: number }
 
 /**
- * Ejercicio "elegir": cada elemento muestra una imagen o un texto y sus opciones.
+ * Ejercicio "elegir": cada elemento muestra una imagen, un dibujo o un texto, y sus opciones.
  * Al fallar se ve la pista y se puede intentar otra vez, pero el elemento vuelve
  * al final con las opciones mezcladas de nuevo. Termina cuando cada elemento se
  * acierta al primer intento en alguna de sus apariciones.
@@ -60,6 +61,10 @@ export function Elegir({ ejercicio: e, alTerminar, irAPreguntas }: Props) {
           {el.img !== undefined ? (
             <div className="flex justify-center">
               <img src={imagen(el.img)} alt="Señal por reconocer" className="max-h-[190px] w-auto object-contain" />
+            </div>
+          ) : el.ilus !== undefined ? (
+            <div className="flex justify-center">
+              <img src={ilus(el.ilus)} alt="Dibujo por reconocer" className="size-[190px]" />
             </div>
           ) : (
             <p className="rounded-xl bg-senal p-[18px] text-center text-[22px] font-extrabold text-tinta">{el.texto}</p>

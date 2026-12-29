@@ -53,9 +53,13 @@ def siguiente(pag):
     pag.wait_for_selector(LISTO)
 
 
-def ronda(pag, fallar=()):
-    """Juega una ronda completa de velocidad. Falla la primera vez las de `fallar`."""
-    pag.goto(URL + '#/velocidad/preguntas')
+def ronda(pag, fallar=(), repetir=False):
+    """Juega una ronda completa de velocidad. Falla la primera vez las de `fallar`.
+    Con `repetir`, empieza desde el botón "Repetir las 9" del resultado."""
+    if repetir:
+        pag.click('text=Repetir las 9')
+    else:
+        pag.goto(URL + '#/velocidad/preguntas')
     pag.wait_for_selector(LISTO)
     falladas = set()
     while pag.locator('[data-alt]').count():
@@ -179,6 +183,41 @@ with sync_playwright() as p:
                               'Dominas toda la familia. Vuelve otro día para comprobar que no se te olvidó.'}, resultado(pag)
     assert inicio(pag) == 'Dominas 9 de 9', inicio(pag)
     print('OK un día después -> dominada')
+    assert not errores, errores
+    ctx.close()
+
+    # ---------- 1c. Fallar al repetir, si hoy ya la acertó a la primera, es práctica ----------
+    ctx = nueva()
+    pag = ctx.new_page()
+    pag.on('pageerror', lambda e: errores.append(str(e)))
+    pag.goto(URL)
+    pag.evaluate('localStorage.clear()')
+    pag.clock.set_fixed_time(lima((2027, 2, 1), 9))
+    ronda(pag)
+    ronda(pag, {54}, repetir=True)
+    r = resultado(pag)
+    assert r == {'resumen': 'De las 9: 9 en camino', 'explica':
+                 'Hoy ya la habías acertado a la primera: este fallo fue práctica y su avance se mantiene.'}, r
+    assert not pag.locator('[data-practica]').count()
+    assert dias(pag)[54] == 1 and guardado(pag)['preguntas']['54']['fallos'] == 1
+    assert inicio(pag) == '9 preguntas | 9 en camino', inicio(pag)
+    print('OK acierta hoy a la primera y falla al repetir -> práctica, el avance se mantiene')
+
+    # Al día siguiente: falla la 55 primero (cuenta) y luego, al repetir, la 54 (práctica) y la 55
+    pag.clock.set_fixed_time(lima((2027, 2, 2), 9))
+    ronda(pag, {55})
+    assert resultado(pag)['explica'].startswith('Esta te costó. Hoy ya no cuenta'), resultado(pag)
+    ronda(pag, {54, 55}, repetir=True)
+    r = resultado(pag)
+    assert r['explica'] == ('Estas te costaron. Las que dicen "Fue práctica" ya las habías acertado hoy a la primera: '
+                            'su avance se mantiene. Las demás hoy ya no cuentan: mañana debes acertarlas a la primera.'), r
+    tarjetas = pag.locator('div:has(> p > [data-practica])')
+    assert tarjetas.count() == 1, tarjetas.count()
+    texto_tarjeta = tarjetas.inner_text()
+    assert Q[54]['q'][-25:] in texto_tarjeta and Q[55]['q'][-25:] not in texto_tarjeta, texto_tarjeta
+    assert dias(pag)[54] == 2 and dias(pag)[55] == 0, dias(pag)
+    assert r['resumen'] == 'De las 9: 8 dominadas · 1 por repasar', r
+    print('OK mezcla: cada fallo dice si fue práctica o si hoy ya no cuenta')
     assert not errores, errores
     ctx.close()
 

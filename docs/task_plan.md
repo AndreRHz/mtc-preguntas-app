@@ -4,7 +4,7 @@
 Web instalable (PWA) para aprender las 200 preguntas del balotario A-I del MTC y aprobar el examen de conocimientos. Al fallar, enseña la familia completa, no solo la respuesta correcta.
 
 ## Siguiente paso
-Christian estudia con las 12 familias de la app (todo "Señales verticales" y "Límites de velocidad") y dice si recuerda mejor. Si el método funciona, se escriben las fichas de los otros temas, con los tipos de ficha y ejercicio que ya existen.
+Christian estudia con las 16 familias de la app (todo "Señales verticales", todo "Semáforos, policía y marcas en la vía" y "Límites de velocidad") y dice si recuerda mejor. Si el método funciona, se escriben las fichas de los otros temas, con los tipos de ficha y ejercicio que ya existen.
 
 ## Fases
 ### Fase 1. Contenido base (en curso)
@@ -33,10 +33,11 @@ Lista cuando: Christian confirma que así recuerda mejor. Si no, se cambia el m�
 - [x] Ficha "senales" y ejercicio "elegir"
 - [x] Inicio agrupado por tema, con el avance de cada tema
 - [x] Mensajes que explican "dominada": en camino, por repasar y qué falta
+- [x] Tema "Semáforos, policía y marcas en la vía": 4 familias desde `datos/fichas/semaforos-policia-marcas.json` (27 preguntas), con dibujos propios (ilus)
 - [ ] Pantallas: temas, familia, ficha, ejercicio y preguntas
 - [ ] Practicar por tema o las 200
 - [ ] Mis errores, con repaso en días distintos
-- [ ] Resto de fichas: 27 familias de 7 temas
+- [ ] Resto de fichas: 23 familias de 7 temas
 
 ### Fase 4. Simulacro
 - [ ] 40 preguntas, 40 minutos, 35 para aprobar, sin ayudas
