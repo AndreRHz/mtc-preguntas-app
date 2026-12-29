@@ -32,6 +32,7 @@ Lista cuando: Christian confirma que así recuerda mejor. Si no, se cambia el m�
 - [x] Tema "Señales verticales" completo: 10 familias desde `datos/fichas/senales-verticales.json` (57 preguntas)
 - [x] Ficha "senales" y ejercicio "elegir"
 - [x] Inicio agrupado por tema, con el avance de cada tema
+- [x] Mensajes que explican "dominada": en camino, por repasar y qué falta
 - [ ] Pantallas: temas, familia, ficha, ejercicio y preguntas
 - [ ] Practicar por tema o las 200
 - [ ] Mis errores, con repaso en días distintos

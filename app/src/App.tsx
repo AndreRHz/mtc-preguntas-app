@@ -57,6 +57,7 @@ export default function App() {
                 <Preguntas
                   familia={familia}
                   responder={responder}
+                  avance={avance.preguntas}
                   guardada={avance.rondas[familia.id]}
                   guardarRonda={guardarRonda}
                   irAlInicio={() => ir(null)}

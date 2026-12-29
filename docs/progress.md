@@ -109,3 +109,15 @@ Comprobado
 
 Sin comprobar
 - Uso en el celular real de Christian.
+
+## 29 de diciembre de 2026
+Hecho
+- La regla de "dominada" no cambió; ahora la app la explica.
+- Inicio: una línea con la regla y, por familia y por tema, "N por repasar" (respondidas pero no dominadas ni en camino). Sin cuentas en 0.
+- Resultado con fallos: explica que hoy ya no cuentan y que mañana debe acertarlas a la primera. "Repetir solo las que fallé" queda como práctica.
+- Resultado sin fallos: ya no dice "Dominaste esta familia hoy". Muestra dominadas, en camino y por repasar, y qué falta.
+- El espacio tras el "·" ya se ve (la fuente lo pegaba).
+
+Comprobado
+- Acierta ayer, falla hoy y acierta al repetir: queda "por repasar". Al día siguiente, si acierta, "en camino"; al otro, dominada (`probar_dias.py`).
+- Todas las pruebas pasan en la versión compilada. El formato del avance no cambió.

@@ -27,7 +27,13 @@
 - Por pregunta: `aciertos`, `fallos`, `ultima` (fecha y hora ISO) y `diasBien`. Se cuentan todas las respuestas, también las repeticiones dentro de una ronda.
 - `diasBien`: días en que la primera respuesta del día fue correcta. Si la primera respuesta de un día es incorrecta, vuelve a 0. Las demás respuestas del día no lo cambian.
 - El día es el del reloj del celular (fecha local), no UTC. En Lima, una respuesta a las 10 p. m. es del mismo día aunque en UTC ya sea el siguiente.
-- Dominada: `diasBien` de 2 o más. En camino: 1. El inicio muestra "Dominas X de 9" y "Y en camino".
+- Dominada: `diasBien` de 2 o más. En camino: 1. Por repasar: ya respondida, con `diasBien` 0. Sin responder: no está en el avance.
+- Mensajes (la regla no cambia, solo se explica):
+  - El inicio dice: "Dominas una pregunta cuando la aciertas a la primera en 2 días de práctica seguidos".
+  - Familia y tema: "Dominas X de N" (o "N preguntas" si no domina ninguna), "Y en camino" y "Z por repasar". No se muestran cuentas en 0.
+  - Resultado con fallos: hoy ya no cuentan aunque las acierte al repetir; mañana debe acertarlas a la primera. "Repetir solo las que fallé" es práctica: no cambia el avance de hoy.
+  - Resultado sin fallos: cuántas están dominadas, en camino y por repasar, y qué le falta a cada grupo. "Dominas toda la familia" solo si las N lo están.
+  - En Overpass el "·" queda pegado a lo que sigue: lleva un margen propio (`componentes/Separados.tsx`).
 - Conversión de la versión 1: se conservan aciertos, fallos y fecha. La v1 no sabía en cuántos días se acertó, así que `alPrimero` pasa a 1 día y lo demás a 0. Se guarda convertido al abrir la app.
 - `rondas`: la ronda sin terminar de cada familia (preguntas pendientes, resueltas, falladas, orden de las alternativas y respuesta elegida). Se retoma al recargar o volver a la familia, con el aviso "Sigues la ronda que dejaste" y la opción "Empezar de nuevo". Se borra al terminarla o al empezar otra.
 - Varias pestañas: cada cambio parte de lo último guardado en el dispositivo, no de lo que la pestaña leyó al abrirse. Si otra pestaña guarda, esta se pone al día sola (evento `storage`). Si guardar falla (sin espacio), se sigue con lo que hay en memoria.

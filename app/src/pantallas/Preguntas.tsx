@@ -4,15 +4,19 @@ import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Progress } from '@/components/ui/progress'
 import { FichaVista } from '@/componentes/FichaVista'
+import { Separados } from '@/componentes/Separados'
 import { imagen, PREGUNTAS, preguntasDe } from '@/datos/preguntas'
 import type { Familia } from '@/familias/tipos'
-import type { Ronda } from '@/lib/avance'
+import type { AvancePregunta, Ronda } from '@/lib/avance'
+import { contar, type Cuenta } from '@/lib/cuenta'
 import { mezclar, ordenAlternativas } from '@/lib/orden'
 import { cn } from 'cn'
 
 type Props = {
   familia: Familia
   responder: (n: number, bien: boolean) => void
+  /** Lo guardado de cada pregunta, para el resultado. */
+  avance: Record<string, AvancePregunta>
   /** Ronda sin terminar de esta familia, si hay una guardada. */
   guardada?: Ronda
   guardarRonda: (familia: string, r: Ronda | null) => void
@@ -37,7 +41,7 @@ function sirve(r: Ronda | undefined, todas: number[]): r is Ronda {
   return r.cola.every((n) => todas.includes(n)) && ordenBien
 }
 
-export function Preguntas({ familia, responder, guardada, guardarRonda, irAlInicio, arriba }: Props) {
+export function Preguntas({ familia, responder, avance, guardada, guardarRonda, irAlInicio, arriba }: Props) {
   const todas = preguntasDe(familia.nombre)
   const [continuada, setContinuada] = useState(() => sirve(guardada, todas))
   const [r, setR] = useState(() => (sirve(guardada, todas) ? guardada : nuevaRonda(todas)))
@@ -93,7 +97,9 @@ export function Preguntas({ familia, responder, guardada, guardarRonda, irAlInic
     return () => removeEventListener('keydown', tecla)
   })
 
-  if (!p) return <Resultado r={r} familia={familia} empezar={empezar} todas={todas} irAlInicio={irAlInicio} />
+  if (!p) return (
+      <Resultado r={r} familia={familia} cuenta={contar(avance, todas)} empezar={empezar} todas={todas} irAlInicio={irAlInicio} />
+    )
 
   const bien = r.elegida === p.clave
   const titulo = bien ? 'Correcto' : 'No es esa'
@@ -175,12 +181,14 @@ export function Preguntas({ familia, responder, guardada, guardarRonda, irAlInic
 type PropsResultado = {
   r: Ronda
   familia: Familia
+  /** Estado de las preguntas de la familia, ya con esta ronda. */
+  cuenta: Cuenta
   todas: number[]
   empezar: (lista: number[]) => void
   irAlInicio: () => void
 }
 
-function Resultado({ r, familia, todas, empezar, irAlInicio }: PropsResultado) {
+function Resultado({ r, familia, cuenta, todas, empezar, irAlInicio }: PropsResultado) {
   const aLaPrimera = r.total - r.malas.length
   return (
     <>
@@ -188,9 +196,14 @@ function Resultado({ r, familia, todas, empezar, irAlInicio }: PropsResultado) {
         Acertaste {aLaPrimera} de {r.total} a la primera
       </h2>
       <Progress value={(aLaPrimera / r.total) * 100} className="h-2 bg-border" aria-label="Aciertos" />
+      <EstadoFamilia c={cuenta} />
       {r.malas.length ? (
         <>
-          <p>Estas te costaron. Ya las respondiste bien al final, pero conviene repetirlas mañana:</p>
+          <p data-explica>
+            {r.malas.length > 1 ? 'Estas te costaron. Hoy ya no cuentan' : 'Esta te costó. Hoy ya no cuenta'}, aunque{' '}
+            {r.malas.length > 1 ? 'las aciertes' : 'la aciertes'} al repetir: mañana debes{' '}
+            {r.malas.length > 1 ? 'acertarlas' : 'acertarla'} a la primera.
+          </p>
           <div className="grid gap-4">
             {r.malas.map((n) => {
               const p = PREGUNTAS[n]
@@ -213,12 +226,57 @@ function Resultado({ r, familia, todas, empezar, irAlInicio }: PropsResultado) {
           <Button variant="default" onClick={() => empezar(r.malas)}>
             Repetir solo las que fallé
           </Button>
+          <p className="-mt-2 text-[15px] text-muted-foreground">Es práctica: no cambia tu avance de hoy.</p>
         </>
       ) : (
-        <p>Dominaste esta familia hoy. Vuelve mañana para comprobar que no se te olvidó.</p>
+        <QueFalta c={cuenta} />
       )}
       <Button onClick={() => empezar(todas)}>Repetir las {todas.length}</Button>
       <Button onClick={irAlInicio}>Ver las familias</Button>
     </>
+  )
+}
+
+/** "De las 9: 2 dominadas · 5 en camino · 2 por repasar", sin cuentas en 0. */
+function EstadoFamilia({ c }: { c: Cuenta }) {
+  const partes = [
+    c.dominadas && `${c.dominadas} ${c.dominadas > 1 ? 'dominadas' : 'dominada'}`,
+    c.enCamino && `${c.enCamino} en camino`,
+    c.porRepasar && `${c.porRepasar} por repasar`,
+    c.sinResponder && `${c.sinResponder} sin responder`,
+  ].filter(Boolean) as string[]
+  return (
+    <p className="font-semibold" data-resumen>
+      De las {c.total}: <Separados partes={partes} />
+    </p>
+  )
+}
+
+/** Qué le falta a cada grupo para quedar dominado. */
+function QueFalta({ c }: { c: Cuenta }) {
+  if (c.dominadas === c.total)
+    return <p data-falta>Dominas toda la familia. Vuelve otro día para comprobar que no se te olvidó.</p>
+  const uno = (n: number, singular: string, plural: string) => (n > 1 ? plural : singular)
+  return (
+    <ul className="grid list-disc gap-2 pl-6" data-falta>
+      {c.enCamino > 0 && (
+        <li>
+          {c.enCamino} en camino: si mañana {uno(c.enCamino, 'la aciertas', 'las aciertas')} a la primera,{' '}
+          {uno(c.enCamino, 'queda dominada', 'quedan dominadas')}.
+        </li>
+      )}
+      {c.porRepasar > 0 && (
+        <li>
+          {c.porRepasar} por repasar: {uno(c.porRepasar, 'aciértala', 'aciértalas')} a la primera mañana y otro día
+          más.
+        </li>
+      )}
+      {c.sinResponder > 0 && (
+        <li>
+          {c.sinResponder} sin responder: {uno(c.sinResponder, 'aciértala', 'aciértalas')} a la primera en 2 días de
+          práctica.
+        </li>
+      )}
+    </ul>
   )
 }

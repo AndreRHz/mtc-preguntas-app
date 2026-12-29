@@ -1,22 +1,12 @@
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { Disco } from '@/componentes/Disco'
+import { Separados } from '@/componentes/Separados'
 import { imagen, preguntasDe, TEMA_DE } from '@/datos/preguntas'
 import { FAMILIAS } from '@/familias'
 import type { Familia } from '@/familias/tipos'
-import { estado, type Avance } from '@/lib/avance'
-
-type Cuenta = { total: number; dominadas: number; enCamino: number; empezada: boolean }
-
-function contar(avance: Avance, preguntas: number[]): Cuenta {
-  const de = (e: string) => preguntas.filter((n) => estado(avance.preguntas[n]) === e).length
-  return {
-    total: preguntas.length,
-    dominadas: de('dominada'),
-    enCamino: de('en camino'),
-    empezada: preguntas.some((n) => avance.preguntas[n]),
-  }
-}
+import type { Avance } from '@/lib/avance'
+import { contar, empezada, principal, resto, type Cuenta } from '@/lib/cuenta'
 
 /** Familias agrupadas por tema, en el orden de FAMILIAS. */
 function porTema(): [string, Familia[]][] {
@@ -32,24 +22,29 @@ export function Inicio({ avance, abrir }: { avance: Avance; abrir: (id: string) 
   return (
     <>
       <h1>Aprende la regla completa, no solo la respuesta</h1>
+      <p className="mt-2 text-muted-foreground" data-regla>
+        Dominas una pregunta cuando la aciertas a la primera en 2 días de práctica seguidos.
+      </p>
       <div className="mt-[26px] grid gap-9">
         {porTema().map(([tema, familias]) => {
-          const c = contar(avance, familias.flatMap((f) => preguntasDe(f.nombre)))
+          const c = contar(avance.preguntas, familias.flatMap((f) => preguntasDe(f.nombre)))
+          const cuantas = `${familias.length} ${familias.length > 1 ? 'familias' : 'familia'}`
           return (
             <section key={tema} data-tema={tema} className="grid gap-3">
               <div className="grid gap-1.5">
                 <h2 className="text-[25px]">{tema}</h2>
                 <p className="text-[15px] text-muted-foreground" data-estado-tema>
-                  {familias.length} {familias.length > 1 ? 'familias' : 'familia'} ·{' '}
-                  {c.empezada
-                    ? `Dominas ${c.dominadas} de ${c.total} · ${c.enCamino} en camino`
-                    : `${c.total} preguntas, sin empezar`}
+                  <Separados
+                    partes={
+                      empezada(c) ? [cuantas, principal(c), ...resto(c)] : [cuantas, `${c.total} preguntas, sin empezar`]
+                    }
+                  />
                 </p>
                 <Progress value={(c.dominadas / c.total) * 100} className="h-2 bg-border" aria-label={`Avance en ${tema}`} />
               </div>
               <div className="grid gap-2.5 min-[700px]:grid-cols-2">
                 {familias.map((f) => (
-                  <FilaFamilia key={f.id} familia={f} cuenta={contar(avance, preguntasDe(f.nombre))} abrir={abrir} />
+                  <FilaFamilia key={f.id} familia={f} cuenta={contar(avance.preguntas, preguntasDe(f.nombre))} abrir={abrir} />
                 ))}
               </div>
             </section>
@@ -73,10 +68,14 @@ function FilaFamilia({ familia: f, cuenta: c, abrir }: { familia: Familia; cuent
       </span>
       <span className="grid gap-0.5">
         <span className="text-[19px] leading-tight font-extrabold">{f.nombre}</span>
-        {c.empezada ? (
+        {empezada(c) ? (
           <span className="text-[15px]" data-estado>
-            Dominas {c.dominadas} de {c.total}
-            <span className="block font-normal text-muted-foreground">{c.enCamino} en camino</span>
+            {principal(c)}
+            {resto(c).length > 0 && (
+              <span className="block font-normal text-muted-foreground">
+                <Separados partes={resto(c)} />
+              </span>
+            )}
           </span>
         ) : (
           <span className="text-[15px]" data-estado>

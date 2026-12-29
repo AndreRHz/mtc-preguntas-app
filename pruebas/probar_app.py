@@ -136,7 +136,7 @@ with sync_playwright() as p:
         assert guardado['preguntas']['56'] == {**guardado['preguntas']['56'], 'aciertos': 1, 'fallos': 0, 'diasBien': 1}
         # Un solo día: nada está dominado todavía (más casos en probar_dias.py)
         estados = [pag.locator(f'[data-familia={f}] [data-estado]').inner_text() for f in ('velocidad', 'ciclistas')]
-        assert estados == ['Dominas 0 de 9\n7 en camino'] * 2, estados
+        assert estados == ['9 preguntas\n7 en camino · 2 por repasar'] * 2, estados
         revisar('6-inicio-con-avance')
 
         # El botón "atrás" del navegador

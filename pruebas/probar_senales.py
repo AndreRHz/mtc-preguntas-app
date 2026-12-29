@@ -58,6 +58,8 @@ with sync_playwright() as p:
         temas = pag.locator('[data-tema]').evaluate_all('e => e.map(s => s.dataset.tema)')
         assert temas == ['Señales verticales', 'Velocidad y luces'], temas
         assert pag.locator('[data-familia]').count() == 12
+        tema = pag.locator('[data-tema="Señales verticales"] [data-estado-tema]').inner_text()
+        assert tema == '11 familias · 66 preguntas, sin empezar', tema
         revisar('0-inicio')
 
         for f in FICHAS:
@@ -160,7 +162,7 @@ with sync_playwright() as p:
 
         # Inicio con avance: el tema suma sus familias
         tema = pag.locator('[data-tema="Señales verticales"] [data-estado-tema]').inner_text()
-        assert tema == '11 familias · Dominas 0 de 66 · 47 en camino', tema
+        assert tema == '11 familias · 66 preguntas · 47 en camino · 10 por repasar', tema
         revisar('5-inicio-con-avance')
 
         assert max(d for _, d in desborde) <= 0, ('desborde horizontal', [x for x in desborde if x[1] > 0])

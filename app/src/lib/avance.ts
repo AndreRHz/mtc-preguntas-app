@@ -35,12 +35,6 @@ export type Avance = {
   rondas: Record<string, Ronda>
 }
 
-export type Estado = 'dominada' | 'en camino' | 'pendiente'
-
-/** Dominada: acertada en la primera respuesta del día en 2 días o más. */
-export const estado = (p: AvancePregunta | undefined): Estado =>
-  !p ? 'pendiente' : p.diasBien >= 2 ? 'dominada' : p.diasBien === 1 ? 'en camino' : 'pendiente'
-
 /** Día según el reloj del celular (no UTC), como "2026-12-28". */
 export function diaLocal(fecha: Date = new Date()): string {
   const dos = (n: number) => String(n).padStart(2, '0')

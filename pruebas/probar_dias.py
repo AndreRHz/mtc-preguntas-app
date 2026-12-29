@@ -102,17 +102,17 @@ with sync_playwright() as p:
 
     resto = lambda v, *excepto: {n: v for n in VEL if n not in excepto}
     # 28 dic 22:00 en Lima = 29 dic 03:00 UTC
-    dia(lima((2026, 12, 28), 22), {54}, 'Dominas 0 de 9 | 8 en camino', {54: 0, **resto(1, 54)},
+    dia(lima((2026, 12, 28), 22), {54}, '9 preguntas | 8 en camino · 1 por repasar', {54: 0, **resto(1, 54)},
         'día 1: falla la 54 primero; acertarla después no suma')
     # 29 dic 08:00 en Lima: mismo día UTC que el anterior, pero otro día en Lima
-    dia(lima((2026, 12, 29), 8), {55}, 'Dominas 7 de 9 | 1 en camino', {54: 1, 55: 0, **resto(2, 54, 55)},
+    dia(lima((2026, 12, 29), 8), {55}, 'Dominas 7 de 9 | 1 en camino · 1 por repasar', {54: 1, 55: 0, **resto(2, 54, 55)},
         'día 2 (mismo día en UTC): cuenta como otro día; fallar la 55 la vuelve a cero')
     # 29 dic 23:30 en Lima = 30 dic 04:30 UTC: otro día en UTC, el mismo en Lima
-    dia(lima((2026, 12, 29), 23, 30), {56}, 'Dominas 7 de 9 | 1 en camino', {54: 1, 55: 0, 56: 2},
+    dia(lima((2026, 12, 29), 23, 30), {56}, 'Dominas 7 de 9 | 1 en camino · 1 por repasar', {54: 1, 55: 0, 56: 2},
         'día 2, de noche (otro día en UTC): no suma ni resta, aunque falle la 56')
     dia(lima((2026, 12, 31), 9), set(), 'Dominas 8 de 9 | 1 en camino', {54: 2, 55: 1, 56: 3},
         'día 3: la 54 llega a 2 días')
-    dia(lima((2027, 1, 1), 9), {57}, 'Dominas 8 de 9 | 0 en camino', {55: 2, 57: 0},
+    dia(lima((2027, 1, 1), 9), {57}, 'Dominas 8 de 9 | 1 por repasar', {55: 2, 57: 0},
         'día 4: la 57 estaba dominada y fallar primero la vuelve a cero')
 
     g = guardado(pag)['preguntas']
@@ -121,6 +121,64 @@ with sync_playwright() as p:
     assert (g['57']['aciertos'], g['57']['fallos']) == (5, 1), g['57']
     assert g['57']['ultima'] == '2027-01-01T14:00:00.000Z', g['57']['ultima']
     print('OK aciertos, fallos y fecha de la última respuesta')
+    assert not errores, errores
+    ctx.close()
+
+    # ---------- 1b. Por repasar: acierta ayer, falla hoy y acierta al repetir ----------
+    ctx = nueva()
+    pag = ctx.new_page()
+    pag.on('pageerror', lambda e: errores.append(str(e)))
+    pag.goto(URL)
+    pag.evaluate('localStorage.clear()')
+    assert pag.locator('[data-regla]').inner_text() == \
+        'Dominas una pregunta cuando la aciertas a la primera en 2 días de práctica seguidos.'
+    tema = pag.locator('[data-tema="Velocidad y luces"] [data-estado-tema]').inner_text()
+    assert tema == '1 familia · 9 preguntas, sin empezar', tema
+
+    def resultado(pag):
+        return {k: pag.locator(f'[data-{k}]').inner_text() for k in ('resumen', 'explica', 'falta')
+                if pag.locator(f'[data-{k}]').count()}
+
+    pag.clock.set_fixed_time(lima((2027, 1, 10), 9))
+    ronda(pag)
+    assert resultado(pag) == {'resumen': 'De las 9: 9 en camino', 'falta':
+                              '9 en camino: si mañana las aciertas a la primera, quedan dominadas.'}, resultado(pag)
+    assert inicio(pag) == '9 preguntas | 9 en camino', inicio(pag)
+
+    pag.clock.set_fixed_time(lima((2027, 1, 11), 9))
+    ronda(pag, {54})
+    r = resultado(pag)
+    assert r == {'resumen': 'De las 9: 8 dominadas · 1 por repasar', 'explica':
+                 'Esta te costó. Hoy ya no cuenta, aunque la aciertes al repetir: mañana debes acertarla a la primera.'}, r
+    assert 'Dominaste' not in pag.inner_text('main')
+    assert 'Es práctica: no cambia tu avance de hoy.' in pag.inner_text('main')
+    pag.click('text=Repetir solo las que fallé')
+    pag.wait_for_selector(LISTO)
+    assert responder(pag, True) == 54
+    siguiente(pag)
+    assert pag.locator('h2').inner_text() == 'Acertaste 1 de 1 a la primera'
+    r = resultado(pag)
+    assert r == {'resumen': 'De las 9: 8 dominadas · 1 por repasar', 'falta':
+                 '1 por repasar: aciértala a la primera mañana y otro día más.'}, r
+    assert dias(pag)[54] == 0 and guardado(pag)['preguntas']['54']['aciertos'] == 3
+    assert inicio(pag) == 'Dominas 8 de 9 | 1 por repasar', inicio(pag)
+    tema = pag.locator('[data-tema="Velocidad y luces"] [data-estado-tema]').inner_text()
+    assert tema == '1 familia · Dominas 8 de 9 · 1 por repasar', tema
+    print('OK acierta ayer, falla hoy y acierta al repetir -> por repasar')
+
+    pag.clock.set_fixed_time(lima((2027, 1, 12), 9))
+    ronda(pag)
+    assert resultado(pag) == {'resumen': 'De las 9: 8 dominadas · 1 en camino', 'falta':
+                              '1 en camino: si mañana la aciertas a la primera, queda dominada.'}, resultado(pag)
+    assert inicio(pag) == 'Dominas 8 de 9 | 1 en camino', inicio(pag)
+    print('OK al día siguiente, si la acierta -> en camino')
+
+    pag.clock.set_fixed_time(lima((2027, 1, 13), 9))
+    ronda(pag)
+    assert resultado(pag) == {'resumen': 'De las 9: 9 dominadas', 'falta':
+                              'Dominas toda la familia. Vuelve otro día para comprobar que no se te olvidó.'}, resultado(pag)
+    assert inicio(pag) == 'Dominas 9 de 9', inicio(pag)
+    print('OK un día después -> dominada')
     assert not errores, errores
     ctx.close()
 
@@ -222,7 +280,7 @@ with sync_playwright() as p:
     a.click('#familias')
     a.wait_for_selector('[data-estado]')
     ciclistas = a.locator('[data-familia=ciclistas] [data-estado]').inner_text().replace('\n', ' | ')
-    assert ciclistas == 'Dominas 0 de 9 | 2 en camino', ciclistas
+    assert ciclistas == '9 preguntas | 2 en camino', ciclistas
     print('OK la otra pestaña muestra el avance sin recargar')
 
     # Un cambio del que esta pestaña no recibió aviso tampoco se pierde
@@ -259,7 +317,7 @@ with sync_playwright() as p:
     assert g['version'] == 2 and g['ejercicios'] == {'velocidad': True} and g['rondas'] == {}, g
     assert g['preguntas']['54'] == {'aciertos': 3, 'fallos': 2, 'ultima': '2026-12-28T15:00:00.000Z', 'diasBien': 1}
     assert g['preguntas']['55'] == {'aciertos': 1, 'fallos': 4, 'ultima': '2026-12-27T15:00:00.000Z', 'diasBien': 0}
-    assert texto == 'Dominas 0 de 9 | 1 en camino', texto
+    assert texto == '9 preguntas | 1 en camino · 1 por repasar', texto
     print('OK la versión 1 pasa a la 2 sin perder aciertos, fallos ni fechas')
 
     # Respondida al día siguiente de la última fecha v1, la 54 queda dominada
