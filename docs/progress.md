@@ -90,3 +90,22 @@ Comprobado
 - Un cambio guardado del que la pestaña aún no recibió aviso no se pierde. Con la forma anterior de guardar, la prueba falla (lo probé a propósito).
 - El formato del avance no cambió (sigue en la versión 2).
 - Las dos pruebas pasan en desarrollo y en la versión compilada.
+
+## 28 de diciembre de 2026, séptima parte
+Hecho
+- 10 familias de señales verticales (57 preguntas) cargadas de `datos/fichas/senales-verticales.json`, sin copiar los textos. La app tiene 12 de 39 familias.
+- Ficha "senales" y ejercicio "elegir". Velocidad y ciclistas siguen igual.
+- Inicio agrupado por tema, con filas compactas y el avance de cada tema.
+- `pruebas/validar_fichas.py` valida el JSON; `pruebas/probar_senales.py` recorre las 10 familias.
+
+Comprobado
+- El JSON: 57 preguntas con explicación y resaltado, ids e imágenes existentes y cada respuesta correcta entre sus opciones. El validador detecta errores sembrados en una copia.
+- Las 57 explicaciones coinciden con la clave del balotario (revisadas una por una).
+- Las 10 familias completas en celular (390 px) y PC, en la versión compilada: ficha, ejercicio y preguntas, sin errores ni desborde.
+- En el ejercicio, un elemento fallado vuelve al final con nueva aparición, incluso si se falla otra vez. La correcta sale en distintas posiciones.
+- Al fallar una pregunta se resalta lo indicado en el JSON y se muestra su explicación.
+- Las imágenes 32, 141 y 197 salen a lo ancho, encima del texto (revisadas en capturas de 390 px).
+- Las pruebas anteriores (`probar_app.py` y `probar_dias.py`) pasan. El formato del avance no cambió.
+
+Sin comprobar
+- Uso en el celular real de Christian.

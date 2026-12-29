@@ -4,7 +4,7 @@
 Web instalable (PWA) para aprender las 200 preguntas del balotario A-I del MTC y aprobar el examen de conocimientos. Al fallar, enseña la familia completa, no solo la respuesta correcta.
 
 ## Siguiente paso
-Christian estudia con las dos familias en la app nueva (`app/`) y dice si recuerda mejor. Si el método funciona, se escriben las fichas que usan los dos ejercicios que ya existen.
+Christian estudia con las 12 familias de la app (todo "Señales verticales" y "Límites de velocidad") y dice si recuerda mejor. Si el método funciona, se escriben las fichas de los otros temas, con los tipos de ficha y ejercicio que ya existen.
 
 ## Fases
 ### Fase 1. Contenido base (en curso)
@@ -29,10 +29,13 @@ Lista cuando: Christian confirma que así recuerda mejor. Si no, se cambia el m�
 - [x] Avance guardado por pregunta: aciertos, fallos y fecha
 - [x] "Dominada": acertada a la primera del día en 2 días distintos
 - [x] Continuar la ronda si se recarga o se cierra la app
+- [x] Tema "Señales verticales" completo: 10 familias desde `datos/fichas/senales-verticales.json` (57 preguntas)
+- [x] Ficha "senales" y ejercicio "elegir"
+- [x] Inicio agrupado por tema, con el avance de cada tema
 - [ ] Pantallas: temas, familia, ficha, ejercicio y preguntas
 - [ ] Practicar por tema o las 200
 - [ ] Mis errores, con repaso en días distintos
-- [ ] Resto de fichas
+- [ ] Resto de fichas: 27 familias de 7 temas
 
 ### Fase 4. Simulacro
 - [ ] 40 preguntas, 40 minutos, 35 para aprobar, sin ayudas

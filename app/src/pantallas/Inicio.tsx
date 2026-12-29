@@ -1,44 +1,89 @@
-import { Disco } from '@/componentes/Disco'
-import { imagen, preguntasDe } from '@/datos/preguntas'
-import { FAMILIAS } from '@/familias'
-import { estado, type Avance } from '@/lib/avance'
 import { Button } from '@/components/ui/button'
+import { Progress } from '@/components/ui/progress'
+import { Disco } from '@/componentes/Disco'
+import { imagen, preguntasDe, TEMA_DE } from '@/datos/preguntas'
+import { FAMILIAS } from '@/familias'
+import type { Familia } from '@/familias/tipos'
+import { estado, type Avance } from '@/lib/avance'
+
+type Cuenta = { total: number; dominadas: number; enCamino: number; empezada: boolean }
+
+function contar(avance: Avance, preguntas: number[]): Cuenta {
+  const de = (e: string) => preguntas.filter((n) => estado(avance.preguntas[n]) === e).length
+  return {
+    total: preguntas.length,
+    dominadas: de('dominada'),
+    enCamino: de('en camino'),
+    empezada: preguntas.some((n) => avance.preguntas[n]),
+  }
+}
+
+/** Familias agrupadas por tema, en el orden de FAMILIAS. */
+function porTema(): [string, Familia[]][] {
+  const temas = new Map<string, Familia[]>()
+  for (const f of FAMILIAS) {
+    const tema = TEMA_DE[f.nombre] ?? 'Otros'
+    temas.set(tema, [...(temas.get(tema) ?? []), f])
+  }
+  return [...temas]
+}
 
 export function Inicio({ avance, abrir }: { avance: Avance; abrir: (id: string) => void }) {
   return (
     <>
       <h1>Aprende la regla completa, no solo la respuesta</h1>
-      <div className="mt-[26px] grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-[18px]">
-        {FAMILIAS.map((f) => {
-          const lista = preguntasDe(f.nombre)
-          const cuenta = (e: string) => lista.filter((n) => estado(avance.preguntas[n]) === e).length
-          const empezada = lista.some((n) => avance.preguntas[n])
+      <div className="mt-[26px] grid gap-9">
+        {porTema().map(([tema, familias]) => {
+          const c = contar(avance, familias.flatMap((f) => preguntasDe(f.nombre)))
           return (
-            <Button key={f.id} variant="tarjeta" data-familia={f.id} onClick={() => abrir(f.id)} className="flex-col items-stretch gap-3 p-5">
-              <span className="flex h-[190px] items-center justify-center gap-2.5" aria-hidden>
-                {f.portada.map((x, i) =>
-                  'disco' in x ? (
-                    <Disco key={i} valor={x.disco} tam={x.tam} />
-                  ) : (
-                    <img key={i} src={imagen(x.img)} alt="" style={{ height: x.alto }} className="w-auto" />
-                  ),
-                )}
-              </span>
-              <h2>{f.nombre}</h2>
-              {empezada ? (
-                <span className="font-semibold" data-estado>
-                  Dominas {cuenta('dominada')} de {lista.length}
-                  <span className="block font-normal text-muted-foreground">{cuenta('en camino')} en camino</span>
-                </span>
-              ) : (
-                <span className="font-semibold" data-estado>
-                  {lista.length} preguntas del balotario, sin empezar
-                </span>
-              )}
-            </Button>
+            <section key={tema} data-tema={tema} className="grid gap-3">
+              <div className="grid gap-1.5">
+                <h2 className="text-[25px]">{tema}</h2>
+                <p className="text-[15px] text-muted-foreground" data-estado-tema>
+                  {familias.length} {familias.length > 1 ? 'familias' : 'familia'} ·{' '}
+                  {c.empezada
+                    ? `Dominas ${c.dominadas} de ${c.total} · ${c.enCamino} en camino`
+                    : `${c.total} preguntas, sin empezar`}
+                </p>
+                <Progress value={(c.dominadas / c.total) * 100} className="h-2 bg-border" aria-label={`Avance en ${tema}`} />
+              </div>
+              <div className="grid gap-2.5 min-[700px]:grid-cols-2">
+                {familias.map((f) => (
+                  <FilaFamilia key={f.id} familia={f} cuenta={contar(avance, preguntasDe(f.nombre))} abrir={abrir} />
+                ))}
+              </div>
+            </section>
           )
         })}
       </div>
     </>
+  )
+}
+
+function FilaFamilia({ familia: f, cuenta: c, abrir }: { familia: Familia; cuenta: Cuenta; abrir: (id: string) => void }) {
+  const portada = f.portada[0]
+  return (
+    <Button variant="tarjeta" data-familia={f.id} onClick={() => abrir(f.id)} className="gap-3.5 p-3">
+      <span className="flex size-16 flex-none items-center justify-center" aria-hidden>
+        {'disco' in portada ? (
+          <Disco valor={portada.disco} tam={56} />
+        ) : (
+          <img src={imagen(portada.img)} alt="" className="max-h-16 max-w-16 object-contain" />
+        )}
+      </span>
+      <span className="grid gap-0.5">
+        <span className="text-[19px] leading-tight font-extrabold">{f.nombre}</span>
+        {c.empezada ? (
+          <span className="text-[15px]" data-estado>
+            Dominas {c.dominadas} de {c.total}
+            <span className="block font-normal text-muted-foreground">{c.enCamino} en camino</span>
+          </span>
+        ) : (
+          <span className="text-[15px]" data-estado>
+            {c.total} preguntas del balotario, sin empezar
+          </span>
+        )}
+      </span>
+    </Button>
   )
 }

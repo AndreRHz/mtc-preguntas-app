@@ -2,14 +2,13 @@ import { cn } from 'cn'
 import { imagen } from '@/datos/preguntas'
 import type { Ficha, FichaCuadricula, FichaTabla } from '@/familias/tipos'
 import { Disco } from './Disco'
+import { FichaSenales } from './FichaSenales'
 
 /** Muestra la ficha de una familia. `resaltar` marca filas o celdas por su id. */
 export function FichaVista({ ficha, resaltar = [] }: { ficha: Ficha; resaltar?: string[] }) {
-  return ficha.tipo === 'tabla' ? (
-    <Tabla ficha={ficha} resaltar={resaltar} />
-  ) : (
-    <Cuadricula ficha={ficha} resaltar={resaltar} />
-  )
+  if (ficha.tipo === 'tabla') return <Tabla ficha={ficha} resaltar={resaltar} />
+  if (ficha.tipo === 'senales') return <FichaSenales ficha={ficha} resaltar={resaltar} />
+  return <Cuadricula ficha={ficha} resaltar={resaltar} />
 }
 
 const fila = 'flex items-center gap-4 border-t px-2.5 py-2.5 first:border-t-0 max-[520px]:gap-3 max-[520px]:px-1.5'

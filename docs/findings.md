@@ -6,6 +6,11 @@
 | PWA y no app solo Android | Funciona en Android, iPhone y PC, y se publica sin tienda |
 | Sin login ni servidor | No hace falta: el avance se guarda en el dispositivo |
 | Solo para el examen (28 de diciembre de 2026) | Se enseña un valor: la clave del balotario. Antes se mostraba también "Al manejar"; se quitó de toda la app |
+| Fichas nuevas en `datos/fichas/*.json`, cargadas tal cual | El contenido se revisa fuera del código. TypeScript revisa la forma y `pruebas/validar_fichas.py`, el contenido |
+| Ficha "senales" | Grupos con título e idea; cada señal con imagen (si tiene), dibujo, significado y "ojo". `resaltar` marca una señal o un grupo entero |
+| Ejercicio "elegir" | Opciones siempre mezcladas (en el JSON la correcta va primera). Al fallar: pista, otro intento y el elemento vuelve al final, mezclado otra vez. Termina cuando cada uno se acierta al primer intento |
+| Imágenes anchas encima del texto | Si la imagen es 1,4 veces más ancha que alta (hoy la 32, 141 y 197), va a lo ancho; si no, pequeña a la izquierda. Se decide por la proporción, no por el número |
+| Inicio por tema | Con 12 familias, filas compactas agrupadas por tema y el avance de cada tema |
 | Enseñar por familias | Las opciones revisadas suelen mostrar solo la correcta; es el diferencial del proyecto |
 | Empezar con dos familias | Probar el método antes de escribir todas las fichas |
 | Stack propuesto: React, TypeScript, Vite, Tailwind, shadcn/ui | Preguntas en un JSON, sin base de datos |
@@ -41,6 +46,11 @@
 - La 87 (alternativa c) y la 153 (alternativa b) están cortadas en el PDF.
 - El simulador menciona primeros auxilios, pero no hay preguntas de eso.
 - En 96 preguntas no se puede mezclar libremente el orden, por alternativas como "todas" o "ninguna".
+
+## Señales verticales
+- Fuente: Balotario A-I y Manual de Dispositivos de Control de Tránsito Automotor para Calles y Carreteras, R.D. 26-2024-MTC/18 (secciones 2.10.1, 2.10.2 e informativas). Está en el campo `fuente` de `datos/fichas/senales-verticales.json`.
+- Las preguntas 28 (P-22C) y 50 (P-17A) dicen "señal vertical reglamentaria", pero las dos son preventivas (código P). La app respeta la clave del balotario y las enseña en "Forma y estado de la vía", con las preventivas.
+- Muchas imágenes traen el código impreso (P-60, R-30F…). Se dejan así porque también aparecen en las preguntas del balotario.
 
 ## Señales de ciclistas, peatones y escolares
 - El dibujo basta, sin mirar el código. Sin líneas: zona. Con líneas: te acercas a un cruce. Con flecha: el cruce está ahí.

@@ -38,7 +38,28 @@ export type FichaCuadricula = {
   celdas: CeldaCuadricula[]
 }
 
-export type Ficha = FichaTabla | FichaCuadricula
+export type Senal = {
+  /** Se usa en `resaltar` para marcar la señal. */
+  id: string
+  /** Número de la imagen en datos/imagenes. Algunas señales no tienen. */
+  img?: number
+  dibujo: string
+  significa: string
+  ojo?: string
+}
+
+export type FichaSenales = {
+  tipo: 'senales'
+  grupos: {
+    /** Se usa en `resaltar` para marcar el grupo entero. */
+    id: string
+    titulo: string
+    idea: string
+    senales: Senal[]
+  }[]
+}
+
+export type Ficha = FichaTabla | FichaCuadricula | FichaSenales
 
 // ---------- Ejercicios ----------
 
@@ -69,7 +90,23 @@ export type EjercicioCuadricula = {
   pistasColumna: string[]
 }
 
-export type Ejercicio = EjercicioValores | EjercicioCuadricula
+/** Elegir la respuesta entre opciones; se muestra una imagen o un texto. */
+export type EjercicioElegir = {
+  tipo: 'elegir'
+  pregunta: string
+  fin: string
+  elementos: {
+    img?: number
+    texto?: string
+    correcta: string
+    /** Se muestran mezcladas, siempre. */
+    opciones: string[]
+    /** Se muestra al elegir una opción equivocada. */
+    pista: string
+  }[]
+}
+
+export type Ejercicio = EjercicioValores | EjercicioCuadricula | EjercicioElegir
 
 // ---------- Familia ----------
 

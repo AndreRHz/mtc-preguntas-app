@@ -42,7 +42,16 @@ export const PREGUNTAS: Record<number, Pregunta> = Object.fromEntries(
 export const preguntasDe = (familia: string) =>
   Object.values(PREGUNTAS).filter((p) => p.familia === familia).map((p) => p.n)
 
-export const TOTAL_FAMILIAS = (familiasJson as unknown[]).length
+type FamiliaListada = { id: number; tema: string; familia: string }
+const LISTA = familiasJson as FamiliaListada[]
+
+export const TOTAL_FAMILIAS = LISTA.length
+
+/** Tema de cada familia, según datos/familias.json. */
+export const TEMA_DE: Record<string, string> = Object.fromEntries(LISTA.map((f) => [f.familia, f.tema]))
+
+/** Posición de cada familia en datos/familias.json. */
+export const ORDEN_FAMILIA: Record<string, number> = Object.fromEntries(LISTA.map((f) => [f.familia, f.id]))
 
 /** Ruta de la imagen NNN.png (la genera scripts/5_imagenes_app.py). */
 export const imagen = (n: number) => `${import.meta.env.BASE_URL}img/${String(n).padStart(3, '0')}.png`

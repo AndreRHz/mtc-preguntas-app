@@ -5,7 +5,7 @@ App web para aprender las 200 preguntas del examen de conocimientos de la licenc
 Proyecto independiente, sin relación con el MTC. Las preguntas salen del [balotario publicado en gob.pe](https://www.gob.pe/institucion/mtc/informes-publicaciones/1928110-examen-de-conocimientos-para-postulantes-a-licencias-de-conducir).
 
 ## Estado
-La app tiene 2 de 39 familias y 18 preguntas. El prototipo anterior sigue en `prototipo/index.html`.
+La app tiene 12 de 39 familias y 75 preguntas: todo el tema "Señales verticales" y "Límites de velocidad". El prototipo anterior sigue en `prototipo/index.html`.
 
 ## Abrir la app
 Necesita Node.js.
@@ -42,4 +42,4 @@ python scripts/4_armar_prototipo.py
 python scripts/5_imagenes_app.py
 ```
 
-Para las pruebas automáticas, instala antes el navegador con `playwright install chromium`. Prototipo: `python pruebas/probar_prototipo.py`. App: con la app abierta, `python pruebas/probar_app.py http://localhost:5173/` y `python pruebas/probar_dias.py http://localhost:5173/`.
+Para las pruebas automáticas, instala antes el navegador con `playwright install chromium`. Prototipo: `python pruebas/probar_prototipo.py`. App: `python pruebas/validar_fichas.py` (sin abrir la app) y, con la app abierta, `python pruebas/probar_app.py URL`, `python pruebas/probar_senales.py URL` y `python pruebas/probar_dias.py URL`, con la dirección de la app (por ejemplo http://localhost:5173/).

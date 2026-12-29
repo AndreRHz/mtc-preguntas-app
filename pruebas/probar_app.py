@@ -135,7 +135,7 @@ with sync_playwright() as p:
         assert p54['aciertos'] == 1 and p54['fallos'] == 1 and p54['diasBien'] == 0 and p54['ultima'][:2] == '20', p54
         assert guardado['preguntas']['56'] == {**guardado['preguntas']['56'], 'aciertos': 1, 'fallos': 0, 'diasBien': 1}
         # Un solo día: nada está dominado todavía (más casos en probar_dias.py)
-        estados = pag.locator('[data-estado]').all_inner_texts()
+        estados = [pag.locator(f'[data-familia={f}] [data-estado]').inner_text() for f in ('velocidad', 'ciclistas')]
         assert estados == ['Dominas 0 de 9\n7 en camino'] * 2, estados
         revisar('6-inicio-con-avance')
 
