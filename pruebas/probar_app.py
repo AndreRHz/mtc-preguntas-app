@@ -10,6 +10,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import sync_playwright
 
 URL = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:5173/'
@@ -18,6 +19,7 @@ Q = {p['n']: p for p in json.load(open(RAIZ / 'datos/preguntas.json', encoding='
 CLAVE = {n: 'abcd'.index(p['clave']) for n, p in Q.items()}
 FALLAR = {54, 55, 121, 125}  # se responden mal a propósito la primera vez
 CAPTURAS = tempfile.mkdtemp()
+IMAGEN_LISTA = 'i => i.complete && i.naturalWidth > 0'
 
 TAMANOS = [(390, 844, 'light', 'celular'), (1280, 800, 'dark', 'pc')]
 
@@ -40,9 +42,14 @@ with sync_playwright() as p:
             desborde.append((n, pag.evaluate('document.documentElement.scrollWidth - innerWidth')))
             texto = pag.inner_text('body').lower()
             assert 'manejar' not in texto and 'norma' not in texto, ('la app es solo para el examen', n)
-            pag.wait_for_function('[...document.images].every(i => i.complete)', timeout=10000)
-            rotas = pag.evaluate('[...document.images].filter(i => !i.naturalWidth).map(i => i.src)')
-            assert not rotas, ('imágenes rotas', n, rotas)
+            # Una imagen recién puesta puede tener complete = true y naturalWidth = 0:
+            # se espera a que todas cumplan las dos cosas.
+            try:
+                pag.wait_for_function(f'[...document.images].every({IMAGEN_LISTA})', timeout=10000)
+            except PlaywrightTimeoutError:
+                faltan = pag.evaluate(f'[...document.images].filter(i => !({IMAGEN_LISTA})(i))'
+                                      '.map(i => `${i.src} (complete=${i.complete}, naturalWidth=${i.naturalWidth})`)')
+                raise AssertionError(f'Imágenes sin cargar en {n} tras 10 s: {faltan}') from None
             foto(n)
 
         revisar('0-inicio')
