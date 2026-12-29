@@ -1,0 +1,1663 @@
+{
+  "tema": "Señales verticales",
+  "fuente": "Balotario A-I y Manual de Dispositivos de Control de Tránsito Automotor, R.D. 26-2024-MTC/18 (secciones 2.10.1, 2.10.2 e informativas)",
+  "familias": [
+    {
+      "id": "tipos-de-senal",
+      "nombre": "Tipos de señal",
+      "portada": [
+        119,
+        114,
+        142
+      ],
+      "intro": "El color y la forma te dicen el tipo antes de leer la señal.",
+      "recordar": "rojo manda, amarillo avisa, azul o verde informa. Si está pintada en el suelo, es horizontal.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "reg",
+            "titulo": "Reglamentarias o reguladoras (código R)",
+            "idea": "Mandan: limitan, prohíben u obligan. Casi todas llevan un círculo rojo. PARE y CEDA EL PASO también son de este tipo.",
+            "senales": [
+              {
+                "id": "114",
+                "img": 114,
+                "dibujo": "Placa blanca, flecha a la izquierda y SOLO",
+                "significa": "Obliga a girar a la izquierda",
+                "ojo": "No tiene círculo rojo, pero igual obliga"
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "titulo": "Preventivas (código P)",
+            "idea": "Avisan de un peligro. Son amarillas o verde limón, casi siempre en rombo.",
+            "senales": [
+              {
+                "id": "119",
+                "img": 119,
+                "dibujo": "Triángulo amarillo echado: NO ADELANTAR",
+                "significa": "Avisa de un tramo donde no se debe adelantar",
+                "ojo": "Dice \"no\", pero es amarilla: es preventiva"
+              }
+            ]
+          },
+          {
+            "id": "inf",
+            "titulo": "Informativas (código I)",
+            "idea": "Guían e informan. Son azules o verdes. Las de servicios generales avisan de teléfono, hospedaje, grifo o taller.",
+            "senales": [
+              {
+                "id": "142",
+                "img": 142,
+                "dibujo": "H blanca sobre azul",
+                "significa": "Hospital"
+              }
+            ]
+          },
+          {
+            "id": "sue",
+            "titulo": "Verticales y horizontales",
+            "idea": "Regulan el tránsito las dos: las verticales van en un poste y las horizontales son marcas pintadas en la calzada. La bocina no es una señal.",
+            "senales": [
+              {
+                "id": "197",
+                "img": 197,
+                "dibujo": "Señales en postes y ZONA ESCOLAR en la pista",
+                "significa": "Una zona escolar con los dos tipos"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué hace esta señal?",
+        "fin": "Ya reconoces los tipos",
+        "elementos": [
+          {
+            "img": 114,
+            "correcta": "Manda: obliga o prohíbe",
+            "opciones": [
+              "Manda: obliga o prohíbe",
+              "Advierte un peligro",
+              "Informa"
+            ],
+            "pista": "La palabra SOLO no da opción."
+          },
+          {
+            "img": 119,
+            "correcta": "Advierte un peligro",
+            "opciones": [
+              "Advierte un peligro",
+              "Manda: obliga o prohíbe",
+              "Informa"
+            ],
+            "pista": "Mira el color, no el texto: es amarilla."
+          },
+          {
+            "img": 142,
+            "correcta": "Informa",
+            "opciones": [
+              "Informa",
+              "Manda: obliga o prohíbe",
+              "Advierte un peligro"
+            ],
+            "pista": "Es azul."
+          },
+          {
+            "img": 103,
+            "correcta": "Manda: obliga o prohíbe",
+            "opciones": [
+              "Manda: obliga o prohíbe",
+              "Advierte un peligro",
+              "Informa"
+            ],
+            "pista": "Tiene círculo rojo."
+          },
+          {
+            "img": 181,
+            "correcta": "Advierte un peligro",
+            "opciones": [
+              "Advierte un peligro",
+              "Manda: obliga o prohíbe",
+              "Informa"
+            ],
+            "pista": "Es un rombo amarillo."
+          },
+          {
+            "img": 146,
+            "correcta": "Informa",
+            "opciones": [
+              "Informa",
+              "Manda: obliga o prohíbe",
+              "Advierte un peligro"
+            ],
+            "pista": "Es azul."
+          },
+          {
+            "img": 129,
+            "correcta": "Advierte un peligro",
+            "opciones": [
+              "Advierte un peligro",
+              "Manda: obliga o prohíbe",
+              "Informa"
+            ],
+            "pista": "Es un rombo. El verde limón también es preventivo."
+          },
+          {
+            "img": 33,
+            "correcta": "Manda: obliga o prohíbe",
+            "opciones": [
+              "Manda: obliga o prohíbe",
+              "Advierte un peligro",
+              "Informa"
+            ],
+            "pista": "El fondo es amarillo, pero lleva círculo rojo."
+          },
+          {
+            "texto": "ZONA ESCOLAR escrito en la pista",
+            "correcta": "Está pintada en el suelo",
+            "opciones": [
+              "Está pintada en el suelo",
+              "Advierte un peligro",
+              "Informa"
+            ],
+            "pista": "No está en un poste."
+          }
+        ]
+      },
+      "explicaciones": {
+        "75": "Limitar, prohibir o restringir es mandar: eso hacen las reglamentarias.",
+        "76": "Advertir de un peligro es prevenir: señales preventivas.",
+        "114": "La palabra SOLO no da opción: obliga a girar a la izquierda.",
+        "119": "Dice NO ADELANTAR, pero es amarilla y su código empieza con P: es preventiva.",
+        "177": "Teléfono, hospedaje, restaurante y taller son servicios: señales de servicios generales.",
+        "192": "Regulan las señales verticales y las marcas de la calzada. La bocina no es una señal: descarta toda opción que la incluya.",
+        "197": "Hay señales en postes (verticales) y también marcas en la pista (horizontales)."
+      },
+      "resaltar": {
+        "75": [
+          "reg"
+        ],
+        "76": [
+          "pre"
+        ],
+        "114": [
+          "114"
+        ],
+        "119": [
+          "119"
+        ],
+        "177": [
+          "inf"
+        ],
+        "192": [
+          "sue"
+        ],
+        "197": [
+          "197"
+        ]
+      }
+    },
+    {
+      "id": "prohibiciones",
+      "nombre": "Señales que prohíben",
+      "portada": [
+        18,
+        101,
+        9
+      ],
+      "intro": "El círculo rojo cruzado prohíbe lo que está dibujado, ni más ni menos.",
+      "recordar": "lo tachado en rojo está prohibido. Si el círculo es negro y dice FIN, la prohibición terminó.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "tac",
+            "titulo": "Dibujo tachado en rojo",
+            "idea": "Prohíbe lo que está dibujado.",
+            "senales": [
+              {
+                "id": "18",
+                "img": 18,
+                "dibujo": "Bocina",
+                "significa": "Prohibido usar la bocina",
+                "ojo": "En cualquier vía, sea urbana o carretera"
+              },
+              {
+                "id": "100",
+                "img": 100,
+                "dibujo": "Auto de frente",
+                "significa": "Prohibida la circulación de vehículos automotores",
+                "ojo": "Todos los automotores, no solo los autos particulares"
+              },
+              {
+                "id": "9",
+                "img": 9,
+                "dibujo": "Auto sobre un cuadriculado",
+                "significa": "Prohibido detenerse dentro de la intersección",
+                "ojo": "El cuadriculado es el cruce. No habla de estacionar"
+              },
+              {
+                "id": "r6",
+                "dibujo": "Flecha a la izquierda (señal R-6)",
+                "significa": "Prohibido voltear a la izquierda y girar en U",
+                "ojo": "El giro en U empieza hacia la izquierda, por eso también se prohíbe"
+              }
+            ]
+          },
+          {
+            "id": "ent",
+            "titulo": "Círculo rojo lleno",
+            "idea": "Cierra el paso en tu sentido.",
+            "senales": [
+              {
+                "id": "101",
+                "img": 101,
+                "dibujo": "Franja blanca y NO ENTRE",
+                "significa": "Es una vía de sentido contrario: no entres",
+                "ojo": "La calle no está cerrada: los demás vienen hacia ti"
+              }
+            ]
+          },
+          {
+            "id": "fin",
+            "titulo": "Círculo negro",
+            "idea": "La restricción termina.",
+            "senales": [
+              {
+                "id": "148",
+                "img": 148,
+                "dibujo": "Dos autos tachados en negro y FIN RESTRICCION",
+                "significa": "Fin de la prohibición de adelantar",
+                "ojo": "Dos autos lado a lado: adelantar"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué significa?",
+        "fin": "Ya reconoces todas las prohibiciones",
+        "elementos": [
+          {
+            "img": 9,
+            "correcta": "No detenerse dentro del cruce",
+            "opciones": [
+              "No detenerse dentro del cruce",
+              "No estacionar",
+              "No circular con automotores",
+              "No cargar ni descargar"
+            ],
+            "pista": "El cuadriculado representa el cruce."
+          },
+          {
+            "img": 100,
+            "correcta": "No circular con automotores",
+            "opciones": [
+              "No circular con automotores",
+              "No circular con autos particulares",
+              "No estacionar",
+              "No detenerse dentro del cruce"
+            ],
+            "pista": "El auto representa a todos los vehículos con motor."
+          },
+          {
+            "img": 18,
+            "correcta": "No usar la bocina",
+            "opciones": [
+              "No usar la bocina",
+              "No usar la bocina en carreteras",
+              "No hacer ruido",
+              "No usar la bocina en la ciudad"
+            ],
+            "pista": "No menciona ningún lugar."
+          },
+          {
+            "img": 101,
+            "correcta": "Vía de sentido contrario: no entrar",
+            "opciones": [
+              "Vía de sentido contrario: no entrar",
+              "Calle clausurada",
+              "Parar y luego entrar",
+              "No estacionar"
+            ],
+            "pista": "Puede haber autos saliendo hacia ti."
+          },
+          {
+            "img": 148,
+            "correcta": "Ya termina el no adelantar",
+            "opciones": [
+              "Ya termina el no adelantar",
+              "Prohibido adelantar",
+              "Termina el no circular",
+              "Termina el doble sentido"
+            ],
+            "pista": "Dice FIN y muestra dos autos lado a lado."
+          },
+          {
+            "texto": "R-6: prohibido voltear a la izquierda",
+            "correcta": "Ni girar a la izquierda ni en U",
+            "opciones": [
+              "Ni girar a la izquierda ni en U",
+              "Girar en U sí se puede",
+              "Solo seguir de frente"
+            ],
+            "pista": "Para girar en U también empiezas hacia la izquierda."
+          }
+        ]
+      },
+      "explicaciones": {
+        "3": "Para girar en U empiezas volteando a la izquierda: si uno está prohibido, el otro también.",
+        "9": "El cuadriculado es el área del cruce: no te detengas ahí, aunque tengas verde.",
+        "18": "Prohíbe la bocina, sin decir dónde. Las opciones que agregan un lugar no están en el dibujo.",
+        "100": "El auto representa a todos los vehículos automotores, no solo a los particulares.",
+        "101": "NO ENTRE: los vehículos vienen en sentido contrario. No es una calle cerrada ni un PARE.",
+        "148": "Dos autos lado a lado es adelantar; en negro y con FIN, la prohibición terminó."
+      },
+      "resaltar": {
+        "3": [
+          "r6"
+        ],
+        "9": [
+          "9"
+        ],
+        "18": [
+          "18"
+        ],
+        "100": [
+          "100"
+        ],
+        "101": [
+          "101"
+        ],
+        "148": [
+          "148"
+        ]
+      }
+    },
+    {
+      "id": "giros",
+      "nombre": "Sentido y giros obligatorios",
+      "portada": [
+        4,
+        107,
+        108
+      ],
+      "intro": "Tú estás abajo. Sigue la flecha: es lo que puedes hacer.",
+      "recordar": "una sola flecha es tu única opción. Dos flechas que salen del mismo punto te dejan elegir. Una flecha hacia abajo es tránsito que viene hacia ti.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "una",
+            "titulo": "Una flecha: una sola opción",
+            "idea": "No puedes ir por otro lado.",
+            "senales": [
+              {
+                "id": "4",
+                "img": 4,
+                "dibujo": "Flecha hacia arriba",
+                "significa": "Solo puedes seguir de frente"
+              },
+              {
+                "id": "103",
+                "img": 103,
+                "dibujo": "Flecha a la derecha y CIRCULACION",
+                "significa": "Circula solo hacia donde apunta",
+                "ojo": "Habla del sentido, no de qué carril usar"
+              },
+              {
+                "id": "107",
+                "img": 107,
+                "dibujo": "Flecha que regresa",
+                "significa": "Está permitido el giro en U",
+                "ojo": "No está tachada: permite"
+              }
+            ]
+          },
+          {
+            "id": "dos",
+            "titulo": "Varias flechas",
+            "idea": "Mira de dónde sale cada una.",
+            "senales": [
+              {
+                "id": "108",
+                "img": 108,
+                "dibujo": "Del mismo punto: izquierda y de frente",
+                "significa": "Tu carril permite girar a la izquierda o seguir de frente"
+              },
+              {
+                "id": "106",
+                "img": 106,
+                "dibujo": "Dos flechas opuestas y SOLO",
+                "significa": "Los dos sentidos giran a la izquierda",
+                "ojo": "Una flecha es la tuya y la otra, la del que viene"
+              },
+              {
+                "id": "104",
+                "img": 104,
+                "dibujo": "Una baja y dos suben",
+                "significa": "Vía de tres carriles: usas los dos de la derecha",
+                "ojo": "El que baja es del sentido contrario"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué puedes hacer?",
+        "fin": "Ya lees todas las flechas",
+        "elementos": [
+          {
+            "img": 4,
+            "correcta": "Solo seguir de frente",
+            "opciones": [
+              "Solo seguir de frente",
+              "Adelantar",
+              "Seguir o girar a la izquierda",
+              "Usar los dos carriles de la derecha"
+            ],
+            "pista": "Hay una sola flecha."
+          },
+          {
+            "img": 103,
+            "correcta": "Ir solo hacia donde apunta",
+            "opciones": [
+              "Ir solo hacia donde apunta",
+              "Ir por el carril derecho",
+              "Solo seguir de frente",
+              "Ir por el carril central"
+            ],
+            "pista": "Dice CIRCULACION: habla del sentido."
+          },
+          {
+            "img": 107,
+            "correcta": "Girar en U",
+            "opciones": [
+              "Girar en U",
+              "No girar en U",
+              "Girar solo a la izquierda",
+              "Solo seguir de frente"
+            ],
+            "pista": "No tiene línea que la tache."
+          },
+          {
+            "img": 108,
+            "correcta": "Girar a la izquierda o seguir",
+            "opciones": [
+              "Girar a la izquierda o seguir",
+              "Solo girar a la izquierda",
+              "Girar a la izquierda, en ambos sentidos",
+              "Girar en U"
+            ],
+            "pista": "Las dos flechas salen del mismo punto."
+          },
+          {
+            "img": 106,
+            "correcta": "Girar a la izquierda, en ambos sentidos",
+            "opciones": [
+              "Girar a la izquierda, en ambos sentidos",
+              "Girar a la izquierda o seguir",
+              "Girar: la vía no continúa",
+              "Girar en U"
+            ],
+            "pista": "Una flecha es tuya y la otra, del que viene."
+          },
+          {
+            "img": 104,
+            "correcta": "Usar los dos carriles de la derecha",
+            "opciones": [
+              "Usar los dos carriles de la derecha",
+              "Usar los tres carriles",
+              "Usar solo un carril",
+              "Usar el de la izquierda"
+            ],
+            "pista": "Cuenta las flechas que suben."
+          }
+        ]
+      },
+      "explicaciones": {
+        "4": "Una flecha hacia arriba: el único sentido es continuar de frente.",
+        "103": "La flecha marca el sentido en que debes circular, no el carril.",
+        "104": "Hay tres flechas: la que baja es del sentido contrario y las dos que suben son tuyas.",
+        "106": "Cada flecha es de un sentido: los dos giran a la izquierda sin cruzarse.",
+        "107": "El giro en U no está tachado: está permitido.",
+        "108": "Las dos flechas salen de tu carril: puedes girar a la izquierda o seguir. No es obligatorio girar."
+      },
+      "resaltar": {
+        "4": [
+          "4"
+        ],
+        "103": [
+          "103"
+        ],
+        "104": [
+          "104"
+        ],
+        "106": [
+          "106"
+        ],
+        "107": [
+          "107"
+        ],
+        "108": [
+          "108"
+        ]
+      }
+    },
+    {
+      "id": "otras-reglamentarias",
+      "nombre": "Otras señales reglamentarias",
+      "portada": [
+        110,
+        112,
+        111
+      ],
+      "intro": "Tienen círculo rojo, pero no están tachadas: obligan o autorizan lo que muestran.",
+      "recordar": "sin tachar, haz lo que ves: luces bajas, dejar distancia, ceder al que viene.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "tu",
+            "titulo": "Lo que haces tú",
+            "idea": "Obligaciones del conductor.",
+            "senales": [
+              {
+                "id": "110",
+                "img": 110,
+                "dibujo": "Faro con rayos hacia abajo",
+                "significa": "Circula con luces bajas"
+              },
+              {
+                "id": "112",
+                "img": 112,
+                "dibujo": "Dos autos, uno detrás del otro",
+                "significa": "Mantén la distancia de seguridad",
+                "ojo": "Están en el mismo carril: no habla de adelantar"
+              },
+              {
+                "id": "113",
+                "img": 113,
+                "dibujo": "Dos flechas y PREFERENCIA AL SENTIDO CONTRARIO",
+                "significa": "Pasa primero el que viene de frente",
+                "ojo": "Tú, que lees la señal, cedes"
+              }
+            ]
+          },
+          {
+            "id": "otr",
+            "titulo": "Lo que indica para otros",
+            "idea": "Peatones y carga.",
+            "senales": [
+              {
+                "id": "109",
+                "img": 109,
+                "dibujo": "Peatón y flecha a la izquierda",
+                "significa": "Los peatones caminan por la izquierda",
+                "ojo": "La orden es para el peatón"
+              },
+              {
+                "id": "111",
+                "img": 111,
+                "dibujo": "Camión y una persona al lado",
+                "significa": "Zona de carga y descarga"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué indica?",
+        "fin": "Ya las reconoces todas",
+        "elementos": [
+          {
+            "img": 110,
+            "correcta": "Circular con luces bajas",
+            "opciones": [
+              "Circular con luces bajas",
+              "Paso cebra",
+              "Pavimento deslizante",
+              "Control policial"
+            ],
+            "pista": "El dibujo es un faro."
+          },
+          {
+            "img": 112,
+            "correcta": "Dejar distancia con el de adelante",
+            "opciones": [
+              "Dejar distancia con el de adelante",
+              "Cambiar de carril",
+              "Adelantar por la izquierda",
+              "Ceder al que viene"
+            ],
+            "pista": "Los dos autos van en el mismo carril."
+          },
+          {
+            "img": 113,
+            "correcta": "Ceder al que viene de frente",
+            "opciones": [
+              "Ceder al que viene de frente",
+              "Pasar primero tú",
+              "Pasa el que llegó primero",
+              "Dejar distancia con el de adelante"
+            ],
+            "pista": "Lee el texto: la preferencia es del sentido contrario."
+          },
+          {
+            "img": 109,
+            "correcta": "Peatones por la izquierda",
+            "opciones": [
+              "Peatones por la izquierda",
+              "Peatones por la derecha",
+              "Peatón: mira a la derecha",
+              "Zona de carga y descarga"
+            ],
+            "pista": "Sigue la punta de la flecha."
+          },
+          {
+            "img": 111,
+            "correcta": "Zona de carga y descarga",
+            "opciones": [
+              "Zona de carga y descarga",
+              "Camiones por la izquierda",
+              "Peatones: cuidado con camiones",
+              "Peatones por la izquierda"
+            ],
+            "pista": "La persona está trabajando con el camión."
+          }
+        ]
+      },
+      "explicaciones": {
+        "109": "La flecha apunta a la izquierda: por ahí caminan los peatones.",
+        "110": "El dibujo es un faro con la luz hacia abajo: luces bajas.",
+        "111": "Camión con una persona al lado: ahí se puede cargar y descargar.",
+        "112": "Dos autos en el mismo carril con un espacio entre ellos: mantén la distancia.",
+        "113": "\"Preferencia al sentido contrario\": pasa el que viene. Tú, que miras la señal, cedes."
+      },
+      "resaltar": {
+        "109": [
+          "109"
+        ],
+        "110": [
+          "110"
+        ],
+        "111": [
+          "111"
+        ],
+        "112": [
+          "112"
+        ],
+        "113": [
+          "113"
+        ]
+      }
+    },
+    {
+      "id": "senales-velocidad",
+      "nombre": "Señales de velocidad",
+      "portada": [
+        33,
+        105
+      ],
+      "intro": "En estas señales, el número es una velocidad máxima. Lo que cambia es dónde se aplica.",
+      "recordar": "fondo amarillo, en la curva; cartel SALIDA, al salir de la vía. Si no tiene nada más, vale para esa vía.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "don",
+            "titulo": "¿Dónde vale el número?",
+            "idea": "Mira el fondo y el cartel de arriba.",
+            "senales": [
+              {
+                "id": "33",
+                "img": 33,
+                "dibujo": "Fondo amarillo",
+                "significa": "Velocidad máxima en la curva",
+                "ojo": "El amarillo avisa del peligro y el círculo rojo manda"
+              },
+              {
+                "id": "105",
+                "img": 105,
+                "dibujo": "Cartel SALIDA encima",
+                "significa": "Velocidad máxima al salir de la vía",
+                "ojo": "No es el límite de la vía por la que vas"
+              },
+              {
+                "id": "via",
+                "dibujo": "Fondo blanco, sin cartel",
+                "significa": "Velocidad máxima de la vía"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Dónde se aplica ese máximo?",
+        "fin": "Ya sabes dónde vale cada una",
+        "elementos": [
+          {
+            "img": 33,
+            "correcta": "En la curva",
+            "opciones": [
+              "En la curva",
+              "En zona rural",
+              "Al salir de la vía",
+              "En la vía por la que vas"
+            ],
+            "pista": "Fíjate en el fondo amarillo."
+          },
+          {
+            "img": 105,
+            "correcta": "Al salir de la vía",
+            "opciones": [
+              "Al salir de la vía",
+              "En la vía por la que vas",
+              "En la curva",
+              "En zona rural"
+            ],
+            "pista": "Lee el cartel de arriba."
+          },
+          {
+            "texto": "Círculo rojo con 60, fondo blanco y sin cartel",
+            "correcta": "En la vía por la que vas",
+            "opciones": [
+              "En la vía por la que vas",
+              "En la curva",
+              "Al salir de la vía",
+              "En zona rural"
+            ],
+            "pista": "No tiene fondo amarillo ni cartel."
+          }
+        ]
+      },
+      "explicaciones": {
+        "33": "Fondo amarillo con círculo rojo: es la velocidad máxima en la curva.",
+        "105": "El cartel SALIDA cambia el lugar: 50 es el máximo al salir, no el de la vía. Y es máximo, no mínimo."
+      },
+      "resaltar": {
+        "33": [
+          "33"
+        ],
+        "105": [
+          "105"
+        ]
+      }
+    },
+    {
+      "id": "curvas",
+      "nombre": "Curvas y caminos sinuosos",
+      "portada": [
+        115,
+        32,
+        116
+      ],
+      "intro": "Hazte dos preguntas: ¿la flecha es cuadrada o suave?, ¿hacia dónde va la primera curva?",
+      "recordar": "esquina cuadrada, curva pronunciada; línea suave, curva suave. El lado lo da la primera curva desde abajo.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "una",
+            "titulo": "Una curva",
+            "idea": "La forma de la flecha dice qué tan cerrada es.",
+            "senales": [
+              {
+                "id": "32",
+                "img": 32,
+                "dibujo": "P-1A con esquina cuadrada; P-2A con línea suave",
+                "significa": "P-1A: curva pronunciada a la derecha. P-2A: curva suave a la derecha",
+                "ojo": "La 1 es la más cerrada"
+              }
+            ]
+          },
+          {
+            "id": "var",
+            "titulo": "Varias curvas",
+            "idea": "Empieza a leer desde abajo.",
+            "senales": [
+              {
+                "id": "115",
+                "img": 115,
+                "dibujo": "Dos esquinas cuadradas",
+                "significa": "Curva y contracurva pronunciadas a la derecha"
+              },
+              {
+                "id": "116",
+                "img": 116,
+                "dibujo": "Tres o más curvas suaves",
+                "significa": "Camino sinuoso a la izquierda",
+                "ojo": "Con dos curvas sería contracurva; con más, sinuoso"
+              }
+            ]
+          },
+          {
+            "id": "den",
+            "titulo": "Ya estás en la curva",
+            "idea": "No avisa de lejos: te acompaña.",
+            "senales": [
+              {
+                "id": "117",
+                "img": 117,
+                "dibujo": "Punta negra sobre amarillo, sin rombo",
+                "significa": "Delineador: te guía por la curva",
+                "ojo": "No indica el sentido del tránsito"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué señal es?",
+        "fin": "Ya distingues las curvas",
+        "elementos": [
+          {
+            "img": 115,
+            "correcta": "Curva y contracurva pronunciadas, a la derecha",
+            "opciones": [
+              "Curva y contracurva pronunciadas, a la derecha",
+              "Curva y contracurva pronunciadas, a la izquierda",
+              "Curva y contracurva suaves, a la derecha",
+              "Camino sinuoso a la derecha"
+            ],
+            "pista": "Esquinas cuadradas. Desde abajo, ¿a qué lado va primero?"
+          },
+          {
+            "img": 116,
+            "correcta": "Camino sinuoso a la izquierda",
+            "opciones": [
+              "Camino sinuoso a la izquierda",
+              "Camino sinuoso a la derecha",
+              "Curva y contracurva suaves, a la izquierda",
+              "Curva y contracurva suaves, a la derecha"
+            ],
+            "pista": "Tiene más de dos curvas. Desde abajo, ¿a qué lado va primero?"
+          },
+          {
+            "img": 117,
+            "correcta": "Delineador: estás en la curva",
+            "opciones": [
+              "Delineador: estás en la curva",
+              "Sentido del tránsito",
+              "La vía se reduce",
+              "Puente próximo"
+            ],
+            "pista": "No es un rombo: no avisa de lejos."
+          },
+          {
+            "texto": "P-1A: flecha con esquina cuadrada",
+            "correcta": "Curva pronunciada a la derecha",
+            "opciones": [
+              "Curva pronunciada a la derecha",
+              "Curva suave a la derecha",
+              "Curva y contracurva pronunciadas, a la derecha"
+            ],
+            "pista": "La esquina es cuadrada."
+          },
+          {
+            "texto": "P-2A: flecha con línea suave",
+            "correcta": "Curva suave a la derecha",
+            "opciones": [
+              "Curva suave a la derecha",
+              "Curva pronunciada a la derecha",
+              "Camino sinuoso a la derecha"
+            ],
+            "pista": "No tiene esquina."
+          }
+        ]
+      },
+      "explicaciones": {
+        "32": "La P-1A tiene la esquina cuadrada: pronunciada. La P-2A es redondeada: suave. Las dos van a la derecha.",
+        "115": "Las esquinas son cuadradas: pronunciada. Desde abajo, la primera va a la derecha.",
+        "116": "Tiene más de dos curvas: camino sinuoso. Desde abajo, la primera va a la izquierda.",
+        "117": "No es un rombo que avisa de lejos: está puesta en la misma curva por la que circulas.",
+        "151": "Son delineadores: varias seguidas marcan el borde de la curva y te guían."
+      },
+      "resaltar": {
+        "32": [
+          "32"
+        ],
+        "115": [
+          "115"
+        ],
+        "116": [
+          "116"
+        ],
+        "117": [
+          "117"
+        ],
+        "151": [
+          "117"
+        ]
+      }
+    },
+    {
+      "id": "estado-via",
+      "nombre": "Forma y estado de la vía",
+      "portada": [
+        67,
+        118,
+        181
+      ],
+      "intro": "El dibujo muestra la forma de la vía que viene.",
+      "recordar": "bulto hacia arriba, resalto; hundido, badén. Si las líneas se juntan, la calzada se reduce.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "sue",
+            "titulo": "El suelo",
+            "idea": "Mira el perfil de la pista.",
+            "senales": [
+              {
+                "id": "67",
+                "img": 67,
+                "dibujo": "Bulto hacia arriba",
+                "significa": "Reductor de velocidad tipo resalto",
+                "ojo": "También se le llama rompemuelles"
+              },
+              {
+                "id": "118",
+                "img": 118,
+                "dibujo": "Hundido hacia abajo",
+                "significa": "Badén",
+                "ojo": "No significa que la vía tenga baches"
+              },
+              {
+                "id": "102",
+                "img": 102,
+                "dibujo": "Auto con huellas torcidas",
+                "significa": "Superficie deslizante"
+              }
+            ]
+          },
+          {
+            "id": "for",
+            "titulo": "La forma de la vía",
+            "idea": "Cómo cambia más adelante.",
+            "senales": [
+              {
+                "id": "50",
+                "img": 50,
+                "dibujo": "Las dos líneas se juntan",
+                "significa": "La calzada se reduce en ambos lados"
+              },
+              {
+                "id": "28",
+                "img": 28,
+                "dibujo": "Una flecha se suma a la otra",
+                "significa": "Se aproxima un carril adicional",
+                "ojo": "No dice que puedas adelantar"
+              },
+              {
+                "id": "181",
+                "img": 181,
+                "dibujo": "Tres flechas en círculo",
+                "significa": "Óvalo o rotonda",
+                "ojo": "Tres flechas no son tres carriles"
+              },
+              {
+                "id": "182",
+                "img": 182,
+                "dibujo": "Una pista que se corta arriba",
+                "significa": "Se acerca el final de la vía"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué viene más adelante?",
+        "fin": "Ya reconoces la forma de la vía",
+        "elementos": [
+          {
+            "img": 67,
+            "correcta": "Un resalto",
+            "opciones": [
+              "Un resalto",
+              "Un badén",
+              "Una curva sinuosa",
+              "Baches"
+            ],
+            "pista": "La línea sube."
+          },
+          {
+            "img": 118,
+            "correcta": "Un badén",
+            "opciones": [
+              "Un badén",
+              "Un resalto",
+              "Baches",
+              "Superficie deslizante"
+            ],
+            "pista": "La línea baja."
+          },
+          {
+            "img": 102,
+            "correcta": "Superficie deslizante",
+            "opciones": [
+              "Superficie deslizante",
+              "Un túnel",
+              "Una curva sinuosa",
+              "Mantener la distancia"
+            ],
+            "pista": "Mira las huellas del auto."
+          },
+          {
+            "img": 50,
+            "correcta": "Calzada reducida en ambos lados",
+            "opciones": [
+              "Calzada reducida en ambos lados",
+              "Calzada reducida a la derecha",
+              "Calzada más ancha",
+              "Calzada reducida a la izquierda"
+            ],
+            "pista": "Se mueven las dos líneas."
+          },
+          {
+            "img": 28,
+            "correcta": "Un carril adicional",
+            "opciones": [
+              "Un carril adicional",
+              "Se puede adelantar",
+              "Calzada reducida a la derecha",
+              "Se puede cambiar de carril"
+            ],
+            "pista": "Una flecha se une a la otra."
+          },
+          {
+            "img": 181,
+            "correcta": "Un óvalo o rotonda",
+            "opciones": [
+              "Un óvalo o rotonda",
+              "Una vía de tres carriles",
+              "Un camino sinuoso",
+              "Un huracán"
+            ],
+            "pista": "Las flechas dan la vuelta."
+          },
+          {
+            "img": 182,
+            "correcta": "El final de la vía",
+            "opciones": [
+              "El final de la vía",
+              "Una vía asfaltada",
+              "Una pendiente leve",
+              "Un túnel"
+            ],
+            "pista": "La pista no continúa."
+          }
+        ]
+      },
+      "explicaciones": {
+        "28": "Una flecha se une desde un lado: viene un carril adicional. No te autoriza a adelantar ni a cambiar de carril.",
+        "50": "Las dos líneas se acercan: se reduce por ambos lados.",
+        "67": "El bulto va hacia arriba: resalto. El badén se dibuja hundido.",
+        "102": "Las huellas torcidas son de un auto que resbala: superficie deslizante.",
+        "118": "El dibujo está hundido: badén. Resalto y rompemuelles son lo mismo y van hacia arriba.",
+        "181": "Las flechas giran en círculo: óvalo o rotonda.",
+        "182": "La pista se corta: se acaba la vía."
+      },
+      "resaltar": {
+        "28": [
+          "28"
+        ],
+        "50": [
+          "50"
+        ],
+        "67": [
+          "67"
+        ],
+        "102": [
+          "102"
+        ],
+        "118": [
+          "118"
+        ],
+        "181": [
+          "181"
+        ],
+        "182": [
+          "182"
+        ]
+      }
+    },
+    {
+      "id": "peligros",
+      "nombre": "Peligros y presencia en la vía",
+      "portada": [
+        131,
+        129,
+        138
+      ],
+      "intro": "Casi todas se responden con lo que está dibujado.",
+      "recordar": "elige lo que ves en el dibujo, no el lugar que te imaginas: vaca es animales, no establo; avión es vuelo bajo, no aeropuerto.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "qui",
+            "titulo": "Quién puede aparecer",
+            "idea": "Personas, animales o vehículos.",
+            "senales": [
+              {
+                "id": "129",
+                "img": 129,
+                "dibujo": "Niño con pelota",
+                "significa": "Niños jugando",
+                "ojo": "No dice zona de deportes"
+              },
+              {
+                "id": "130",
+                "img": 130,
+                "dibujo": "Tractor",
+                "significa": "Maquinaria agrícola en la vía"
+              },
+              {
+                "id": "131",
+                "img": 131,
+                "dibujo": "Vaca",
+                "significa": "Animales en la vía",
+                "ojo": "No dice establo"
+              },
+              {
+                "id": "137",
+                "img": 137,
+                "dibujo": "Camión de bomberos",
+                "significa": "Salida de vehículos de bomberos",
+                "ojo": "Avisa que salen de ahí; no habla de ceder el paso"
+              }
+            ]
+          },
+          {
+            "id": "amb",
+            "titulo": "Aire y viento",
+            "idea": "Lo que viene de fuera.",
+            "senales": [
+              {
+                "id": "136",
+                "img": 136,
+                "dibujo": "Avión",
+                "significa": "Vuelo de aviones a baja altura",
+                "ojo": "No dice aeropuerto"
+              },
+              {
+                "id": "138",
+                "img": 138,
+                "dibujo": "Solo la palmera doblada",
+                "significa": "Ráfagas de viento lateral"
+              },
+              {
+                "id": "139",
+                "img": 139,
+                "dibujo": "Palmeras y arena sobre la pista",
+                "significa": "Zona de arenamiento",
+                "ojo": "Si ves la pista, es arena; si no, es viento"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿De qué te avisa?",
+        "fin": "Ya reconoces los peligros",
+        "elementos": [
+          {
+            "img": 129,
+            "correcta": "Niños jugando",
+            "opciones": [
+              "Niños jugando",
+              "Zona de deportes",
+              "Campo deportivo",
+              "Zona urbana"
+            ],
+            "pista": "Quédate con lo que ves."
+          },
+          {
+            "img": 130,
+            "correcta": "Maquinaria agrícola en la vía",
+            "opciones": [
+              "Maquinaria agrícola en la vía",
+              "Zona rural",
+              "Vehículos pesados estacionados",
+              "Zona agrícola"
+            ],
+            "pista": "Es un tractor."
+          },
+          {
+            "img": 131,
+            "correcta": "Animales en la vía",
+            "opciones": [
+              "Animales en la vía",
+              "Un establo",
+              "Zona agrícola",
+              "Zona rural"
+            ],
+            "pista": "Es una vaca."
+          },
+          {
+            "img": 137,
+            "correcta": "Salida de vehículos de bomberos",
+            "opciones": [
+              "Salida de vehículos de bomberos",
+              "Ceder el paso a bomberos",
+              "Ceder el paso a ambulancias"
+            ],
+            "pista": "Avisa de un lugar."
+          },
+          {
+            "img": 136,
+            "correcta": "Aviones a baja altura",
+            "opciones": [
+              "Aviones a baja altura",
+              "Un aeropuerto",
+              "Ruido de aviones",
+              "Una pista de aviones"
+            ],
+            "pista": "Es un avión volando."
+          },
+          {
+            "img": 138,
+            "correcta": "Viento lateral",
+            "opciones": [
+              "Viento lateral",
+              "Arena en la vía",
+              "Una tormenta",
+              "Un desierto"
+            ],
+            "pista": "Solo hay una palmera doblada."
+          },
+          {
+            "img": 139,
+            "correcta": "Arena en la vía",
+            "opciones": [
+              "Arena en la vía",
+              "Viento lateral",
+              "Una tormenta",
+              "Un desierto"
+            ],
+            "pista": "Aparece la pista."
+          }
+        ]
+      },
+      "explicaciones": {
+        "129": "Ves a un niño con una pelota: niños jugando. Las otras hablan de lugares.",
+        "130": "Es un tractor: maquinaria agrícola en la vía.",
+        "131": "Es una vaca: animales en la vía, no un establo.",
+        "136": "El avión avisa de vuelos a baja altura. No indica un aeropuerto.",
+        "137": "Es amarilla: avisa que por ahí salen los bomberos. No es una orden de ceder el paso.",
+        "138": "Solo se ve la palmera doblada: viento lateral.",
+        "139": "Además de las palmeras se ve la pista cubierta: arena en la vía."
+      },
+      "resaltar": {
+        "129": [
+          "129"
+        ],
+        "130": [
+          "130"
+        ],
+        "131": [
+          "131"
+        ],
+        "136": [
+          "136"
+        ],
+        "137": [
+          "137"
+        ],
+        "138": [
+          "138"
+        ],
+        "139": [
+          "139"
+        ]
+      }
+    },
+    {
+      "id": "te-acercas",
+      "nombre": "Te acercas a…",
+      "portada": [
+        133,
+        132,
+        134
+      ],
+      "intro": "Un rombo amarillo avisa de lo que viene más adelante. Todavía no estás ahí.",
+      "recordar": "si la respuesta dice \"te aproximas\", va bien; si dice que ya debes parar o ceder ahí mismo, no.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "fle",
+            "titulo": "Con flecha",
+            "idea": "La señal real está más adelante.",
+            "senales": [
+              {
+                "id": "133",
+                "img": 133,
+                "dibujo": "PARE pequeño con flecha",
+                "significa": "Te aproximas a una señal de PARE",
+                "ojo": "Paras donde está el PARE, no aquí"
+              },
+              {
+                "id": "134",
+                "img": 134,
+                "dibujo": "Triángulo rojo con flecha",
+                "significa": "Te aproximas a una señal de CEDA EL PASO"
+              }
+            ]
+          },
+          {
+            "id": "sin",
+            "titulo": "Sin flecha",
+            "idea": "El dibujo es lo que viene.",
+            "senales": [
+              {
+                "id": "132",
+                "img": 132,
+                "dibujo": "Semáforo",
+                "significa": "Te aproximas a un semáforo",
+                "ojo": "No dice que esté malogrado"
+              },
+              {
+                "id": "135",
+                "img": 135,
+                "dibujo": "Boca negra en arco",
+                "significa": "Te aproximas a un túnel",
+                "ojo": "No es una orden de encender las luces"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿A qué te acercas?",
+        "fin": "Ya sabes lo que viene",
+        "elementos": [
+          {
+            "img": 133,
+            "correcta": "A una señal de PARE",
+            "opciones": [
+              "A una señal de PARE",
+              "Debes parar aquí",
+              "A una señal de CEDA EL PASO",
+              "Es un PARE, pero puedes seguir"
+            ],
+            "pista": "Es un rombo: solo avisa."
+          },
+          {
+            "img": 134,
+            "correcta": "A una señal de CEDA EL PASO",
+            "opciones": [
+              "A una señal de CEDA EL PASO",
+              "Debes ceder aquí",
+              "A una señal de PARE"
+            ],
+            "pista": "El triángulo rojo es la señal que viene."
+          },
+          {
+            "img": 132,
+            "correcta": "A un semáforo",
+            "opciones": [
+              "A un semáforo",
+              "A un semáforo malogrado",
+              "A semáforos en ola verde"
+            ],
+            "pista": "Tiene los tres colores: solo avisa."
+          },
+          {
+            "img": 135,
+            "correcta": "A un túnel",
+            "opciones": [
+              "A un túnel",
+              "A una zona de camiones",
+              "A una zona con poca visibilidad"
+            ],
+            "pista": "El arco negro es una entrada."
+          }
+        ]
+      },
+      "explicaciones": {
+        "132": "Avisa que hay un semáforo más adelante, nada más.",
+        "133": "El rombo avisa: el PARE está más adelante y ahí es donde paras.",
+        "134": "El rombo avisa: el CEDA EL PASO está más adelante y ahí es donde cedes.",
+        "135": "El arco negro es la boca de un túnel. La señal avisa; no ordena encender las luces."
+      },
+      "resaltar": {
+        "132": [
+          "132"
+        ],
+        "133": [
+          "133"
+        ],
+        "134": [
+          "134"
+        ],
+        "135": [
+          "135"
+        ]
+      }
+    },
+    {
+      "id": "servicios",
+      "nombre": "Servicios y desvíos",
+      "portada": [
+        146,
+        142,
+        140
+      ],
+      "intro": "Azul: qué hay cerca. Verde con un recorrido: cómo llegar.",
+      "recordar": "llave es taller, surtidor es grifo, llanta es llantería, H es hospital. En los recorridos, tú empiezas donde nace la línea, sin punta.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "azu",
+            "titulo": "Azules: qué hay cerca",
+            "idea": "El dibujo es el servicio.",
+            "senales": [
+              {
+                "id": "142",
+                "img": 142,
+                "dibujo": "H",
+                "significa": "Hospital",
+                "ojo": "Ni hostal ni hospedaje"
+              },
+              {
+                "id": "145",
+                "img": 145,
+                "dibujo": "Llave",
+                "significa": "Servicio mecánico"
+              },
+              {
+                "id": "146",
+                "img": 146,
+                "dibujo": "Surtidor",
+                "significa": "Grifo"
+              },
+              {
+                "id": "147",
+                "img": 147,
+                "dibujo": "Llanta",
+                "significa": "Llantería",
+                "ojo": "No habla de cadenas"
+              },
+              {
+                "id": "143",
+                "img": 143,
+                "dibujo": "Bahía al lado de la pista",
+                "significa": "Estacionamiento para emergencias"
+              },
+              {
+                "id": "144",
+                "img": 144,
+                "dibujo": "Soldado con casco",
+                "significa": "Zona militar",
+                "ojo": "El casco lo distingue de un control policial"
+              }
+            ]
+          },
+          {
+            "id": "ver",
+            "titulo": "Verdes: qué camino seguir",
+            "idea": "En las dos quieres ir a la izquierda.",
+            "senales": [
+              {
+                "id": "140",
+                "img": 140,
+                "dibujo": "Señal de no girar a la izquierda y un desvío",
+                "significa": "No puedes girar en la siguiente intersección: sigue el desvío",
+                "ojo": "Te desvías antes de llegar al cruce"
+              },
+              {
+                "id": "141",
+                "img": 141,
+                "dibujo": "El recorrido cruza y rodea la manzana",
+                "significa": "Pasa la intersección y da la vuelta a la manzana",
+                "ojo": "Te desvías después de cruzar"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué indica?",
+        "fin": "Ya las reconoces todas",
+        "elementos": [
+          {
+            "img": 142,
+            "correcta": "Hospital",
+            "opciones": [
+              "Hospital",
+              "Hostal",
+              "Hospedaje"
+            ],
+            "pista": "Piensa en salud."
+          },
+          {
+            "img": 145,
+            "correcta": "Servicio mecánico",
+            "opciones": [
+              "Servicio mecánico",
+              "Ferretería",
+              "Grifo",
+              "Llantería"
+            ],
+            "pista": "La llave sirve para reparar."
+          },
+          {
+            "img": 146,
+            "correcta": "Grifo",
+            "opciones": [
+              "Grifo",
+              "Servicio mecánico",
+              "Tienda",
+              "Llantería"
+            ],
+            "pista": "Es un surtidor."
+          },
+          {
+            "img": 147,
+            "correcta": "Llantería",
+            "opciones": [
+              "Llantería",
+              "Uso de cadenas",
+              "Servicio mecánico",
+              "Grifo"
+            ],
+            "pista": "Es una llanta."
+          },
+          {
+            "img": 143,
+            "correcta": "Estacionamiento para emergencias",
+            "opciones": [
+              "Estacionamiento para emergencias",
+              "Bahía de taxis",
+              "Estacionamiento permitido",
+              "Parqueo de vecinos"
+            ],
+            "pista": "Es un espacio al lado de la pista."
+          },
+          {
+            "img": 144,
+            "correcta": "Zona militar",
+            "opciones": [
+              "Zona militar",
+              "Control policial",
+              "Control de aduanas"
+            ],
+            "pista": "Mira el casco."
+          },
+          {
+            "img": 140,
+            "correcta": "Desvíate antes del cruce",
+            "opciones": [
+              "Desvíate antes del cruce",
+              "Cruza y rodea la manzana",
+              "La vía está interrumpida"
+            ],
+            "pista": "Busca dónde está la señal de no girar."
+          },
+          {
+            "img": 141,
+            "correcta": "Cruza y rodea la manzana",
+            "opciones": [
+              "Cruza y rodea la manzana",
+              "Desvíate antes del cruce",
+              "Hay una zona de parqueo"
+            ],
+            "pista": "Sigue la línea desde donde nace."
+          }
+        ]
+      },
+      "explicaciones": {
+        "140": "La señal pequeña prohíbe girar a la izquierda en ese cruce; por eso el recorrido se desvía antes.",
+        "141": "La línea cruza la intersección, rodea la manzana y sale a la izquierda.",
+        "142": "H de hospital.",
+        "143": "Es una bahía fuera de la pista: estacionamiento para emergencias.",
+        "144": "Un soldado con casco: zona militar.",
+        "145": "La llave es de taller: servicio mecánico.",
+        "146": "Es un surtidor de combustible: grifo.",
+        "147": "Es una llanta: llantería. Las cadenas no aparecen en el dibujo."
+      },
+      "resaltar": {
+        "140": [
+          "140"
+        ],
+        "141": [
+          "141"
+        ],
+        "142": [
+          "142"
+        ],
+        "143": [
+          "143"
+        ],
+        "144": [
+          "144"
+        ],
+        "145": [
+          "145"
+        ],
+        "146": [
+          "146"
+        ],
+        "147": [
+          "147"
+        ]
+      }
+    }
+  ]
+}
