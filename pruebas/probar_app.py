@@ -13,6 +13,8 @@ from pathlib import Path
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import sync_playwright
 
+from comun import abrir_temas
+
 URL = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:5173/'
 RAIZ = Path(__file__).resolve().parents[1]
 Q = {p['n']: p for p in json.load(open(RAIZ / 'datos/preguntas.json', encoding='utf-8'))}
@@ -55,6 +57,7 @@ with sync_playwright() as p:
         revisar('0-inicio')
         assert 'sin empezar' in pag.inner_text('main')
         for fam in ('velocidad', 'ciclistas'):
+            abrir_temas(pag)
             pag.click(f'[data-familia={fam}]')
             assert pag.url.endswith(f'#/{fam}/ficha')
             revisar(f'{fam}-1-ficha')
@@ -135,11 +138,13 @@ with sync_playwright() as p:
         assert p54['aciertos'] == 1 and p54['fallos'] == 1 and p54['diasBien'] == 0 and p54['ultima'][:2] == '20', p54
         assert guardado['preguntas']['56'] == {**guardado['preguntas']['56'], 'aciertos': 1, 'fallos': 0, 'diasBien': 1}
         # Un solo día: nada está dominado todavía (más casos en probar_dias.py)
+        abrir_temas(pag)
         estados = [pag.locator(f'[data-familia={f}] [data-estado]').inner_text() for f in ('velocidad', 'ciclistas')]
         assert estados == ['9 preguntas\n7 en camino · 2 por repasar'] * 2, estados
         revisar('6-inicio-con-avance')
 
         # El botón "atrás" del navegador
+        abrir_temas(pag)
         pag.click('[data-familia=ciclistas]')
         pag.click('text=Ya la vi, a comparar')
         pag.go_back()

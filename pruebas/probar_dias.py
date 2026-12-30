@@ -14,6 +14,8 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+from comun import abrir_temas
+
 URL = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:5173/'
 RAIZ = Path(__file__).resolve().parents[1]
 Q = {p['n']: p for p in json.load(open(RAIZ / 'datos/preguntas.json', encoding='utf-8'))}
@@ -73,7 +75,7 @@ def ronda(pag, fallar=(), repetir=False):
 
 def inicio(pag):
     pag.goto(URL)
-    pag.wait_for_selector('[data-estado]')
+    abrir_temas(pag)
     return pag.locator('[data-familia=velocidad] [data-estado]').inner_text().replace('\n', ' | ')
 
 
@@ -253,6 +255,7 @@ with sync_playwright() as p:
     pag.close()
     pag = ctx.new_page()
     pag.goto(URL)
+    abrir_temas(pag)
     pag.click('[data-familia=velocidad]')
     pag.click('nav >> text=Preguntas')
     pag.wait_for_selector('#continuada')
@@ -318,6 +321,7 @@ with sync_playwright() as p:
     # A se pone al día sin recargar
     a.click('#familias')
     a.wait_for_selector('[data-estado]')
+    abrir_temas(a)
     ciclistas = a.locator('[data-familia=ciclistas] [data-estado]').inner_text().replace('\n', ' | ')
     assert ciclistas == '9 preguntas | 2 en camino', ciclistas
     print('OK la otra pestaña muestra el avance sin recargar')
@@ -326,6 +330,7 @@ with sync_playwright() as p:
     otro = {'aciertos': 7, 'fallos': 0, 'ultima': '2026-01-01T00:00:00.000Z', 'diasBien': 3}
     a.evaluate("""o => { const g = JSON.parse(localStorage.getItem('balotario-a1-avance'));
         g.preguntas['1'] = o; localStorage.setItem('balotario-a1-avance', JSON.stringify(g)) }""", otro)
+    abrir_temas(a)
     a.click('[data-familia=velocidad]')
     a.click('nav >> text=Preguntas')
     a.wait_for_selector('#siguiente')  # sigue la ronda en la pregunta ya respondida

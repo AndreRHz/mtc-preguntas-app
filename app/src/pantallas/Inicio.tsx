@@ -1,4 +1,7 @@
+import { useEffect, useState } from 'react'
+import { ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Progress } from '@/components/ui/progress'
 import { Disco } from '@/componentes/Disco'
 import { Separados } from '@/componentes/Separados'
@@ -19,36 +22,110 @@ function porTema(): [string, Familia[]][] {
   return [...temas]
 }
 
-export function Inicio({ avance, abrir }: { avance: Avance; abrir: (id: string) => void }) {
+/**
+ * Tema que se abre al abrir o recargar la app: el primero con preguntas por
+ * repasar; si no hay, el primero en camino; si tampoco, el primero sin terminar.
+ * Si todo está dominado, el primero.
+ */
+function temaInicial(avance: Avance, temas: [string, Familia[]][]): string | undefined {
+  const cuentas = temas.map(
+    ([t, fs]) =>
+      [
+        t,
+        contar(
+          avance.preguntas,
+          fs.flatMap((f) => preguntasDe(f.nombre)),
+        ),
+      ] as const,
+  )
+  const primero = (cumple: (c: Cuenta) => boolean) => cuentas.find(([, c]) => cumple(c))?.[0]
+  return (
+    primero((c) => c.porRepasar > 0) ??
+    primero((c) => c.enCamino > 0) ??
+    primero((c) => c.dominadas < c.total) ??
+    temas[0]?.[0]
+  )
+}
+
+type Props = {
+  avance: Avance
+  abrir: (id: string) => void
+  /** Familia de la que se vuelve. Sin ella (al abrir o recargar), se usa temaInicial. */
+  desde?: string
+}
+
+export function Inicio({ avance, abrir, desde }: Props) {
+  const temas = porTema()
+  const [abiertos, setAbiertos] = useState<string[]>(() => {
+    const deFamilia = desde && FAMILIAS.find((f) => f.id === desde)
+    const tema = deFamilia ? (TEMA_DE[deFamilia.nombre] ?? 'Otros') : temaInicial(avance, temas)
+    return tema ? [tema] : []
+  })
+  const cambiar = (tema: string, abierto: boolean) =>
+    setAbiertos((a) => (abierto ? [...a, tema] : a.filter((t) => t !== tema)))
+
+  // Al volver de una familia, la pantalla queda a su altura y con el foco en ella.
+  useEffect(() => {
+    if (!desde) return
+    const fila = document.querySelector<HTMLElement>(`[data-familia="${CSS.escape(desde)}"]`)
+    fila?.scrollIntoView({ block: 'center' })
+    fila?.focus({ preventScroll: true })
+  }, [desde])
+
   return (
     <>
       <h1>Aprende la regla completa, no solo la respuesta</h1>
       <p className="mt-2 text-muted-foreground" data-regla>
         Dominas una pregunta cuando la aciertas a la primera en 2 días de práctica seguidos.
       </p>
-      <div className="mt-[26px] grid gap-9">
-        {porTema().map(([tema, familias]) => {
-          const c = contar(avance.preguntas, familias.flatMap((f) => preguntasDe(f.nombre)))
+      <div className="mt-[26px] grid gap-7">
+        {temas.map(([tema, familias]) => {
+          const c = contar(
+            avance.preguntas,
+            familias.flatMap((f) => preguntasDe(f.nombre)),
+          )
           const cuantas = `${familias.length} ${familias.length > 1 ? 'familias' : 'familia'}`
+          const abierto = abiertos.includes(tema)
           return (
-            <section key={tema} data-tema={tema} className="grid gap-3">
-              <div className="grid gap-1.5">
-                <h2 className="text-[25px]">{tema}</h2>
-                <p className="text-[15px] text-muted-foreground" data-estado-tema>
-                  <Separados
-                    partes={
-                      empezada(c) ? [cuantas, principal(c), ...resto(c)] : [cuantas, `${c.total} preguntas, sin empezar`]
-                    }
+            <Collapsible key={tema} open={abierto} onOpenChange={(v) => cambiar(tema, v)} asChild>
+              <section data-tema={tema} data-abierto={abierto || undefined} className="grid gap-3">
+                <div className="grid gap-1.5">
+                  <h2 className="text-[25px]">
+                    <CollapsibleTrigger className="group flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 text-left">
+                      {tema}
+                      <ChevronDown
+                        className="size-7 flex-none transition-transform group-data-[state=open]:rotate-180"
+                        aria-hidden
+                      />
+                    </CollapsibleTrigger>
+                  </h2>
+                  <p className="text-[15px] text-muted-foreground" data-estado-tema>
+                    <Separados
+                      partes={
+                        empezada(c)
+                          ? [cuantas, principal(c), ...resto(c)]
+                          : [cuantas, `${c.total} preguntas, sin empezar`]
+                      }
+                    />
+                  </p>
+                  <Progress
+                    value={(c.dominadas / c.total) * 100}
+                    className="h-2 bg-border"
+                    aria-label={`Avance en ${tema}`}
                   />
-                </p>
-                <Progress value={(c.dominadas / c.total) * 100} className="h-2 bg-border" aria-label={`Avance en ${tema}`} />
-              </div>
-              <div className="grid gap-2.5 min-[700px]:grid-cols-2">
-                {familias.map((f) => (
-                  <FilaFamilia key={f.id} familia={f} cuenta={contar(avance.preguntas, preguntasDe(f.nombre))} abrir={abrir} />
-                ))}
-              </div>
-            </section>
+                </div>
+                <CollapsibleContent className="grid gap-2.5 min-[700px]:grid-cols-2">
+                  {familias.map((f) => (
+                    <FilaFamilia
+                      key={f.id}
+                      familia={f}
+                      cuenta={contar(avance.preguntas, preguntasDe(f.nombre))}
+                      abrir={abrir}
+                    />
+                  ))}
+                </CollapsibleContent>
+              </section>
+            </Collapsible>
           )
         })}
       </div>
@@ -56,7 +133,15 @@ export function Inicio({ avance, abrir }: { avance: Avance; abrir: (id: string) 
   )
 }
 
-function FilaFamilia({ familia: f, cuenta: c, abrir }: { familia: Familia; cuenta: Cuenta; abrir: (id: string) => void }) {
+function FilaFamilia({
+  familia: f,
+  cuenta: c,
+  abrir,
+}: {
+  familia: Familia
+  cuenta: Cuenta
+  abrir: (id: string) => void
+}) {
   const portada = f.portada[0]
   return (
     <Button variant="tarjeta" data-familia={f.id} onClick={() => abrir(f.id)} className="gap-3.5 p-3">

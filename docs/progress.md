@@ -135,3 +135,17 @@ Comprobado
 - Contenido revisado: sin errores. El validador detecta errores sembrados en una copia (id de familia repetido entre archivos, dibujo inexistente, elemento con imagen y dibujo, familia del tema que falta).
 - Las 4 familias completas en 390 px y PC, en claro y oscuro, en la versión compilada: dibujos de 120 px o más, grupos sin señales sin hueco y resaltados al fallar.
 - Las 10 de señales verticales, `probar_app.py` y `probar_dias.py` (con el caso nuevo de práctica) pasan. El formato del avance no cambió.
+
+## 29 de diciembre de 2026, tercera parte
+Hecho
+- 9 familias de `datos/fichas/preferencia-de-paso.json` (16 preguntas) y `datos/fichas/maniobras.json` (19 preguntas), con sus 27 dibujos. La app tiene 25 de 39 familias y 137 preguntas.
+- En `maniobras.json`, a pedido del usuario, una sola frase del grupo "pro": "Cerca de un paso peatonal también está prohibido: dejar 1 metro no basta."
+- `build.assetsInlineLimit: 0` en `vite.config.ts`.
+- Inicio con temas que se abren y cierran. Al abrir o recargar, se abre el primero con preguntas por repasar, luego en camino, luego sin terminar. Al volver de una familia, su tema, a su altura.
+- `pruebas/probar_inicio.py` y `pruebas/comun.py` (abre los temas en las demás pruebas).
+
+Comprobado
+- Contenido revisado contra la clave y los dibujos: sin errores.
+- `validar_fichas.py`: 4 archivos, 23 familias y 119 preguntas, en orden.
+- En la versión compilada, en 390 px y PC: las 23 familias de los JSON completas (`probar_fichas.py`), `probar_inicio.py` (cada caso de la regla, al volver con el botón y con "atrás", al recargar y con teclado), `probar_app.py` y `probar_dias.py`.
+- El formato del avance no cambió.

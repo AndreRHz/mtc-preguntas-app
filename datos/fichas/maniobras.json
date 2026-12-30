@@ -1,0 +1,611 @@
+{
+  "tema": "Maniobras, giros y estacionamiento",
+  "fuente": "Balotario A-I; Reglamento Nacional de Tránsito, TUO D.S. 016-2009-MTC (arts. 2, 24, 98, 125, 145, 149, 154, 169, 170, 198, 199, 202, 207, 215, 219, 230 y 239)",
+  "familias": [
+    {
+      "id": "girar-carril",
+      "nombre": "Girar y cambiar de carril",
+      "portada": [
+        "girar-a-la-izquierda",
+        "cambiar-de-carril"
+      ],
+      "intro": "El orden es siempre el mismo: avisas, te ubicas y recién haces la maniobra.",
+      "recordar": "primero la direccional, después la maniobra, y la mantienes hasta terminar. Lento a la derecha, rápido a la izquierda.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "pas",
+            "titulo": "Pasos",
+            "idea": "La direccional va antes, nunca después. El claxon no la reemplaza.",
+            "senales": [
+              {
+                "id": "girar-a-la-izquierda",
+                "ilus": "girar-a-la-izquierda",
+                "dibujo": "Girar a la izquierda",
+                "significa": "Direccional izquierda, carril izquierdo con anticipación y gira con precaución",
+                "ojo": "No se gira desde cualquier carril"
+              },
+              {
+                "id": "cambiar-de-carril",
+                "ilus": "cambiar-de-carril",
+                "dibujo": "Cambiar de carril",
+                "significa": "Direccional, busca una brecha y cambia con precaución",
+                "ojo": "La direccional también es obligatoria aquí"
+              },
+              {
+                "id": "fin",
+                "dibujo": "Mientras dura la maniobra",
+                "significa": "Mantén la señal hasta terminar"
+              }
+            ]
+          },
+          {
+            "id": "car",
+            "titulo": "Dos carriles en el mismo sentido",
+            "idea": "Cada velocidad tiene su carril.",
+            "senales": [
+              {
+                "id": "carril-lento-y-rapido",
+                "ilus": "carril-lento-y-rapido",
+                "dibujo": "Azul lento, naranja rápido",
+                "significa": "El lento va por la derecha y el rápido, por la izquierda"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué corresponde?",
+        "fin": "Ya sabes hacer la maniobra",
+        "elementos": [
+          {
+            "ilus": "girar-a-la-izquierda",
+            "correcta": "Ubicarte antes en el carril izquierdo",
+            "opciones": [
+              "Ubicarte antes en el carril izquierdo",
+              "Girar desde cualquier carril",
+              "Ubicarte en el carril derecho",
+              "Usar el carril más despejado"
+            ],
+            "pista": "Piensa hacia qué lado giras."
+          },
+          {
+            "ilus": "cambiar-de-carril",
+            "correcta": "Direccional, brecha y cambio",
+            "opciones": [
+              "Direccional, brecha y cambio",
+              "Brecha, cambio y direccional",
+              "Claxon, brecha y cambio"
+            ],
+            "pista": "¿Qué va primero?"
+          },
+          {
+            "texto": "Vas lento en una vía de dos carriles del mismo sentido",
+            "correcta": "Carril derecho",
+            "opciones": [
+              "Carril derecho",
+              "Carril izquierdo",
+              "Cualquiera de los dos"
+            ],
+            "pista": "El izquierdo es para los que van más rápido."
+          },
+          {
+            "texto": "Ya empezaste a girar",
+            "correcta": "Mantener la señal hasta terminar",
+            "opciones": [
+              "Mantener la señal hasta terminar",
+              "Apagar la señal",
+              "Encender recién la señal"
+            ],
+            "pista": "La señal acompaña toda la maniobra."
+          }
+        ]
+      },
+      "explicaciones": {
+        "13": "Direccional izquierda, carril izquierdo con anticipación y giro con precaución. Las demás eligen un carril equivocado.",
+        "14": "Primero la direccional, después la brecha y al final el cambio. El claxon no reemplaza a la direccional.",
+        "42": "Se señaliza durante toda la maniobra, hasta terminarla.",
+        "82": "El lento va por la derecha y el rápido, por la izquierda."
+      },
+      "resaltar": {
+        "13": [
+          "girar-a-la-izquierda"
+        ],
+        "14": [
+          "cambiar-de-carril"
+        ],
+        "42": [
+          "fin"
+        ],
+        "82": [
+          "carril-lento-y-rapido"
+        ]
+      }
+    },
+    {
+      "id": "brazo",
+      "nombre": "Señales con el brazo",
+      "portada": [
+        "brazo-arriba",
+        "brazo-abajo",
+        "brazo-horizontal"
+      ],
+      "intro": "Siempre es el brazo izquierdo, por tu ventana. Ves el auto desde atrás.",
+      "recordar": "hacia abajo, freno; hacia arriba, derecha; extendido, izquierda. Primero van las luces; el brazo es solo para casos de fuerza mayor.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "tre",
+            "titulo": "Las tres señales",
+            "idea": "Se diferencian por la posición del antebrazo.",
+            "senales": [
+              {
+                "id": "brazo-abajo",
+                "ilus": "brazo-abajo",
+                "dibujo": "Antebrazo hacia abajo, en ángulo recto",
+                "significa": "Voy a bajar la velocidad o a detenerme",
+                "ojo": "Lo primero son las luces intermitentes"
+              },
+              {
+                "id": "brazo-arriba",
+                "ilus": "brazo-arriba",
+                "dibujo": "Antebrazo hacia arriba, en ángulo recto",
+                "significa": "Voy a girar o cambiar de carril a la derecha",
+                "ojo": "Se hace con el brazo izquierdo, no con el derecho"
+              },
+              {
+                "id": "brazo-horizontal",
+                "ilus": "brazo-horizontal",
+                "dibujo": "Brazo extendido hacia afuera",
+                "significa": "Voy a girar o cambiar de carril a la izquierda"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué va a hacer este conductor?",
+        "fin": "Ya lees las tres señales",
+        "elementos": [
+          {
+            "ilus": "brazo-abajo",
+            "correcta": "Frenar o detenerse",
+            "opciones": [
+              "Frenar o detenerse",
+              "Ir a la derecha",
+              "Ir a la izquierda"
+            ],
+            "pista": "Apunta hacia el suelo."
+          },
+          {
+            "ilus": "brazo-arriba",
+            "correcta": "Ir a la derecha",
+            "opciones": [
+              "Ir a la derecha",
+              "Ir a la izquierda",
+              "Frenar o detenerse"
+            ],
+            "pista": "El brazo no puede apuntar a la derecha, por eso va hacia arriba."
+          },
+          {
+            "ilus": "brazo-horizontal",
+            "correcta": "Ir a la izquierda",
+            "opciones": [
+              "Ir a la izquierda",
+              "Ir a la derecha",
+              "Frenar o detenerse"
+            ],
+            "pista": "Apunta hacia ese lado."
+          },
+          {
+            "texto": "Vas a frenar y tus luces funcionan",
+            "correcta": "Luces intermitentes",
+            "opciones": [
+              "Luces intermitentes",
+              "Antebrazo hacia abajo",
+              "Luces bajas",
+              "Luces direccionales"
+            ],
+            "pista": "El brazo es solo para casos de fuerza mayor."
+          }
+        ]
+      },
+      "explicaciones": {
+        "34": "Para frenar: luces intermitentes y, solo en caso de fuerza mayor, el antebrazo izquierdo hacia abajo. La opción que solo menciona el brazo está incompleta.",
+        "44": "Derecha es antebrazo izquierdo hacia arriba. Extendido hacia afuera es izquierda."
+      },
+      "resaltar": {
+        "34": [
+          "brazo-abajo"
+        ],
+        "44": [
+          "brazo-arriba"
+        ]
+      }
+    },
+    {
+      "id": "distancia-senalizar",
+      "nombre": "Distancia para señalizar",
+      "portada": [
+        "distancia-ciudad",
+        "distancia-carretera"
+      ],
+      "intro": "La direccional se enciende antes de girar. Cuánto antes depende de dónde estés.",
+      "recordar": "ciudad, 20; carretera, 30. A más velocidad, avisas con más distancia.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "dis",
+            "titulo": "¿Con cuánta distancia?",
+            "idea": "Es la distancia mínima antes de la maniobra.",
+            "senales": [
+              {
+                "id": "distancia-ciudad",
+                "ilus": "distancia-ciudad",
+                "dibujo": "Vía urbana",
+                "significa": "Por lo menos 20 metros antes",
+                "ojo": "Vale para girar a la izquierda, a la derecha o en U"
+              },
+              {
+                "id": "distancia-carretera",
+                "ilus": "distancia-carretera",
+                "dibujo": "Carretera",
+                "significa": "Por lo menos 30 metros antes"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Con cuánta distancia mínima señalizas?",
+        "fin": "Ya sabes las dos distancias",
+        "elementos": [
+          {
+            "texto": "Avenida: vas a girar a la derecha",
+            "correcta": "20 metros",
+            "opciones": [
+              "20 metros",
+              "30 metros",
+              "3 metros",
+              "2 metros"
+            ],
+            "pista": "Es una vía urbana."
+          },
+          {
+            "texto": "Carretera: vas a girar a la izquierda",
+            "correcta": "30 metros",
+            "opciones": [
+              "30 metros",
+              "20 metros",
+              "3 metros",
+              "2 metros"
+            ],
+            "pista": "Aquí se va más rápido."
+          },
+          {
+            "texto": "Calle: vas a girar en U",
+            "correcta": "20 metros",
+            "opciones": [
+              "20 metros",
+              "30 metros",
+              "1 metro",
+              "3 metros"
+            ],
+            "pista": "Es una vía urbana."
+          }
+        ]
+      },
+      "explicaciones": {
+        "194": "En vía urbana son 20 metros, para cualquier giro.",
+        "195": "En carretera son 30 metros: se va más rápido y hay que avisar antes."
+      },
+      "resaltar": {
+        "194": [
+          "distancia-ciudad"
+        ],
+        "195": [
+          "distancia-carretera"
+        ]
+      }
+    },
+    {
+      "id": "adelantar",
+      "nombre": "Adelantar",
+      "portada": [
+        "adelantar",
+        "te-adelantan"
+      ],
+      "intro": "Mira si eres tú quien adelanta o si te adelantan a ti.",
+      "recordar": "se adelanta por la izquierda y con direccional, no con bocina. Si te adelantan, no aceleres.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "tu",
+            "titulo": "Cuando tú adelantas",
+            "idea": "Sales, pasas y vuelves a tu carril.",
+            "senales": [
+              {
+                "id": "adelantar",
+                "ilus": "adelantar",
+                "dibujo": "El azul pasa al naranja",
+                "significa": "Por la izquierda, salvo excepciones, y regresas a tu carril"
+              },
+              {
+                "id": "boc",
+                "dibujo": "Bocina para avisar que vas a adelantar",
+                "significa": "Está prohibido",
+                "ojo": "Aunque el sonido sea suave y no haya una señal que lo prohíba"
+              }
+            ]
+          },
+          {
+            "id": "otr",
+            "titulo": "Cuando te adelantan",
+            "idea": "Facilita la maniobra.",
+            "senales": [
+              {
+                "id": "te-adelantan",
+                "ilus": "te-adelantan",
+                "dibujo": "El naranja te está pasando",
+                "significa": "No aumentes la velocidad hasta que termine",
+                "ojo": "Tampoco frenes de golpe ni te detengas"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué corresponde?",
+        "fin": "Ya sabes adelantar",
+        "elementos": [
+          {
+            "ilus": "adelantar",
+            "correcta": "Pasar por la izquierda y volver",
+            "opciones": [
+              "Pasar por la izquierda y volver",
+              "Pasar por la derecha",
+              "Pasar por la berma",
+              "Pasar por cualquier lado"
+            ],
+            "pista": "Sigue la flecha blanca."
+          },
+          {
+            "ilus": "te-adelantan",
+            "correcta": "No aumentar la velocidad",
+            "opciones": [
+              "No aumentar la velocidad",
+              "Acelerar para que no pase",
+              "Frenar de golpe",
+              "Detenerte"
+            ],
+            "pista": "Deja que termine sin crear otro peligro."
+          },
+          {
+            "texto": "Quieres avisar que vas a adelantar",
+            "correcta": "Usar la direccional",
+            "opciones": [
+              "Usar la direccional",
+              "Tocar la bocina suavemente",
+              "Tocar la bocina, si no hay señal que lo prohíba"
+            ],
+            "pista": "La bocina es solo para evitar situaciones peligrosas."
+          }
+        ]
+      },
+      "explicaciones": {
+        "20": "Mientras te pasan, no aumentas la velocidad. Tampoco frenas drásticamente ni te detienes.",
+        "38": "Se adelanta por la izquierda, salvo excepciones, y luego se vuelve al carril original.",
+        "69": "La bocina es para evitar situaciones peligrosas, no para avisar que vas a adelantar."
+      },
+      "resaltar": {
+        "20": [
+          "te-adelantan"
+        ],
+        "38": [
+          "adelantar"
+        ],
+        "69": [
+          "boc"
+        ]
+      }
+    },
+    {
+      "id": "estacionar",
+      "nombre": "Detenerse, estacionar y retroceder",
+      "portada": [
+        "detenerse-a-la-derecha"
+      ],
+      "intro": "Separa tres cosas: cómo te detienes, dónde no puedes estacionar y qué excepciones hay.",
+      "recordar": "te detienes a la derecha, en tu sentido y con intermitentes. Zona rígida: no se estaciona. Más de 48 horas sin conductor: abandono.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "com",
+            "titulo": "Detenerse",
+            "idea": "Para recoger o dejar pasajeros, solo en lugares autorizados.",
+            "senales": [
+              {
+                "id": "detenerse-a-la-derecha",
+                "ilus": "detenerse-a-la-derecha",
+                "dibujo": "¿Cómo?",
+                "significa": "En el sentido de la circulación, en el carril derecho y con luces intermitentes",
+                "ojo": "No son las luces altas ni el carril izquierdo"
+              }
+            ]
+          },
+          {
+            "id": "pro",
+            "titulo": "Dónde está prohibido estacionar",
+            "idea": "Donde tapas la vista o el paso de otros: curvas, intersecciones, aceras, garajes, recintos militares o policiales y salidas de espectáculos en funcionamiento. Cerca de un paso peatonal también está prohibido: dejar 1 metro no basta.",
+            "senales": []
+          },
+          {
+            "id": "def",
+            "titulo": "Dos conceptos",
+            "idea": "Se preguntan tal cual.",
+            "senales": [
+              {
+                "id": "rig",
+                "dibujo": "Zona rígida",
+                "significa": "Área de la vía donde se prohíbe estacionar",
+                "ojo": "No prohíbe circular ni caminar"
+              },
+              {
+                "id": "aba",
+                "dibujo": "Abandono",
+                "significa": "Vehículo sin conductor más de 48 horas, aunque esté en un lugar permitido",
+                "ojo": "No son 72 ni 96 horas"
+              }
+            ]
+          },
+          {
+            "id": "exc",
+            "titulo": "Excepciones",
+            "idea": "Desconfía de \"nunca\" y de \"está permitido\" a secas.",
+            "senales": [
+              {
+                "id": "ret",
+                "dibujo": "Retroceder",
+                "significa": "Prohibido, salvo casos estrictamente justificados"
+              },
+              {
+                "id": "eme",
+                "dibujo": "Vehículo de emergencia",
+                "significa": "Puede estacionar en un lugar no permitido, si es imprescindible"
+              },
+              {
+                "id": "aut",
+                "dibujo": "Autoridad competente",
+                "significa": "Puede prohibir o restringir la circulación o el estacionamiento, cuando la situación lo justifique"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué corresponde?",
+        "fin": "Ya sabes dónde y cómo",
+        "elementos": [
+          {
+            "texto": "Dejar a un pasajero",
+            "correcta": "Solo en un lugar autorizado",
+            "opciones": [
+              "Solo en un lugar autorizado",
+              "En cualquier lugar",
+              "En el carril izquierdo"
+            ],
+            "pista": "También vale para recogerlo."
+          },
+          {
+            "ilus": "detenerse-a-la-derecha",
+            "correcta": "Carril derecho, con intermitentes",
+            "opciones": [
+              "Carril derecho, con intermitentes",
+              "Carril izquierdo, con intermitentes",
+              "Carril derecho, con luces altas"
+            ],
+            "pista": "Mira el lado de la vía y las luces."
+          },
+          {
+            "texto": "Estacionar frente a un garaje",
+            "correcta": "Prohibido",
+            "opciones": [
+              "Prohibido",
+              "Permitido",
+              "Permitido solo de noche"
+            ],
+            "pista": "Tapas el paso de otros."
+          },
+          {
+            "texto": "Zona rígida",
+            "correcta": "No se puede estacionar",
+            "opciones": [
+              "No se puede estacionar",
+              "No se puede circular",
+              "No pueden pasar peatones"
+            ],
+            "pista": "Los autos sí pasan por ahí."
+          },
+          {
+            "texto": "Auto en un lugar permitido, sin conductor desde hace 3 días",
+            "correcta": "Se considera abandonado",
+            "opciones": [
+              "Se considera abandonado",
+              "Aún no es abandono",
+              "No hay una regla sobre eso"
+            ],
+            "pista": "Convierte los días en horas y compáralas con 48."
+          },
+          {
+            "texto": "Retroceder",
+            "correcta": "Solo en casos justificados",
+            "opciones": [
+              "Solo en casos justificados",
+              "Nunca",
+              "Siempre, menos en carreteras",
+              "Siempre"
+            ],
+            "pista": "Está prohibido, pero hay excepciones."
+          },
+          {
+            "texto": "Ambulancia en un lugar no permitido",
+            "correcta": "Permitido, si es imprescindible",
+            "opciones": [
+              "Permitido, si es imprescindible",
+              "Prohibido siempre",
+              "Permitido siempre"
+            ],
+            "pista": "Es una excepción con una condición."
+          }
+        ]
+      },
+      "explicaciones": {
+        "1": "Solo se recoge o deja pasajeros en lugares autorizados. \"En cualquier lugar\" es la trampa.",
+        "17": "Curvas, intersecciones, garajes y recintos militares o policiales: está prohibido en todos.",
+        "52": "La zona rígida prohíbe estacionar. No prohíbe circular ni el paso de peatones.",
+        "161": "Está prohibido retroceder, salvo en casos estrictamente justificados. \"Nunca\" es demasiado absoluto.",
+        "163": "Un vehículo de emergencia puede hacerlo si es imprescindible. Las demás opciones describen lugares prohibidos.",
+        "164": "Son más de 48 horas sin conductor en un lugar permitido.",
+        "167": "La autoridad puede prohibir o restringir, pero solo cuando la situación lo justifique. No necesita el permiso del conductor.",
+        "169": "En tu sentido, en el carril derecho y con intermitentes. Las demás cambian el lado o las luces."
+      },
+      "resaltar": {
+        "1": [
+          "com"
+        ],
+        "17": [
+          "pro"
+        ],
+        "52": [
+          "rig"
+        ],
+        "161": [
+          "ret"
+        ],
+        "163": [
+          "eme",
+          "pro"
+        ],
+        "164": [
+          "aba"
+        ],
+        "167": [
+          "aut"
+        ],
+        "169": [
+          "detenerse-a-la-derecha"
+        ]
+      }
+    }
+  ]
+}

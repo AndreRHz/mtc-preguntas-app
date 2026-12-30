@@ -15,6 +15,8 @@
 | Dibujos propios ("ilus") en `datos/ilustraciones/<nombre>.svg` | Para lo que el balotario no dibuja o dibuja mal (luces, líneas). Van en señales, elementos del ejercicio y portada (un número es una imagen; un texto, un dibujo). Vite los toma de `datos/` al compilar, sin script de copia. Traen su propio fondo, así que se ven igual en claro y oscuro |
 | Dibujos a 128 px en la ficha | En las líneas hay que distinguir de qué lado está cada una. La prueba exige 120 px o más |
 | Grupos sin señales | Solo título e idea, sin cuadrícula vacía. Se resaltan igual que los demás |
+| `build.assetsInlineLimit: 0` en Vite | Un SVG de menos de 4 KB se incrustaría en el código y perdería su nombre de archivo, que las pruebas buscan |
+| Temas que se abren y cierran en el inicio | Con 25 familias la lista es larga en el celular. Cerrado, el tema muestra nombre, avance y barra. Al abrir o recargar la app se abre el primer tema con preguntas por repasar; si no hay, el primero en camino; si tampoco, el primero sin terminar (si todo está dominado, el primero). Al volver de una familia se abre su tema y la pantalla queda a su altura, con el foco en ella. Qué temas abriste no se guarda |
 | Enseñar por familias | Las opciones revisadas suelen mostrar solo la correcta; es el diferencial del proyecto |
 | Empezar con dos familias | Probar el método antes de escribir todas las fichas |
 | Stack propuesto: React, TypeScript, Vite, Tailwind, shadcn/ui | Preguntas en un JSON, sin base de datos |
@@ -69,6 +71,15 @@
 - Las preguntas 10, 84, 93 y 97 siguen la clave del balotario, sin confirmarla en la norma.
 - La 93 también tiene imagen en el balotario, pero es muy pequeña; la ficha usa el dibujo `flechas-inclinadas`.
 - Revisado contra preguntas.json, familias.json y los dibujos: sin errores. Las 27 explicaciones siguen la clave.
+
+## Preferencia de paso
+- Fuentes (campo `fuente` de `datos/fichas/preferencia-de-paso.json`): Balotario A-I; Reglamento Nacional de Tránsito, TUO D.S. 016-2009-MTC (arts. 125, 178, 179, 181, 183 a 187, 192 y 208).
+- Revisado contra preguntas.json, familias.json y los dibujos: sin errores. Las 16 explicaciones siguen la clave.
+
+## Maniobras, giros y estacionamiento
+- Fuentes (campo `fuente` de `datos/fichas/maniobras.json`): Balotario A-I; Reglamento Nacional de Tránsito, TUO D.S. 016-2009-MTC (arts. 2, 24, 98, 125, 145, 149, 154, 169, 170, 198, 199, 202, 207, 215, 219, 230 y 239).
+- Revisado contra preguntas.json, familias.json y los dibujos: sin errores. Las 19 explicaciones siguen la clave.
+- El grupo "Dónde está prohibido estacionar" decía "A 1 metro de un paso peatonal también está prohibido", pero la pregunta 163 dice "después de 1 metro". El usuario lo cambió (29 de diciembre de 2026) a "Cerca de un paso peatonal también está prohibido: dejar 1 metro no basta".
 
 ## Señales de ciclistas, peatones y escolares
 - El dibujo basta, sin mirar el código. Sin líneas: zona. Con líneas: te acercas a un cruce. Con flecha: el cruce está ahí.

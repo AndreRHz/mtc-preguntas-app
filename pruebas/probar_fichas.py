@@ -17,6 +17,8 @@ from PIL import Image
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import sync_playwright
 
+from comun import abrir_temas
+
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 URL = ARGS[0] if ARGS else 'http://localhost:4173/'
 RAIZ = Path(__file__).resolve().parents[1]
@@ -69,7 +71,7 @@ with sync_playwright() as p:
             pag.screenshot(path=f'{CAPTURAS}/{nombre}-{n}.png', full_page=True)
 
         # Inicio: los temas en el orden de familias.json, con todas las familias
-        pag.wait_for_selector('[data-familia]')
+        abrir_temas(pag)
         temas = pag.locator('[data-tema]').evaluate_all('e => e.map(s => s.dataset.tema)')
         assert temas == TEMAS, temas
         assert pag.locator('[data-familia]').count() == len(EN_APP)
@@ -83,6 +85,7 @@ with sync_playwright() as p:
 
         for f in FICHAS:
             fid = f['id']
+            abrir_temas(pag)
             pag.click(f'[data-familia="{fid}"]')
             pag.wait_for_selector(f'h2:text-is("{f["nombre"]}")')
 

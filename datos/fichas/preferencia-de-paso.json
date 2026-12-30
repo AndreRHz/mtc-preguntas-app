@@ -1,0 +1,542 @@
+{
+  "tema": "Preferencia de paso",
+  "fuente": "Balotario A-I; Reglamento Nacional de Tránsito, TUO D.S. 016-2009-MTC (arts. 125, 178, 179, 181, 183 a 187, 192 y 208)",
+  "familias": [
+    {
+      "id": "quien-pasa",
+      "nombre": "Quién pasa primero",
+      "portada": [
+        "cruce-otro-por-la-derecha",
+        "rotonda-otro-circula",
+        "pendiente-tu-subes"
+      ],
+      "intro": "Tú eres el auto azul. Sin PARE, CEDA EL PASO ni semáforo, la preferencia sale de estas reglas.",
+      "recordar": "pasa el que ya entró. Si llegan a la vez, pasa el que viene por la derecha. En la rotonda, el que circula; en la pendiente, el que sube. La bocina, las luces y acelerar no dan preferencia.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "int",
+            "titulo": "Intersección sin señales",
+            "idea": "Primero mira si alguien ya entró. Si llegan juntos, mira a tu derecha.",
+            "senales": [
+              {
+                "id": "cruce-otro-ya-entro",
+                "ilus": "cruce-otro-ya-entro",
+                "dibujo": "El naranja ya está dentro del cruce",
+                "significa": "Pasa el que entró primero",
+                "ojo": "Aunque venga por tu izquierda"
+              },
+              {
+                "id": "cruce-otro-por-la-derecha",
+                "ilus": "cruce-otro-por-la-derecha",
+                "dibujo": "Llegan a la vez y el naranja viene por tu derecha",
+                "significa": "Pasa el que viene por la derecha del otro",
+                "ojo": "Si viene por tu izquierda, pasas tú"
+              },
+              {
+                "id": "cruce-doble-sentido",
+                "ilus": "cruce-doble-sentido",
+                "dibujo": "La vía del naranja es de doble sentido y la tuya, de uno solo",
+                "significa": "Tiene prioridad la vía de doble sentido",
+                "ojo": "Cuando las dos vías son de igual clasificación"
+              }
+            ]
+          },
+          {
+            "id": "esp",
+            "titulo": "Lugares especiales",
+            "idea": "Cada uno tiene su propia regla.",
+            "senales": [
+              {
+                "id": "rotonda-otro-circula",
+                "ilus": "rotonda-otro-circula",
+                "dibujo": "El naranja ya da la vuelta y tú quieres entrar",
+                "significa": "Pasa el que circula por la rotonda"
+              },
+              {
+                "id": "pendiente-tu-subes",
+                "ilus": "pendiente-tu-subes",
+                "dibujo": "Pendiente donde solo cabe un vehículo",
+                "significa": "Pasa el que sube",
+                "ojo": "El que baja debe esperar"
+              },
+              {
+                "id": "tren",
+                "ilus": "tren",
+                "dibujo": "Cruce con una vía férrea",
+                "significa": "El tren siempre pasa primero",
+                "ojo": "Aquí no importa quién llegó antes ni quién viene por la derecha"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Quién pasa primero? Tú eres el auto azul.",
+        "fin": "Ya sabes quién pasa",
+        "elementos": [
+          {
+            "ilus": "cruce-otro-por-la-derecha",
+            "correcta": "El otro",
+            "opciones": [
+              "El otro",
+              "Tú"
+            ],
+            "pista": "Llegan a la vez. ¿Quién está a la derecha de quién?"
+          },
+          {
+            "ilus": "cruce-otro-por-la-izquierda",
+            "correcta": "Tú",
+            "opciones": [
+              "Tú",
+              "El otro"
+            ],
+            "pista": "Llegan a la vez. Tú estás a la derecha del naranja."
+          },
+          {
+            "ilus": "cruce-otro-ya-entro",
+            "correcta": "El otro",
+            "opciones": [
+              "El otro",
+              "Tú"
+            ],
+            "pista": "Antes de mirar la derecha, mira si alguien ya está dentro."
+          },
+          {
+            "ilus": "cruce-doble-sentido",
+            "correcta": "El otro",
+            "opciones": [
+              "El otro",
+              "Tú"
+            ],
+            "pista": "La línea amarilla indica que su vía es de doble sentido."
+          },
+          {
+            "ilus": "rotonda-otro-circula",
+            "correcta": "El otro",
+            "opciones": [
+              "El otro",
+              "Tú"
+            ],
+            "pista": "Tú todavía no entras a la rotonda."
+          },
+          {
+            "ilus": "rotonda-tu-circulas",
+            "correcta": "Tú",
+            "opciones": [
+              "Tú",
+              "El otro"
+            ],
+            "pista": "Tú ya circulas por la rotonda."
+          },
+          {
+            "ilus": "pendiente-tu-subes",
+            "correcta": "Tú",
+            "opciones": [
+              "Tú",
+              "El otro"
+            ],
+            "pista": "Mira quién sube."
+          },
+          {
+            "ilus": "pendiente-tu-bajas",
+            "correcta": "El otro",
+            "opciones": [
+              "El otro",
+              "Tú"
+            ],
+            "pista": "Mira quién sube."
+          },
+          {
+            "ilus": "tren",
+            "correcta": "El tren",
+            "opciones": [
+              "El tren",
+              "Tú",
+              "El que llega primero"
+            ],
+            "pista": "Es una vía férrea."
+          }
+        ]
+      },
+      "explicaciones": {
+        "15": "En un cruce con la vía férrea, el tren siempre tiene preferencia, llegue quien llegue primero.",
+        "30": "Si las dos vías son de igual clasificación, la de doble sentido tiene prioridad sobre la de un solo sentido.",
+        "35": "Llegan a la vez y sin señales: pasa el que se aproxima por la derecha del otro.",
+        "36": "Si uno ya entró al cruce, pasa él. La bocina y el cambio de luces no dan preferencia.",
+        "37": "Pasa el que ya circula por la rotonda. El que quiere entrar, espera.",
+        "41": "En una pendiente donde solo cabe un vehículo, el que sube tiene preferencia."
+      },
+      "resaltar": {
+        "15": [
+          "tren"
+        ],
+        "30": [
+          "cruce-doble-sentido"
+        ],
+        "35": [
+          "cruce-otro-por-la-derecha"
+        ],
+        "36": [
+          "cruce-otro-ya-entro"
+        ],
+        "37": [
+          "rotonda-otro-circula"
+        ],
+        "41": [
+          "pendiente-tu-subes"
+        ]
+      }
+    },
+    {
+      "id": "pare-ceda",
+      "nombre": "PARE y CEDA EL PASO",
+      "portada": [
+        "senal-pare",
+        "senal-ceda"
+      ],
+      "intro": "En las dos cedes el paso. La diferencia es si paras siempre o solo cuando hace falta.",
+      "recordar": "en PARE paras siempre, aunque no venga nadie. En CEDA EL PASO bajas la velocidad y paras solo si es necesario.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "dos",
+            "titulo": "Compáralas",
+            "idea": "Después de cumplirlas, continúas con precaución.",
+            "senales": [
+              {
+                "id": "senal-pare",
+                "ilus": "senal-pare",
+                "dibujo": "PARE, en un poste o pintado en la vía",
+                "significa": "Para por completo, cede el paso y luego continúa",
+                "ojo": "Bajar la velocidad no basta"
+              },
+              {
+                "id": "senal-ceda",
+                "ilus": "senal-ceda",
+                "dibujo": "CEDA EL PASO",
+                "significa": "Baja la velocidad, para si es necesario y cede el paso",
+                "ojo": "Cedes a los peatones y vehículos de la vía transversal, no solo a los de emergencia"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué debes hacer?",
+        "fin": "Ya las distingues",
+        "elementos": [
+          {
+            "texto": "PARE y no viene nadie",
+            "correcta": "Parar por completo y luego seguir",
+            "opciones": [
+              "Parar por completo y luego seguir",
+              "Bajar la velocidad y seguir",
+              "Seguir sin parar"
+            ],
+            "pista": "En PARE no importa si viene alguien."
+          },
+          {
+            "texto": "CEDA EL PASO y no viene nadie",
+            "correcta": "Bajar la velocidad y seguir",
+            "opciones": [
+              "Bajar la velocidad y seguir",
+              "Parar por completo y luego seguir",
+              "Seguir a la misma velocidad"
+            ],
+            "pista": "Aquí paras solo si es necesario."
+          },
+          {
+            "texto": "CEDA EL PASO y un peatón cruza la vía transversal",
+            "correcta": "Parar y dejarlo pasar",
+            "opciones": [
+              "Parar y dejarlo pasar",
+              "Bajar la velocidad y seguir",
+              "Seguir: solo cedes a vehículos"
+            ],
+            "pista": "También cedes a los peatones."
+          },
+          {
+            "texto": "La palabra PARE pintada en la pista",
+            "correcta": "Parar por completo y luego seguir",
+            "opciones": [
+              "Parar por completo y luego seguir",
+              "Bajar la velocidad y seguir",
+              "Nada: solo vale en un poste"
+            ],
+            "pista": "Vale igual que la señal del poste."
+          }
+        ]
+      },
+      "explicaciones": {
+        "31": "PARE es detenerse por completo, ceder el paso y recién continuar. Las opciones que solo bajan la velocidad no cumplen.",
+        "78": "CEDA EL PASO es bajar la velocidad y parar solo si es necesario. Parar siempre es lo que pide el PARE."
+      },
+      "resaltar": {
+        "31": [
+          "senal-pare"
+        ],
+        "78": [
+          "senal-ceda"
+        ]
+      }
+    },
+    {
+      "id": "peatones-escolares",
+      "nombre": "Peatones y escolares",
+      "portada": [
+        "peaton-en-el-cruce",
+        "transporte-escolar"
+      ],
+      "intro": "Si hay una persona cruzando, paras y esperas. No importa si cruza por donde debe.",
+      "recordar": "para y cede el paso. Nunca toques el claxon, aceleres ni pases despacio.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "cru",
+            "titulo": "Personas que cruzan",
+            "idea": "Espera a que terminen.",
+            "senales": [
+              {
+                "id": "peaton-en-el-cruce",
+                "ilus": "peaton-en-el-cruce",
+                "dibujo": "Peatón en el paso peatonal, sin semáforo ni policía",
+                "significa": "Detén el vehículo y cede el paso",
+                "ojo": "Bajar la velocidad y pasar no basta"
+              },
+              {
+                "id": "fila",
+                "dibujo": "Fila de escolares fuera del crucero peatonal",
+                "significa": "Para y cede el paso",
+                "ojo": "Cruzan por donde no deben, pero igual paras"
+              },
+              {
+                "id": "verde",
+                "dibujo": "Tu luz verde se enciende y aún hay personas o vehículos cruzando",
+                "significa": "No avances hasta que terminen",
+                "ojo": "El verde no te da permiso para avanzar sobre ellos"
+              }
+            ]
+          },
+          {
+            "id": "tu",
+            "titulo": "Cuando tú giras o sales",
+            "idea": "Eres tú quien se atraviesa.",
+            "senales": [
+              {
+                "id": "187",
+                "img": 187,
+                "dibujo": "Vas a girar y un peatón va a cruzar",
+                "significa": "Cede el paso al peatón",
+                "ojo": "Girar lento antes que él también es incorrecto"
+              },
+              {
+                "id": "salida-de-cochera",
+                "ilus": "salida-de-cochera",
+                "dibujo": "Sales de tu propiedad y cruzas la acera",
+                "significa": "Cede a los peatones de la acera y a los vehículos de la vía",
+                "ojo": "A los dos, no solo a los vehículos"
+              }
+            ]
+          },
+          {
+            "id": "esc",
+            "titulo": "Transporte escolar",
+            "idea": "Mientras suben o bajan escolares.",
+            "senales": [
+              {
+                "id": "transporte-escolar",
+                "ilus": "transporte-escolar",
+                "dibujo": "Vehículo escolar detenido en tu carril",
+                "significa": "Detente detrás hasta que terminen de subir o bajar",
+                "ojo": "No lo adelantes, ni siquiera despacio"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué haces?",
+        "fin": "Ya sabes cuándo parar",
+        "elementos": [
+          {
+            "ilus": "transporte-escolar",
+            "correcta": "Parar hasta que terminen de subir o bajar",
+            "opciones": [
+              "Parar hasta que terminen de subir o bajar",
+              "Adelantarlo muy despacio",
+              "Adelantarlo por la izquierda",
+              "Tocar el claxon y pasar"
+            ],
+            "pista": "Puede aparecer un niño delante del vehículo."
+          },
+          {
+            "ilus": "peaton-en-el-cruce",
+            "correcta": "Parar y dejarlo cruzar",
+            "opciones": [
+              "Parar y dejarlo cruzar",
+              "Bajar la velocidad y pasar",
+              "Acelerar para pasar antes"
+            ],
+            "pista": "Ya está cruzando."
+          },
+          {
+            "ilus": "salida-de-cochera",
+            "correcta": "Ceder a peatones y a vehículos",
+            "opciones": [
+              "Ceder a peatones y a vehículos",
+              "Ceder solo a los vehículos",
+              "Ceder solo a los peatones",
+              "Tocar el claxon para salir"
+            ],
+            "pista": "Cruzas la acera y luego entras a la vía."
+          },
+          {
+            "texto": "Una fila de escolares cruza lejos del paso peatonal",
+            "correcta": "Parar y ceder el paso",
+            "opciones": [
+              "Parar y ceder el paso",
+              "Seguir lentamente",
+              "Advertirles con el claxon"
+            ],
+            "pista": "Lo que importa es que están cruzando."
+          },
+          {
+            "texto": "Tienes luz verde y una persona aún termina de cruzar",
+            "correcta": "Esperar a que termine",
+            "opciones": [
+              "Esperar a que termine",
+              "Avanzar: tienes verde",
+              "Tocar el claxon"
+            ],
+            "pista": "El verde no te da prioridad sobre quien ya cruza."
+          }
+        ]
+      },
+      "explicaciones": {
+        "26": "Mientras suben o bajan escolares, te detienes y esperas. No se adelanta de ninguna forma.",
+        "71": "Aunque tengas verde, esperas a que terminen de despejar la intersección.",
+        "73": "Aunque crucen fuera del crucero, paras y cedes el paso. Avanzar lentamente no es correcto.",
+        "80": "El peatón ya está en el paso peatonal: detienes el vehículo. Bajar la velocidad y pasar no basta.",
+        "96": "Cruzas la acera y entras a la vía: cedes a los peatones y también a los vehículos.",
+        "187": "El peatón va primero. Girar antes que él es incorrecto, sea rápido o lento."
+      },
+      "resaltar": {
+        "26": [
+          "transporte-escolar"
+        ],
+        "71": [
+          "verde"
+        ],
+        "73": [
+          "fila"
+        ],
+        "80": [
+          "peaton-en-el-cruce"
+        ],
+        "96": [
+          "salida-de-cochera"
+        ],
+        "187": [
+          "187"
+        ]
+      }
+    },
+    {
+      "id": "emergencia",
+      "nombre": "Vehículos de emergencia",
+      "portada": [
+        "ambulancia-con-sirena"
+      ],
+      "intro": "La preferencia no depende del vehículo, sino de sus señales.",
+      "recordar": "sirena y luces juntas, cedes el paso. Si falta alguna, no estás obligado.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "sen",
+            "titulo": "¿Lleva las dos señales?",
+            "idea": "Audible es la que se oye: la sirena. Visible es la que se ve: las luces especiales.",
+            "senales": [
+              {
+                "id": "ambulancia-con-sirena",
+                "ilus": "ambulancia-con-sirena",
+                "dibujo": "Con sirena y luces",
+                "significa": "Es obligatorio darle preferencia",
+                "ojo": "Vale para vehículos de emergencia y oficiales"
+              },
+              {
+                "id": "ambulancia-sin-senales",
+                "ilus": "ambulancia-sin-senales",
+                "dibujo": "Sin sirena ni luces",
+                "significa": "No estás obligado a darle preferencia",
+                "ojo": "Ser una ambulancia no basta"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Es obligatorio darle preferencia?",
+        "fin": "Ya sabes cuándo ceder",
+        "elementos": [
+          {
+            "ilus": "ambulancia-con-sirena",
+            "correcta": "Sí",
+            "opciones": [
+              "Sí",
+              "No"
+            ],
+            "pista": "Lleva señal audible y visible."
+          },
+          {
+            "ilus": "ambulancia-sin-senales",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí"
+            ],
+            "pista": "No lleva ninguna de las dos señales."
+          },
+          {
+            "texto": "Ambulancia solo con las luces encendidas",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí"
+            ],
+            "pista": "Le falta la señal audible."
+          },
+          {
+            "texto": "Vehículo oficial con sirena y luces",
+            "correcta": "Sí",
+            "opciones": [
+              "Sí",
+              "No"
+            ],
+            "pista": "La regla también vale para los vehículos oficiales."
+          }
+        ]
+      },
+      "explicaciones": {
+        "25": "Tienen que ser las dos a la vez: audibles y visibles. Las opciones con una sola están incompletas.",
+        "70": "Sin luces ni sirena no hay obligación, aunque sea una ambulancia."
+      },
+      "resaltar": {
+        "25": [
+          "ambulancia-con-sirena"
+        ],
+        "70": [
+          "ambulancia-sin-senales"
+        ]
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Pasos } from '@/componentes/Pasos'
 import { TOTAL_FAMILIAS } from '@/datos/preguntas'
@@ -17,13 +17,21 @@ export default function App() {
   const { avance, responder, terminarEjercicio, guardarRonda } = useAvance()
   const main = useRef<HTMLElement>(null)
   const familia = ruta.familia ? buscarFamilia(ruta.familia) : undefined
+  // Última familia abierta: al volver al inicio, se abre su tema. Al abrir o
+  // recargar la app no hay ninguna.
+  const [ultima, setUltima] = useState<string>()
+  if (familia && familia.id !== ultima) setUltima(familia.id)
+  const desde = familia ? undefined : ultima
 
   const arriba = () => {
     scrollTo(0, 0)
     main.current?.focus({ preventScroll: true })
   }
-  // Cada cambio de pantalla empieza arriba.
-  useEffect(arriba, [ruta.vez])
+  // Cada cambio de pantalla empieza arriba, salvo al volver al inicio desde una
+  // familia: ahí el inicio deja la pantalla a la altura de esa familia.
+  useEffect(() => {
+    if (!desde) arriba()
+  }, [ruta.vez]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <>
@@ -39,7 +47,7 @@ export default function App() {
       </header>
       <main ref={main} tabIndex={-1} className={`${bloque} pt-[26px] pb-11 outline-0`}>
         {!familia ? (
-          <Inicio avance={avance} abrir={(id) => ir(id)} />
+          <Inicio avance={avance} abrir={(id) => ir(id)} desde={desde} />
         ) : (
           <div>
             <Pasos actual={ruta.paso} ir={(p) => ir(familia.id, p)} />
