@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
+import { AvisoVersion } from '@/componentes/AvisoVersion'
 import { Pasos } from '@/componentes/Pasos'
 import { buscarFamilia } from '@/familias'
-import { useAvance } from '@/lib/avance'
+import { RESTAURADO, useAvance } from '@/lib/avance'
 import { ir, irSimulacro, useRuta } from '@/lib/ruta'
 import { useSimulacro } from '@/lib/simulacro'
 import { Comparar } from '@/pantallas/Comparar'
@@ -19,6 +20,13 @@ export default function App() {
   // El simulacro vive aquí: al llegar a 0 se entrega en cualquier pantalla.
   const sim = useSimulacro(responderVarias)
   const main = useRef<HTMLElement>(null)
+  // Al restaurar o deshacer una copia, se descarta lo que esté abierto (una ronda).
+  const [restauraciones, setRestauraciones] = useState(0)
+  useEffect(() => {
+    const alRestaurar = () => setRestauraciones((n) => n + 1)
+    addEventListener(RESTAURADO, alRestaurar)
+    return () => removeEventListener(RESTAURADO, alRestaurar)
+  }, [])
   const familia = ruta.familia ? buscarFamilia(ruta.familia) : undefined
   // Última familia abierta: al volver al inicio, se abre su tema. Al abrir o
   // recargar la app no hay ninguna.
@@ -82,7 +90,7 @@ export default function App() {
           <div>
             <Pasos actual={ruta.paso} ir={(p) => ir(familia.id, p)} />
             {/* key: cada navegación empieza el paso de cero */}
-            <div className="grid gap-4" key={ruta.vez}>
+            <div className="grid gap-4" key={`${ruta.vez}-${restauraciones}`}>
               {ruta.paso === 'ficha' && <Ficha familia={familia} seguir={() => ir(familia.id, 'comparar')} />}
               {ruta.paso === 'comparar' && (
                 <Comparar
@@ -112,6 +120,7 @@ export default function App() {
           publicado en gob.pe.
         </p>
       </footer>
+      <AvisoVersion />
     </>
   )
 }

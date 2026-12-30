@@ -27,6 +27,8 @@
 | Imágenes de la app con `scripts/5_imagenes_app.py` | Recorta solo una lista fija (120 a 128); otras imágenes no tienen código debajo y se dañarían |
 | Fuente Overpass instalada, no desde Google | Para que funcione sin internet cuando sea PWA |
 | Direcciones como `#/velocidad/preguntas` | El botón "atrás" del celular funciona sin librería de rutas |
+| PWA con vite-plugin-pwa 2.0.0 | Su `peerDependencies` acepta `vite ^8.0.0` (el proyecto usa 8.4.6) y compila sin cambios. `npm audit` marca avisos moderados en `glob` y `minimatch`, que vienen de workbox-build: solo se usan al compilar y no llegan a la app |
+| Iconos propios con `scripts/6_iconos.py` | El rombo amarillo con la "A" del favicon, sin logos del MTC: 192, 512, 512 maskable (fondo tinta, rombo al 72 % para que entre en el círculo) y 180 para iPhone (con fondo, porque iPhone no usa transparencia) |
 | Simulacro en `#/simulacro` y `#/simulacro/resultado` | Un solo modo, al azar. El resultado se ve hasta que empieza otro intento; al ir a una ficha y volver (atrás o "Volver al resultado") sigue ahí |
 
 ## Avance guardado
@@ -64,6 +66,25 @@
 - Si localStorage no guarda (sin espacio o modo privado), el intento sigue en memoria, como el avance: cada cambio parte de lo que hay en memoria y no de lo guardado. Se avisa: "Este navegador no está guardando. Si cierras la app, pierdes el intento."
 - Al entregar, solo se anota en el avance si, al leer de nuevo, el intento ya está en el historial guardado y ya no en curso. Si guardar falló, se muestra el resultado con el aviso de que no queda en el historial ni contó para el avance, y no sale en "Tus intentos". El intento sigue guardado como estaba: al recargar reaparece y, al entregarlo, cuenta una sola vez.
 - Inicio: una tarjeta arriba de los temas. Sin intento, las reglas en una línea y la nota del último; con uno en curso, el tiempo que queda y "Continuar el simulacro".
+
+## Copia del avance
+- "Tu avance", al final del inicio: "Guardar una copia" y "Restaurar una copia".
+- El archivo `balotario-a1-copia-AAAA-MM-DD.json` trae `app: "balotario-a1"`, `version: 1`, `fecha`, `avance` (tal cual, v2) y `simulacro` (tal cual, con el intento en curso si hay). Se copia lo que tiene la app en memoria, así sirve aunque el navegador no esté guardando.
+- Restaurar revisa el archivo antes de cambiar nada (`lib/copia.ts`): que sea JSON, de esta app, de una versión que la app entiende, y que cada pregunta, respuesta, ronda e intento tenga la forma correcta.
+- Si no sirve, dice por qué y no cambia nada: dañado, de otra app o de una versión más nueva. Una copia con avance v1 se convierte con `migrar`.
+- Antes de confirmar, muestra la fecha de la copia y, de la copia y de lo de ahora, las preguntas dominadas, los simulacros y si hay uno en curso. Avisa que reemplaza todo.
+- Si la copia trae un simulacro con el tiempo vencido, lo dice: se entrega al restaurar, con su hora de fin, y se anota una sola vez (la misma entrega de siempre).
+- Restaurar escribe `balotario-a1-deshacer` (lo de antes), el avance y el simulacro. Vuelve a leerlos y, si algo falla o no quedó igual, devuelve las tres claves a como estaban.
+- La pestaña que restaura también se pone al día: el evento `balotario-a1-restaurado` hace que `useAvance` y `useSimulacro` vuelvan a leer lo guardado, y App descarta lo abierto (una ronda). El evento `storage` solo llega a las otras pestañas.
+- "Deshacer la última restauración" pide confirmación y avisa que se borra lo practicado después de restaurar. Usa la misma escritura segura y borra `balotario-a1-deshacer`.
+- Tras el primer guardado del avance se pide `navigator.storage.persist()`, una vez, para que el navegador no lo borre por falta de espacio. Si no existe o lo niega, la app sigue igual.
+
+## Instalación y uso sin internet
+- vite-plugin-pwa con `registerType: 'prompt'`: nunca recarga solo. Si hay una versión nueva, una franja fija abajo dice "Hay una versión nueva" con "Actualizar", también durante un simulacro. Solo al tocar "Actualizar" se recarga. El avance y el simulacro están en localStorage y no se pierden. La app busca versiones nuevas al abrirse y cada hora.
+- Precache de todo lo compilado: el código (con las 200 preguntas y las fichas), las imágenes de `img/`, los dibujos, las fuentes Overpass, los iconos y el manifest. Unos 3,4 MB. Tras la primera visita con internet, todo funciona sin conexión.
+- En `npm run dev` no se activa (`devOptions.enabled: false`).
+- Manifest: "Practica tu balotario A-I", nombre corto "Balotario A-I", amarillo `#ffc20e`. `start_url` y `scope` son `./` y `base` es `./`: funciona en una subcarpeta, como `usuario.github.io/mtc-preguntas-app/`.
+- iPhone: `apple-touch-icon.png` y `apple-mobile-web-app-title`.
 
 ## Orden de las alternativas
 - El campo `fijo` marca 96 preguntas, pero incluye frases con "todas las" en medio (85, 87). La app no lo usa.

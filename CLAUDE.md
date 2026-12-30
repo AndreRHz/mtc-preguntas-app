@@ -28,8 +28,10 @@ React, TypeScript, Vite, Tailwind y shadcn/ui, en `app/`.
 - Para una familia nueva con un ejercicio existente, no escribas código: agrégala a un JSON de `datos/fichas/`. Un JSON nuevo se suma con una línea en `ARCHIVOS` de `familias/fichas.ts`.
 - Tipos de ficha: tabla, cuadrícula y señales. Ejercicios: llevar a su valor, ubicar en una cuadrícula y elegir.
 - Las imágenes de `app/public/img/` las genera `scripts/5_imagenes_app.py`.
-- Pruebas: `python pruebas/validar_fichas.py` (sin navegador). Con la app abierta: `python pruebas/probar_app.py URL` (velocidad y ciclistas), `python pruebas/probar_fichas.py URL [archivo.json] [--claro-y-oscuro]` (las familias de los JSON) `python pruebas/probar_dias.py URL` (días distintos, ronda guardada y avance) `python pruebas/probar_inicio.py URL` (qué tema se abre en el inicio y el teclado) y `python pruebas/probar_simulacro.py URL` (el simulacro: tiempo, entrega, teclado y una sola anotación).
+- Pruebas: `python pruebas/validar_fichas.py` (sin navegador). Con la app abierta: `python pruebas/probar_app.py URL` (velocidad y ciclistas), `python pruebas/probar_fichas.py URL [archivo.json] [--claro-y-oscuro]` (las familias de los JSON) `python pruebas/probar_dias.py URL` (días distintos, ronda guardada y avance) `python pruebas/probar_inicio.py URL` (qué tema se abre en el inicio y el teclado) `python pruebas/probar_simulacro.py URL` (el simulacro: tiempo, entrega, teclado y una sola anotación) y, tras `npm run build`, `python pruebas/probar_pwa.py [--dev URL]` (copia del avance, sin conexión, versión nueva y subcarpeta; sirve `app/dist` por su cuenta).
 - El simulacro se guarda aparte, en `balotario-a1-simulacro` (`app/src/lib/simulacro.ts`). Al entregar se anota en el avance una sola vez.
+- La copia del avance está en `app/src/lib/copia.ts`. Lo de antes de restaurar queda en `balotario-a1-deshacer`. Si cambias el formato del avance o del simulacro, la copia debe seguir leyendo las versiones anteriores.
+- Uso sin internet e instalación: vite-plugin-pwa en `vite.config.ts`. Nunca recargues solo: el aviso "Hay una versión nueva" espera a "Actualizar". Los iconos los genera `scripts/6_iconos.py`.
 - Si cambias el formato del avance, sube `version` en `app/src/lib/avance.ts` y convierte lo guardado sin perder datos.
 
 ## Git

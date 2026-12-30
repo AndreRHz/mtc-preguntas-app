@@ -5,7 +5,7 @@ App web para aprender las 200 preguntas del examen de conocimientos de la licenc
 Proyecto independiente, sin relación con el MTC. Las preguntas salen del [balotario publicado en gob.pe](https://www.gob.pe/institucion/mtc/informes-publicaciones/1928110-examen-de-conocimientos-para-postulantes-a-licencias-de-conducir).
 
 ## Estado
-La app tiene las 39 familias y las 200 preguntas del balotario, en 9 temas, y un simulacro del examen: 40 preguntas, 40 minutos y 35 para aprobar. El prototipo anterior sigue en `prototipo/index.html`.
+La app tiene las 39 familias y las 200 preguntas del balotario, en 9 temas, y un simulacro del examen: 40 preguntas, 40 minutos y 35 para aprobar. Se puede instalar, funciona sin internet tras la primera visita y permite guardar una copia del avance. El prototipo anterior sigue en `prototipo/index.html`.
 
 ## Abrir la app
 Necesita Node.js.
@@ -40,6 +40,7 @@ python scripts/2_asignar_familias.py
 python scripts/3_recortar_imagenes.py
 python scripts/4_armar_prototipo.py
 python scripts/5_imagenes_app.py
+python scripts/6_iconos.py
 ```
 
-Para las pruebas automáticas, instala antes el navegador con `playwright install chromium`. Prototipo: `python pruebas/probar_prototipo.py`. App: `python pruebas/validar_fichas.py` (sin abrir la app) y, con la app abierta, `python pruebas/probar_app.py URL`, `python pruebas/probar_fichas.py URL` `python pruebas/probar_dias.py URL`, `python pruebas/probar_inicio.py URL` y `python pruebas/probar_simulacro.py URL`, con la dirección de la app (por ejemplo http://localhost:5173/).
+Para las pruebas automáticas, instala antes el navegador con `playwright install chromium`. Prototipo: `python pruebas/probar_prototipo.py`. App: `python pruebas/validar_fichas.py` (sin abrir la app) y, con la app abierta, `python pruebas/probar_app.py URL`, `python pruebas/probar_fichas.py URL` `python pruebas/probar_dias.py URL`, `python pruebas/probar_inicio.py URL` y `python pruebas/probar_simulacro.py URL`, con la dirección de la app (por ejemplo http://localhost:5173/). Tras `npm run build`: `python pruebas/probar_pwa.py` (sirve la app desde una subcarpeta por su cuenta).

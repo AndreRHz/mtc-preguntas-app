@@ -5,6 +5,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { Progress } from '@/components/ui/progress'
 import { Disco } from '@/componentes/Disco'
 import { Separados } from '@/componentes/Separados'
+import { TuAvance } from '@/componentes/TuAvance'
 import { ilus } from '@/datos/ilustraciones'
 import { imagen, preguntasDe, TEMA_DE } from '@/datos/preguntas'
 import { FAMILIAS } from '@/familias'
@@ -134,6 +135,7 @@ export function Inicio({ avance, abrir, desde, simulacro, ahora }: Props) {
           )
         })}
       </div>
+      <TuAvance avance={avance} simulacro={simulacro} />
     </>
   )
 }

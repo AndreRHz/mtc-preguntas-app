@@ -41,7 +41,10 @@ export function diaLocal(fecha: Date = new Date()): string {
   return `${fecha.getFullYear()}-${dos(fecha.getMonth() + 1)}-${dos(fecha.getDate())}`
 }
 
-const CLAVE = 'balotario-a1-avance'
+export const CLAVE_AVANCE = 'balotario-a1-avance'
+const CLAVE = CLAVE_AVANCE
+/** Evento de esta pestaña al restaurar o deshacer una copia (el evento storage solo llega a las otras). */
+export const RESTAURADO = 'balotario-a1-restaurado'
 const vacio = (): Avance => ({ version: 2, preguntas: {}, ejercicios: {}, rondas: {} })
 
 type PreguntaV1 = { aciertos: number; fallos: number; ultima: string; alPrimero: boolean }
@@ -80,11 +83,31 @@ export function leerAvance(): Avance {
 
 /** Si el último intento de guardar falló, lo guardado está desactualizado. */
 let guardadoAlDia = true
+let persistenciaPedida = false
+
+/**
+ * Tras el primer guardado, pide al navegador que no borre lo guardado por
+ * falta de espacio. Si no existe o lo niega, la app sigue igual.
+ */
+function pedirPersistencia() {
+  if (persistenciaPedida) return
+  persistenciaPedida = true
+  try {
+    const s = navigator.storage
+    if (!s?.persist) return
+    void (s.persisted ? s.persisted() : Promise.resolve(false))
+      .then((ya) => ya || s.persist())
+      .catch(() => {})
+  } catch {
+    // Sin navigator.storage: nada que hacer.
+  }
+}
 
 function guardar(a: Avance) {
   try {
     localStorage.setItem(CLAVE, JSON.stringify(a))
     guardadoAlDia = true
+    pedirPersistencia()
   } catch {
     guardadoAlDia = false // Sin espacio o en modo privado: la app sigue, sin guardar.
   }
@@ -127,15 +150,22 @@ export function useAvance() {
     setAvance(despues)
   }, [])
 
-  // Si otra pestaña guarda, esta se pone al día.
+  // Si otra pestaña guarda, o esta restaura una copia, se pone al día.
   useEffect(() => {
-    const alCambiar = (e: StorageEvent) => {
-      if (e.key !== CLAVE && e.key !== null) return
+    const releer = () => {
+      guardadoAlDia = true
       memoria.current = leerAvance()
       setAvance(memoria.current)
     }
+    const alCambiar = (e: StorageEvent) => {
+      if (e.key === CLAVE || e.key === null) releer()
+    }
     addEventListener('storage', alCambiar)
-    return () => removeEventListener('storage', alCambiar)
+    addEventListener(RESTAURADO, releer)
+    return () => {
+      removeEventListener('storage', alCambiar)
+      removeEventListener(RESTAURADO, releer)
+    }
   }, [])
 
   const responder = useCallback(

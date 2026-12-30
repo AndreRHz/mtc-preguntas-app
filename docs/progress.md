@@ -207,3 +207,27 @@ Comprobado
   - falla solo al entregar: no se anota; al volver a guardar y recargar, el intento se entrega y cuenta una vez;
   - teclado: Enter en la elegida, en otra alternativa, en Anterior y en la 40.
 - También pasan `validar_fichas.py`, `probar_fichas.py`, `probar_inicio.py`, `probar_app.py` y `probar_dias.py`.
+
+## 30 de diciembre de 2026
+Hecho
+- Fase 5, primera parte:
+  - "Tu avance", al final del inicio: guardar una copia (avance y simulacro, con el intento en curso) y restaurarla. Antes de restaurar se revisa el archivo y se muestra un resumen. Se puede deshacer la última restauración.
+  - Instalación: manifest e iconos propios (192, 512, maskable y iPhone), de `scripts/6_iconos.py`.
+  - Uso sin internet tras la primera visita (vite-plugin-pwa 2.0.0, compatible con Vite 8).
+  - Aviso "Hay una versión nueva" con "Actualizar", sin recargar solo.
+  - Funciona en una subcarpeta.
+  - Se pide `navigator.storage.persist()` tras el primer guardado.
+- No se publicó nada.
+
+Comprobado
+- `probar_pwa.py`, en la versión compilada servida en `/mtc-preguntas-app/`, en 390 px y PC:
+  - rutas, manifest, iconos y alcance del service worker en la subcarpeta;
+  - sin conexión: todos los archivos, las 39 fichas, las imágenes de las 200, las fuentes y un simulacro completo;
+  - versión nueva: el aviso durante un simulacro, sin recargar sola; "Actualizar" conserva todo;
+  - guardar, borrar y restaurar deja todo igual; la pestaña se pone al día y responder después conserva lo restaurado;
+  - deshacer, con confirmación;
+  - archivo dañado, de otra app, de una versión más nueva, y guardado que falla a la mitad: no cambia nada;
+  - copia con un simulacro vencido: aviso antes y se anota una vez, con su hora de fin;
+  - `persist` se pide una vez; sin `navigator.storage` la app sigue.
+- En `npm run dev` no se registra el service worker.
+- También pasan `validar_fichas.py`, `probar_simulacro.py`, `probar_fichas.py`, `probar_inicio.py`, `probar_app.py` y `probar_dias.py`, en la versión compilada.

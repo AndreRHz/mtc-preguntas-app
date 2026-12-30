@@ -4,7 +4,7 @@
 Web instalable (PWA) para aprender las 200 preguntas del balotario A-I del MTC y aprobar el examen de conocimientos. Al fallar, enseña la familia completa, no solo la respuesta correcta.
 
 ## Siguiente paso
-Fase 5, Cierre: uso sin internet e instalación (PWA) y exportar el avance. El simulacro ya está. Mientras tanto, Christian estudia con las 39 familias y los simulacros, y dice si recuerda mejor.
+Fase 5, segunda parte: "¿Estoy listo?" con la probabilidad de aprobar, revisión de diseño y publicación (por ejemplo en usuario.github.io/mtc-preguntas-app/). La copia del avance, la instalación y el uso sin internet ya están. Mientras tanto, Christian estudia con las 39 familias y los simulacros, y dice si recuerda mejor.
 
 ## Fases
 ### Fase 1. Contenido base (en curso)
@@ -57,7 +57,10 @@ Fuera de esta versión:
 
 ### Fase 5. Cierre
 - [ ] "¿Estoy listo?" con la probabilidad de aprobar
-- [ ] Uso sin internet, instalación y exportar el avance
+- [x] Copia del avance: guardar, restaurar con resumen y confirmación, y deshacer
+- [x] Instalación (manifest e iconos propios) y uso sin internet tras la primera visita
+- [x] Aviso "Hay una versión nueva" con "Actualizar", sin recargar solo
+- [x] Funciona en una subcarpeta
 - [ ] Revisión de diseño, pruebas y publicación
 
 ## Fuera de la primera versión

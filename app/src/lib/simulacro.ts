@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { PREGUNTAS, TEMA_DE } from '@/datos/preguntas'
+import { RESTAURADO } from '@/lib/avance'
 import { mezclar, ordenAlternativas } from '@/lib/orden'
 
 export const CANTIDAD = 40
@@ -215,15 +216,24 @@ export function useSimulacro(anotar: Anotar) {
     if (enCurso && ahora >= enCurso.fin) void entregar(enCurso.id, 'tiempo')
   }, [enCurso, ahora, entregar])
 
-  // Si otra pestaña cambia el simulacro, esta se pone al día.
+  // Si otra pestaña cambia el simulacro, o esta restaura una copia, se pone al día.
   useEffect(() => {
-    const alCambiar = (e: StorageEvent) => {
-      if (e.key !== CLAVE_SIMULACRO && e.key !== null) return
+    const releer = () => {
       memoria.current = leerSimulacro()
+      alDia.current = true
+      setGuardando(true)
+      setSinGuardar(null)
       setS(memoria.current)
     }
+    const alCambiar = (e: StorageEvent) => {
+      if (e.key === CLAVE_SIMULACRO || e.key === null) releer()
+    }
     addEventListener('storage', alCambiar)
-    return () => removeEventListener('storage', alCambiar)
+    addEventListener(RESTAURADO, releer)
+    return () => {
+      removeEventListener('storage', alCambiar)
+      removeEventListener(RESTAURADO, releer)
+    }
   }, [])
 
   return { simulacro: s, ahora, guardando, sinGuardar, empezar, cambiarIntento, abandonar, entregar }
