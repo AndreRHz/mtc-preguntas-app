@@ -81,6 +81,12 @@
 - Revisado contra preguntas.json, familias.json y los dibujos: sin errores. Las 19 explicaciones siguen la clave.
 - El grupo "Dónde está prohibido estacionar" decía "A 1 metro de un paso peatonal también está prohibido", pero la pregunta 163 dice "después de 1 metro". El usuario lo cambió (29 de diciembre de 2026) a "Cerca de un paso peatonal también está prohibido: dejar 1 metro no basta".
 
+## Licencia, infracciones y alcohol
+- Fuentes (campo `fuente` de `datos/fichas/licencia-infracciones.json`): Balotario A-I; Reglamento Nacional de Tránsito, TUO D.S. 016-2009-MTC (arts. 94, 107, 109, 130, 132, 144, 299, 312, 313 y 317, y cuadro de infracciones M.1 a M.4, G.9, G.14, G.24, G.25, G.38, G.61, L.6 y L.7); Reglamento de Licencias, D.S. 007-2016-MTC (arts. 9, 13, 19, 22, 25 y 33).
+- El plazo de 24 meses de la pregunta 47 (100 puntos en 24 meses, suspensión) sigue la clave del balotario, sin confirmarlo en la norma.
+- La pregunta 19 tiene la alternativa "a y c son correctas": no se mezcla.
+- Revisado contra preguntas.json, familias.json y los dibujos: las 23 explicaciones siguen la clave. Aviso al usuario: el dibujo `mototaxi.svg` parece una camioneta roja de cuatro ruedas, no una mototaxi de tres; no se cambió.
+
 ## Señales de ciclistas, peatones y escolares
 - El dibujo basta, sin mirar el código. Sin líneas: zona. Con líneas: te acercas a un cruce. Con flecha: el cruce está ahí.
 - Estas señales son verde limón, no amarillas. Las escolares tienen forma de casa.

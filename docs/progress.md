@@ -149,3 +149,12 @@ Comprobado
 - `validar_fichas.py`: 4 archivos, 23 familias y 119 preguntas, en orden.
 - En la versión compilada, en 390 px y PC: las 23 familias de los JSON completas (`probar_fichas.py`), `probar_inicio.py` (cada caso de la regla, al volver con el botón y con "atrás", al recargar y con teclado), `probar_app.py` y `probar_dias.py`.
 - El formato del avance no cambió.
+
+## 29 de diciembre de 2026, cuarta parte
+Hecho
+- 4 familias de `datos/fichas/licencia-infracciones.json` (23 preguntas), con 9 dibujos nuevos. La app tiene 29 de 39 familias y 160 preguntas. Solo cambió una línea en `familias/fichas.ts`.
+
+Comprobado
+- Contenido revisado contra la clave y los dibujos. Aviso: `mototaxi.svg` no parece una mototaxi.
+- `validar_fichas.py`: 5 archivos, 27 familias y 142 preguntas, en orden.
+- En la versión compilada, en 390 px y PC: las 27 familias de los JSON (`probar_fichas.py`), `probar_inicio.py`, `probar_app.py` y `probar_dias.py`. El formato del avance no cambió.

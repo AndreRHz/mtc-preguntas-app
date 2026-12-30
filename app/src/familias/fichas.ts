@@ -3,6 +3,7 @@
 // Para un tema nuevo: importa su JSON y súmalo en ARCHIVOS. TypeScript revisa su
 // forma contra los tipos de tipos.ts; pruebas/validar_fichas.py revisa el contenido
 // (ids, imágenes, dibujos, respuestas) y que todos los JSON estén en ARCHIVOS.
+import licenciaInfracciones from '@datos/fichas/licencia-infracciones.json'
 import maniobras from '@datos/fichas/maniobras.json'
 import preferenciaDePaso from '@datos/fichas/preferencia-de-paso.json'
 import semaforosPoliciaMarcas from '@datos/fichas/semaforos-policia-marcas.json'
@@ -29,6 +30,7 @@ const ARCHIVOS: Record<string, ArchivoFichas> = {
   'semaforos-policia-marcas.json': semaforosPoliciaMarcas,
   'preferencia-de-paso.json': preferenciaDePaso,
   'maniobras.json': maniobras,
+  'licencia-infracciones.json': licenciaInfracciones,
 }
 
 /** TypeScript une las claves de todas las familias: se quedan solo las presentes. */

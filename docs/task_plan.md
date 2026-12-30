@@ -4,7 +4,7 @@
 Web instalable (PWA) para aprender las 200 preguntas del balotario A-I del MTC y aprobar el examen de conocimientos. Al fallar, enseña la familia completa, no solo la respuesta correcta.
 
 ## Siguiente paso
-Christian estudia con las 25 familias de la app (todo "Señales verticales", "Semáforos, policía y marcas en la vía", "Preferencia de paso" y "Maniobras, giros y estacionamiento", y "Límites de velocidad") y dice si recuerda mejor. Si el método funciona, se escriben las fichas de los otros temas, con los tipos de ficha y ejercicio que ya existen.
+Christian estudia con las 29 familias de la app (todo "Señales verticales", "Semáforos, policía y marcas en la vía", "Preferencia de paso", "Maniobras, giros y estacionamiento" y "Licencia, infracciones y alcohol", y "Límites de velocidad") y dice si recuerda mejor. Si el método funciona, se escriben las fichas de los otros temas, con los tipos de ficha y ejercicio que ya existen.
 
 ## Fases
 ### Fase 1. Contenido base (en curso)
@@ -36,10 +36,11 @@ Lista cuando: Christian confirma que así recuerda mejor. Si no, se cambia el m�
 - [x] Tema "Semáforos, policía y marcas en la vía": 4 familias desde `datos/fichas/semaforos-policia-marcas.json` (27 preguntas), con dibujos propios (ilus)
 - [x] Temas "Preferencia de paso" (4 familias, 16 preguntas) y "Maniobras, giros y estacionamiento" (5 familias, 19 preguntas)
 - [x] Inicio con temas que se abren y cierran
+- [x] Tema "Licencia, infracciones y alcohol": 4 familias desde `datos/fichas/licencia-infracciones.json` (23 preguntas)
 - [ ] Pantallas: temas, familia, ficha, ejercicio y preguntas
 - [ ] Practicar por tema o las 200
 - [ ] Mis errores, con repaso en días distintos
-- [ ] Resto de fichas: 14 familias de 5 temas
+- [ ] Resto de fichas: 10 familias de 4 temas
 
 ### Fase 4. Simulacro
 - [ ] 40 preguntas, 40 minutos, 35 para aprobar, sin ayudas

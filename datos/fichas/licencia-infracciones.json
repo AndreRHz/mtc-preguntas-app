@@ -1,0 +1,710 @@
+{
+  "tema": "Licencia, infracciones y alcohol",
+  "fuente": "Balotario A-I; Reglamento Nacional de Tránsito, TUO D.S. 016-2009-MTC (arts. 94, 107, 109, 130, 132, 144, 299, 312, 313 y 317, y cuadro de infracciones M.1 a M.4, G.9, G.14, G.24, G.25, G.38, G.61, L.6 y L.7); Reglamento de Licencias, D.S. 007-2016-MTC (arts. 9, 13, 19, 22, 25 y 33)",
+  "familias": [
+    {
+      "id": "alcohol",
+      "nombre": "Alcohol y drogas",
+      "portada": [
+        "alcohol-y-llaves"
+      ],
+      "intro": "Dos ideas: siempre te sometes a la prueba, y la sanción depende de si hubo un accidente.",
+      "recordar": "sin accidente, multa y 3 años de suspensión. Con accidente, multa, cancelación e inhabilitación definitiva. Negarte no te libra.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "pru",
+            "titulo": "La prueba",
+            "idea": "El policía de tránsito puede pedirla, haya o no un accidente.",
+            "senales": [
+              {
+                "id": "obl",
+                "dibujo": "El policía te pide una prueba",
+                "significa": "Estás obligado a someterte",
+                "ojo": "No es opcional ni solo para accidentes"
+              },
+              {
+                "id": "tip",
+                "dibujo": "¿Qué puede pedirte?",
+                "significa": "Coordinación y equilibrio, alcoholímetro y prueba de alcoholemia",
+                "ojo": "Las tres, no solo el alcoholímetro"
+              }
+            ]
+          },
+          {
+            "id": "san",
+            "titulo": "La sanción",
+            "idea": "Vale igual para alcohol sobre el límite y para drogas.",
+            "senales": [
+              {
+                "id": "sin",
+                "dibujo": "Sin accidente, por ejemplo en un operativo",
+                "significa": "Multa y suspensión de la licencia por 3 años",
+                "ojo": "La multa sola o la suspensión sola están incompletas"
+              },
+              {
+                "id": "con",
+                "dibujo": "Con participación en un accidente",
+                "significa": "Multa, cancelación de la licencia e inhabilitación definitiva",
+                "ojo": "Es lo mismo si te niegas a la prueba"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué corresponde?",
+        "fin": "Ya distingues las sanciones",
+        "elementos": [
+          {
+            "texto": "Operativo: diste positivo y no hubo accidente",
+            "correcta": "Multa y suspensión por 3 años",
+            "opciones": [
+              "Multa y suspensión por 3 años",
+              "Solo una multa",
+              "Multa, cancelación e inhabilitación definitiva"
+            ],
+            "pista": "No hubo accidente."
+          },
+          {
+            "texto": "Diste positivo y participaste en un accidente",
+            "correcta": "Multa, cancelación e inhabilitación definitiva",
+            "opciones": [
+              "Multa, cancelación e inhabilitación definitiva",
+              "Multa y suspensión por 3 años",
+              "Solo la cancelación"
+            ],
+            "pista": "El accidente lo cambia todo."
+          },
+          {
+            "texto": "Participaste en un accidente y te niegas a la prueba",
+            "correcta": "Multa, cancelación e inhabilitación definitiva",
+            "opciones": [
+              "Multa, cancelación e inhabilitación definitiva",
+              "Ninguna: no hay prueba",
+              "Multa y suspensión por 3 años"
+            ],
+            "pista": "Negarte se sanciona como si dieras positivo."
+          },
+          {
+            "texto": "No hubo accidente y el policía te pide la prueba",
+            "correcta": "Someterte",
+            "opciones": [
+              "Someterte",
+              "Negarte: no hubo accidente",
+              "Elegir si la haces"
+            ],
+            "pista": "La obligación no depende de un accidente."
+          },
+          {
+            "texto": "El policía te pide caminar en línea recta",
+            "correcta": "Puede pedírtelo",
+            "opciones": [
+              "Puede pedírtelo",
+              "No: solo vale el alcoholímetro",
+              "Solo si hubo un accidente"
+            ],
+            "pista": "Es una prueba de coordinación y equilibrio."
+          }
+        ]
+      },
+      "explicaciones": {
+        "60": "Hubo accidente: son las tres juntas, multa, cancelación e inhabilitación definitiva. Las demás opciones están incompletas.",
+        "61": "Es un operativo, sin accidente: multa y suspensión por 3 años.",
+        "94": "Estás obligado a someterte cuando el policía lo pide, aunque no haya un accidente.",
+        "154": "El conductor está obligado a someterse. No es un derecho ni una facultad negarse.",
+        "173": "Puede pedir las tres: coordinación y equilibrio, alcoholímetro y alcoholemia."
+      },
+      "resaltar": {
+        "60": [
+          "con"
+        ],
+        "61": [
+          "sin"
+        ],
+        "94": [
+          "obl"
+        ],
+        "154": [
+          "obl"
+        ],
+        "173": [
+          "tip"
+        ]
+      }
+    },
+    {
+      "id": "licencia",
+      "nombre": "Licencia A-I: quién y qué",
+      "portada": [
+        "licencia",
+        "auto-sedan"
+      ],
+      "intro": "La licencia dice qué vehículo puedes conducir, hasta cuándo y con qué condiciones.",
+      "recordar": "A-I es auto particular, no moto. Licencia vencida, no conduces. Restricción escrita, se cumple.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "veh",
+            "titulo": "¿Qué puedes conducir con A-I?",
+            "idea": "Es una licencia particular.",
+            "senales": [
+              {
+                "id": "auto-sedan",
+                "ilus": "auto-sedan",
+                "dibujo": "Automóvil sedán",
+                "significa": "Sí"
+              },
+              {
+                "id": "moto",
+                "ilus": "moto",
+                "dibujo": "Moto",
+                "significa": "No",
+                "ojo": "En ningún lugar, ni en la ciudad ni en carretera"
+              },
+              {
+                "id": "mototaxi",
+                "ilus": "mototaxi",
+                "dibujo": "Mototaxi",
+                "significa": "No"
+              },
+              {
+                "id": "volquete",
+                "ilus": "volquete",
+                "dibujo": "Camión volquete",
+                "significa": "No"
+              },
+              {
+                "id": "omnibus",
+                "ilus": "omnibus",
+                "dibujo": "Ómnibus panorámico",
+                "significa": "No"
+              }
+            ]
+          },
+          {
+            "id": "con",
+            "titulo": "Condiciones",
+            "idea": "No hay plazos de gracia ni permisos especiales.",
+            "senales": [
+              {
+                "id": "ven",
+                "dibujo": "Licencia vencida",
+                "significa": "No puedes conducir",
+                "ojo": "No existen 90 días extra"
+              },
+              {
+                "id": "res",
+                "dibujo": "La licencia tiene una restricción, por ejemplo usar lentes",
+                "significa": "Es obligatorio cumplirla",
+                "ojo": "No es informativa"
+              }
+            ]
+          },
+          {
+            "id": "per",
+            "titulo": "¿Quién puede tenerla?",
+            "idea": "Las palabras \"nunca\" y \"terminantemente\" suelen ser la trampa.",
+            "senales": [
+              {
+                "id": "men",
+                "dibujo": "Mayor de 16 y menor de 18 años",
+                "significa": "Sí, con licencia o permiso provisional",
+                "ojo": "Ir con un adulto no basta"
+              },
+              {
+                "id": "dis",
+                "dibujo": "Persona con discapacidad física",
+                "significa": "Sí, si puede superarla con un corrector",
+                "ojo": "El corrector queda como restricción en la licencia"
+              },
+              {
+                "id": "nof",
+                "dibujo": "Discapacidad evidente que no figura en la licencia",
+                "significa": "La policía interviene y la autoridad ordena un nuevo examen",
+                "ojo": "Nadie da un permiso ni un plazo"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Se puede con una licencia A-I?",
+        "fin": "Ya sabes quién y qué",
+        "elementos": [
+          {
+            "ilus": "auto-sedan",
+            "correcta": "Sí",
+            "opciones": [
+              "Sí",
+              "No"
+            ],
+            "pista": "Es un auto particular."
+          },
+          {
+            "ilus": "moto",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí",
+              "Solo en la ciudad"
+            ],
+            "pista": "Las motos necesitan otra clase de licencia."
+          },
+          {
+            "ilus": "mototaxi",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí"
+            ],
+            "pista": "No es un auto particular."
+          },
+          {
+            "ilus": "volquete",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí"
+            ],
+            "pista": "Es un camión pesado."
+          },
+          {
+            "texto": "Un auto, con la licencia vencida hace un mes",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí, hasta los 90 días",
+              "Sí, solo en la ciudad"
+            ],
+            "pista": "No hay un plazo extra."
+          },
+          {
+            "texto": "Un auto, con 17 años y licencia",
+            "correcta": "Sí",
+            "opciones": [
+              "Sí",
+              "No, por ser menor de edad",
+              "Solo si va con un adulto"
+            ],
+            "pista": "Es mayor de 16 y tiene licencia."
+          },
+          {
+            "texto": "Un auto, sin los lentes que exige tu licencia",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí: es solo informativo"
+            ],
+            "pista": "La restricción es obligatoria."
+          }
+        ]
+      },
+      "explicaciones": {
+        "45": "Licencia vencida: no se conduce. No hay 90 días extra ni excepción para la ciudad.",
+        "66": "La restricción es una obligación, no un dato informativo.",
+        "152": "A-I es particular: de la lista, solo el automóvil sedán.",
+        "155": "La policía interviene y la autoridad que dio la licencia ordena la reexaminación. Nadie da permisos ni plazos.",
+        "156": "Sí puede, si un corrector le permite superar la discapacidad. Eso queda como restricción en la licencia.",
+        "157": "Puede desde los 16 años, con licencia o permiso provisional. Ir acompañado de un adulto no la reemplaza.",
+        "196": "La A-I no autoriza motos en ningún lugar."
+      },
+      "resaltar": {
+        "45": [
+          "ven"
+        ],
+        "66": [
+          "res"
+        ],
+        "152": [
+          "auto-sedan"
+        ],
+        "155": [
+          "nof"
+        ],
+        "156": [
+          "dis"
+        ],
+        "157": [
+          "men"
+        ],
+        "196": [
+          "moto"
+        ]
+      }
+    },
+    {
+      "id": "puntos",
+      "nombre": "Puntos, sanciones y reincidencia",
+      "portada": [
+        "puntos-100"
+      ],
+      "intro": "Hay varios plazos parecidos. Une cada número con su regla.",
+      "recordar": "100 puntos en 24 meses, suspensión. Misma infracción en 12 meses, doble multa. Sin licencia, 3 años sin poder obtenerla.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "num",
+            "titulo": "Tres plazos que se confunden",
+            "idea": "Son 24 meses, 12 meses y 3 años.",
+            "senales": [
+              {
+                "id": "puntos-100",
+                "ilus": "puntos-100",
+                "dibujo": "100 puntos acumulados en 24 meses",
+                "significa": "Suspensión de la licencia",
+                "ojo": "No es una inhabilitación definitiva"
+              },
+              {
+                "id": "rei",
+                "dibujo": "Misma infracción dentro de 12 meses",
+                "significa": "Es reincidencia: el doble de la multa",
+                "ojo": "Vale para la misma infracción, no solo para las muy graves"
+              },
+              {
+                "id": "sli",
+                "dibujo": "Conducir sin tener licencia",
+                "significa": "Multa y 3 años sin poder obtenerla",
+                "ojo": "Conducir sin SOAT no tiene esta sanción"
+              }
+            ]
+          },
+          {
+            "id": "sis",
+            "titulo": "¿Cómo funcionan los puntos?",
+            "idea": "Las infracciones suman puntos. Empiezas en cero: tener más es peor.",
+            "senales": []
+          },
+          {
+            "id": "tra",
+            "titulo": "Licencia suspendida o retenida",
+            "idea": "No puedes hacer trámites con ella.",
+            "senales": [
+              {
+                "id": "sus",
+                "dibujo": "Licencia suspendida",
+                "significa": "No puedes pedir duplicado, revalidación ni recategorización"
+              },
+              {
+                "id": "dup",
+                "dibujo": "Pedir el duplicado de una licencia retenida",
+                "significa": "Es una infracción",
+                "ojo": "Sin importar por qué la retuvieron"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué corresponde?",
+        "fin": "Ya unes cada plazo con su regla",
+        "elementos": [
+          {
+            "texto": "100 puntos en 24 meses",
+            "correcta": "Suspensión de la licencia",
+            "opciones": [
+              "Suspensión de la licencia",
+              "Inhabilitación definitiva",
+              "Doble de la multa",
+              "3 años sin poder obtenerla"
+            ],
+            "pista": "Llegaste al tope de puntos."
+          },
+          {
+            "texto": "Repites la misma infracción a los 8 meses",
+            "correcta": "Doble de la multa",
+            "opciones": [
+              "Doble de la multa",
+              "La misma multa",
+              "Suspensión de la licencia"
+            ],
+            "pista": "Pasaron menos de 12 meses."
+          },
+          {
+            "texto": "Conduces sin tener licencia",
+            "correcta": "Multa y 3 años sin poder obtenerla",
+            "opciones": [
+              "Multa y 3 años sin poder obtenerla",
+              "Solo una multa",
+              "Doble de la multa"
+            ],
+            "pista": "No tienes licencia que te puedan suspender."
+          },
+          {
+            "texto": "Cometes una infracción que tiene puntos",
+            "correcta": "Se suman puntos",
+            "opciones": [
+              "Se suman puntos",
+              "Se restan puntos",
+              "Tú eliges"
+            ],
+            "pista": "Empiezas en cero."
+          },
+          {
+            "texto": "Tu licencia está suspendida y quieres revalidarla",
+            "correcta": "No puedes",
+            "opciones": [
+              "No puedes",
+              "Sí puedes",
+              "Solo puedes pedir un duplicado"
+            ],
+            "pista": "Con la licencia suspendida no se hacen trámites."
+          },
+          {
+            "texto": "Pides el duplicado de una licencia retenida",
+            "correcta": "Es una infracción",
+            "opciones": [
+              "Es una infracción",
+              "Está permitido",
+              "Solo es infracción si la falta fue muy grave"
+            ],
+            "pista": "Sería una forma de evitar la retención."
+          }
+        ]
+      },
+      "explicaciones": {
+        "19": "Es la sanción por conducir sin licencia. No tener SOAT es otra infracción, por eso \"a y c\" es incorrecta.",
+        "46": "En este sistema las infracciones suman puntos. No restan, y el infractor no elige.",
+        "47": "100 puntos en 24 meses: suspensión de la licencia. La inhabilitación definitiva es para casos como alcohol con accidente.",
+        "174": "Sí: repetir la misma infracción dentro de 12 meses duplica la multa, sea del tipo que sea.",
+        "175": "La reincidencia son 12 meses. Los 24 meses son de los puntos.",
+        "176": "Con la licencia suspendida no puedes pedir duplicado, revalidación ni recategorización: ninguna de las tres.",
+        "178": "Pedir un duplicado con la licencia retenida es una infracción, sea cual sea el motivo de la retención."
+      },
+      "resaltar": {
+        "19": [
+          "sli"
+        ],
+        "46": [
+          "sis"
+        ],
+        "47": [
+          "puntos-100"
+        ],
+        "174": [
+          "rei"
+        ],
+        "175": [
+          "rei"
+        ],
+        "176": [
+          "sus"
+        ],
+        "178": [
+          "dup"
+        ]
+      }
+    },
+    {
+      "id": "infracciones",
+      "nombre": "Reconocer infracciones",
+      "portada": [
+        "puerta-abierta",
+        "senal-pare"
+      ],
+      "intro": "Casi todas las conductas de la lista son infracciones. Busca la única que es correcta.",
+      "recordar": "parar por completo en el PARE siempre es correcto, aunque no venga nadie. Las demás conductas de esta ficha están prohibidas; solo el retroceso tiene excepciones.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "bie",
+            "titulo": "Lo correcto",
+            "idea": "Aquí está la trampa de las preguntas.",
+            "senales": [
+              {
+                "id": "senal-pare",
+                "ilus": "senal-pare",
+                "dibujo": "Parar por completo en un PARE, aunque no venga nadie",
+                "significa": "No es infracción",
+                "ojo": "No detenerse totalmente sí lo es"
+              }
+            ]
+          },
+          {
+            "id": "veh",
+            "titulo": "El vehículo",
+            "idea": "Cómo lo llevas.",
+            "senales": [
+              {
+                "id": "puerta-abierta",
+                "ilus": "puerta-abierta",
+                "dibujo": "Avanzar con la puerta, el capot o la maletera abierta",
+                "significa": "Infracción"
+              },
+              {
+                "id": "neu",
+                "dibujo": "Conducir en punto neutro o con el motor apagado",
+                "significa": "Infracción"
+              },
+              {
+                "id": "pla",
+                "dibujo": "Llevar las placas en un lugar que no corresponde",
+                "significa": "Infracción"
+              }
+            ]
+          },
+          {
+            "id": "con",
+            "titulo": "Tu conducta",
+            "idea": "Lo que haces en la vía.",
+            "senales": [
+              {
+                "id": "len",
+                "dibujo": "Ir lento por el carril izquierdo y causar congestión",
+                "significa": "Infracción"
+              },
+              {
+                "id": "seg",
+                "dibujo": "Seguir a un vehículo de emergencia para avanzar más rápido",
+                "significa": "Infracción"
+              },
+              {
+                "id": "arr",
+                "dibujo": "Arrojar objetos que dificulten la circulación",
+                "significa": "Infracción"
+              },
+              {
+                "id": "boc",
+                "dibujo": "Tocar la bocina sin necesidad",
+                "significa": "Infracción"
+              }
+            ]
+          },
+          {
+            "id": "sin",
+            "titulo": "No conduzcas",
+            "idea": "En ninguno de estos casos.",
+            "senales": [
+              {
+                "id": "soa",
+                "dibujo": "Sin SOAT",
+                "significa": "No conduzcas"
+              },
+              {
+                "id": "lic",
+                "dibujo": "Sin la licencia para ese tipo de vehículo",
+                "significa": "No conduzcas"
+              },
+              {
+                "id": "ret",
+                "dibujo": "En retroceso",
+                "significa": "No conduzcas así, salvo las excepciones"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Es una infracción?",
+        "fin": "Ya reconoces las infracciones",
+        "elementos": [
+          {
+            "texto": "Parar por completo en un PARE sin nadie cerca",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí"
+            ],
+            "pista": "En el PARE siempre se para."
+          },
+          {
+            "ilus": "puerta-abierta",
+            "correcta": "Sí",
+            "opciones": [
+              "Sí",
+              "No"
+            ],
+            "pista": "El auto está en marcha con la puerta abierta."
+          },
+          {
+            "texto": "Bajar una cuesta en punto neutro",
+            "correcta": "Sí",
+            "opciones": [
+              "Sí",
+              "No",
+              "Solo si apagas el motor"
+            ],
+            "pista": "Tanto el punto neutro como el motor apagado."
+          },
+          {
+            "texto": "Ir detrás de una ambulancia para avanzar más rápido",
+            "correcta": "Sí",
+            "opciones": [
+              "Sí",
+              "No"
+            ],
+            "pista": "La preferencia es solo para la ambulancia."
+          },
+          {
+            "texto": "Ir por el carril derecho a velocidad lenta",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí"
+            ],
+            "pista": "Ese es el carril de los lentos."
+          },
+          {
+            "texto": "Ir lento por el carril izquierdo y causar congestión",
+            "correcta": "Sí",
+            "opciones": [
+              "Sí",
+              "No"
+            ],
+            "pista": "Compara el carril con el caso anterior."
+          },
+          {
+            "texto": "Tocar la bocina para saludar",
+            "correcta": "Sí",
+            "opciones": [
+              "Sí",
+              "No"
+            ],
+            "pista": "¿Era necesario?"
+          },
+          {
+            "texto": "Tocar la bocina para evitar un peligro",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí"
+            ],
+            "pista": "Para eso sirve la bocina."
+          }
+        ]
+      },
+      "explicaciones": {
+        "77": "No parar en el PARE, arrojar objetos y tocar la bocina sin necesidad: las tres son infracciones.",
+        "79": "Sin SOAT, en retroceso o sin la licencia que corresponde: no se debe conducir en ninguno de los tres casos.",
+        "89": "Puerta abierta, lento por la izquierda y en punto neutro: las tres son infracciones.",
+        "95": "Preguntan cuál NO es infracción. Parar por completo en el PARE es lo correcto, aunque no venga nadie."
+      },
+      "resaltar": {
+        "77": [
+          "senal-pare",
+          "arr",
+          "boc"
+        ],
+        "79": [
+          "sin"
+        ],
+        "89": [
+          "puerta-abierta",
+          "len",
+          "neu"
+        ],
+        "95": [
+          "senal-pare"
+        ]
+      }
+    }
+  ]
+}

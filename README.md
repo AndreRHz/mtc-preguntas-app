@@ -5,7 +5,7 @@ App web para aprender las 200 preguntas del examen de conocimientos de la licenc
 Proyecto independiente, sin relación con el MTC. Las preguntas salen del [balotario publicado en gob.pe](https://www.gob.pe/institucion/mtc/informes-publicaciones/1928110-examen-de-conocimientos-para-postulantes-a-licencias-de-conducir).
 
 ## Estado
-La app tiene 25 de 39 familias y 137 preguntas: todo "Señales verticales", "Semáforos, policía y marcas en la vía", "Preferencia de paso" y "Maniobras, giros y estacionamiento", y "Límites de velocidad". El prototipo anterior sigue en `prototipo/index.html`.
+La app tiene 29 de 39 familias y 160 preguntas: todo "Señales verticales", "Semáforos, policía y marcas en la vía", "Preferencia de paso", "Maniobras, giros y estacionamiento" y "Licencia, infracciones y alcohol", y "Límites de velocidad". El prototipo anterior sigue en `prototipo/index.html`.
 
 ## Abrir la app
 Necesita Node.js.
