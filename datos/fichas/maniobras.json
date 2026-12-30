@@ -57,7 +57,7 @@
       },
       "ejercicio": {
         "tipo": "elegir",
-        "pregunta": "¿Qué corresponde?",
+        "pregunta": "¿Qué debes hacer?",
         "fin": "Ya sabes hacer la maniobra",
         "elementos": [
           {
@@ -72,6 +72,7 @@
             "pista": "Piensa hacia qué lado giras."
           },
           {
+            "pregunta": "¿En qué orden cambias de carril?",
             "ilus": "cambiar-de-carril",
             "correcta": "Direccional, brecha y cambio",
             "opciones": [
@@ -82,6 +83,7 @@
             "pista": "¿Qué va primero?"
           },
           {
+            "pregunta": "¿Por qué carril vas?",
             "texto": "Vas lento en una vía de dos carriles del mismo sentido",
             "correcta": "Carril derecho",
             "opciones": [
@@ -202,6 +204,7 @@
             "pista": "Apunta hacia ese lado."
           },
           {
+            "pregunta": "¿Cómo avisas?",
             "texto": "Vas a frenar y tus luces funcionan",
             "correcta": "Luces intermitentes",
             "opciones": [
@@ -363,10 +366,11 @@
       },
       "ejercicio": {
         "tipo": "elegir",
-        "pregunta": "¿Qué corresponde?",
+        "pregunta": "¿Qué haces?",
         "fin": "Ya sabes adelantar",
         "elementos": [
           {
+            "pregunta": "¿Cómo se adelanta?",
             "ilus": "adelantar",
             "correcta": "Pasar por la izquierda y volver",
             "opciones": [
@@ -378,6 +382,7 @@
             "pista": "Sigue la flecha blanca."
           },
           {
+            "pregunta": "El auto naranja te adelanta. ¿Qué haces?",
             "ilus": "te-adelantan",
             "correcta": "No aumentar la velocidad",
             "opciones": [
@@ -389,6 +394,7 @@
             "pista": "Deja que termine sin crear otro peligro."
           },
           {
+            "pregunta": "¿Cómo avisas?",
             "texto": "Quieres avisar que vas a adelantar",
             "correcta": "Usar la direccional",
             "opciones": [
@@ -493,10 +499,11 @@
       },
       "ejercicio": {
         "tipo": "elegir",
-        "pregunta": "¿Qué corresponde?",
+        "pregunta": "¿Está permitido?",
         "fin": "Ya sabes dónde y cómo",
         "elementos": [
           {
+            "pregunta": "¿Dónde puedes hacerlo?",
             "texto": "Dejar a un pasajero",
             "correcta": "Solo en un lugar autorizado",
             "opciones": [
@@ -507,6 +514,7 @@
             "pista": "También vale para recogerlo."
           },
           {
+            "pregunta": "¿Cómo te detienes?",
             "ilus": "detenerse-a-la-derecha",
             "correcta": "Carril derecho, con intermitentes",
             "opciones": [
@@ -518,35 +526,38 @@
           },
           {
             "texto": "Estacionar frente a un garaje",
-            "correcta": "Prohibido",
+            "correcta": "No",
             "opciones": [
-              "Prohibido",
-              "Permitido",
-              "Permitido solo de noche"
+              "No",
+              "Sí",
+              "Solo de noche"
             ],
             "pista": "Tapas el paso de otros."
           },
           {
+            "pregunta": "¿Qué está prohibido ahí?",
             "texto": "Zona rígida",
-            "correcta": "No se puede estacionar",
+            "correcta": "Estacionar",
             "opciones": [
-              "No se puede estacionar",
-              "No se puede circular",
-              "No pueden pasar peatones"
+              "Estacionar",
+              "Circular",
+              "El paso de peatones"
             ],
             "pista": "Los autos sí pasan por ahí."
           },
           {
+            "pregunta": "¿Se considera abandonado?",
             "texto": "Auto en un lugar permitido, sin conductor desde hace 3 días",
-            "correcta": "Se considera abandonado",
+            "correcta": "Sí",
             "opciones": [
-              "Se considera abandonado",
-              "Aún no es abandono",
+              "Sí",
+              "Todavía no",
               "No hay una regla sobre eso"
             ],
             "pista": "Convierte los días en horas y compáralas con 48."
           },
           {
+            "pregunta": "¿Cuándo está permitido?",
             "texto": "Retroceder",
             "correcta": "Solo en casos justificados",
             "opciones": [
@@ -558,12 +569,13 @@
             "pista": "Está prohibido, pero hay excepciones."
           },
           {
+            "pregunta": "¿Puede estacionar ahí?",
             "texto": "Ambulancia en un lugar no permitido",
-            "correcta": "Permitido, si es imprescindible",
+            "correcta": "Sí, si es imprescindible",
             "opciones": [
-              "Permitido, si es imprescindible",
-              "Prohibido siempre",
-              "Permitido siempre"
+              "Sí, si es imprescindible",
+              "Sí, siempre",
+              "No, nunca"
             ],
             "pista": "Es una excepción con una condición."
           }

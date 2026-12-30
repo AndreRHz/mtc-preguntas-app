@@ -33,6 +33,10 @@ Lista cuando: Christian confirma que así recuerda mejor. Si no, se cambia el m�
 - [x] Ficha "senales" y ejercicio "elegir"
 - [x] Inicio agrupado por tema, con el avance de cada tema
 - [x] Mensajes que explican "dominada": en camino, por repasar y qué falta
+- [x] Dos niveles con nombre: "aprendida" (1 día) y "dominada" (2 o más), con "repásalas mañana" o "toca repasar"
+- [x] Comparar sin avanzar solo: "Correcto" y "Siguiente" (también con Enter)
+- [x] Orden sin 3 seguidas en la misma posición, también entre familias
+- [x] Símbolo por familia en el inicio, con leyenda
 - [x] Tema "Semáforos, policía y marcas en la vía": 4 familias desde `datos/fichas/semaforos-policia-marcas.json` (27 preguntas), con dibujos propios (ilus)
 - [x] Temas "Preferencia de paso" (4 familias, 16 preguntas) y "Maniobras, giros y estacionamiento" (5 familias, 19 preguntas)
 - [x] Inicio con temas que se abren y cierran

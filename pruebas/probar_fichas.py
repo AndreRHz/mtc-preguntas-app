@@ -153,8 +153,15 @@ with sync_playwright() as p:
                         revisar(f'{fid}-2-pista')
                     fallos += 1
                 pag.click(f'[data-opcion]:text-is("{el["correcta"]}"):enabled')
-                if fallar:
-                    assert 'vuelve al final' in pag.inner_text('main')
+                # No avanza solo: la correcta en verde, "Correcto" y "Siguiente"
+                pag.wait_for_selector('[data-siguiente]')
+                assert pag.inner_text('[data-opcion][data-correcta]') == el['correcta'], (fid, i)
+                msj = pag.inner_text('[data-mensaje]')
+                assert msj == ('Correcto. Esta vuelve al final.' if fallar else 'Correcto'), (fid, msj)
+                titulo_esperado = el.get('pregunta', f['ejercicio']['pregunta'])
+                assert pag.inner_text('h2') == titulo_esperado, (fid, i, pag.inner_text('h2'))
+                assert int(pag.get_attribute('[data-elemento]', 'data-elemento')) == i
+                pag.click('[data-siguiente]')
                 pag.wait_for_function(
                     f'(() => {{ const e = document.querySelector("[data-elemento]");'
                     f' return !e || e.dataset.elemento !== "{i}" || e.dataset.vez !== "{vez}" }})()'
@@ -207,7 +214,7 @@ with sync_playwright() as p:
         for t, malas in falladas_tema.items():
             jugadas = sum(PREG(f['nombre']) for f in FICHAS if TEMA[f['nombre']] == t)
             texto = pag.locator(f'[data-tema="{t}"] [data-estado-tema]').inner_text()
-            esperado = f'{cuantas(t)} · {sum(map(PREG, del_tema(t)))} preguntas · {jugadas - malas} en camino · {malas} por repasar'
+            esperado = f'{cuantas(t)} · {sum(map(PREG, del_tema(t)))} preguntas · {jugadas - malas} aprendidas · {malas} por repasar'
             assert texto == esperado, (texto, esperado)
         revisar('5-inicio-con-avance')
 

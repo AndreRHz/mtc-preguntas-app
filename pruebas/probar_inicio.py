@@ -1,7 +1,7 @@
 """Prueba los temas del inicio: cuál se abre, cómo se ven cerrados y el teclado.
 
 - Al abrir o recargar la app se abre el primer tema con preguntas por repasar;
-  si no hay, el primero en camino; si tampoco, el primero sin terminar.
+  si no hay, el primero con aprendidas; si tampoco, el primero sin terminar.
 - Al volver de una familia se abre el tema de esa familia, a su altura.
 
 Uso: python pruebas/probar_inicio.py URL   (mejor la versión compilada)
@@ -80,8 +80,8 @@ with sync_playwright() as p:
 
         casos = [
             ('sin avance: el primero sin terminar', {}, TEMAS[0]),
-            ('en camino en el 4.º tema', {preguntas_de[TEMAS[3]][0]: 1}, TEMAS[3]),
-            ('por repasar en el 5.º gana a en camino en el 4.º',
+            ('aprendida en el 4.º tema', {preguntas_de[TEMAS[3]][0]: 1}, TEMAS[3]),
+            ('por repasar en el 5.º gana a aprendida en el 4.º',
              {preguntas_de[TEMAS[3]][0]: 1, preguntas_de[TEMAS[4]][0]: 0}, TEMAS[4]),
             ('el 1.º, todo dominado: el siguiente sin terminar',
              {n: 2 for n in preguntas_de[TEMAS[0]]}, TEMAS[1]),

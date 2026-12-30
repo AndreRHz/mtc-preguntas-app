@@ -55,7 +55,7 @@
       },
       "ejercicio": {
         "tipo": "elegir",
-        "pregunta": "¿Qué corresponde?",
+        "pregunta": "¿Qué sanción te toca?",
         "fin": "Ya distingues las sanciones",
         "elementos": [
           {
@@ -89,6 +89,7 @@
             "pista": "Negarte se sanciona como si dieras positivo."
           },
           {
+            "pregunta": "¿Qué debes hacer?",
             "texto": "No hubo accidente y el policía te pide la prueba",
             "correcta": "Someterte",
             "opciones": [
@@ -99,10 +100,11 @@
             "pista": "La obligación no depende de un accidente."
           },
           {
+            "pregunta": "¿Puede pedírtelo?",
             "texto": "El policía te pide caminar en línea recta",
-            "correcta": "Puede pedírtelo",
+            "correcta": "Sí",
             "opciones": [
-              "Puede pedírtelo",
+              "Sí",
               "No: solo vale el alcoholímetro",
               "Solo si hubo un accidente"
             ],
@@ -274,7 +276,8 @@
             "pista": "Es un camión pesado."
           },
           {
-            "texto": "Un auto, con la licencia vencida hace un mes",
+            "pregunta": "¿Puedes conducir?",
+            "texto": "Tu licencia A-I venció hace un mes",
             "correcta": "No",
             "opciones": [
               "No",
@@ -284,17 +287,19 @@
             "pista": "No hay un plazo extra."
           },
           {
-            "texto": "Un auto, con 17 años y licencia",
+            "pregunta": "¿Puedes conducir?",
+            "texto": "Tienes 17 años y licencia A-I",
             "correcta": "Sí",
             "opciones": [
               "Sí",
               "No, por ser menor de edad",
               "Solo si va con un adulto"
             ],
-            "pista": "Es mayor de 16 y tiene licencia."
+            "pista": "Eres mayor de 16 y tienes licencia."
           },
           {
-            "texto": "Un auto, sin los lentes que exige tu licencia",
+            "pregunta": "¿Puedes conducir?",
+            "texto": "Tu licencia exige lentes y no los llevas",
             "correcta": "No",
             "opciones": [
               "No",
@@ -402,7 +407,7 @@
       },
       "ejercicio": {
         "tipo": "elegir",
-        "pregunta": "¿Qué corresponde?",
+        "pregunta": "¿Qué consecuencia tiene?",
         "fin": "Ya unes cada plazo con su regla",
         "elementos": [
           {
@@ -437,32 +442,35 @@
             "pista": "No tienes licencia que te puedan suspender."
           },
           {
+            "pregunta": "¿Qué pasa con tus puntos?",
             "texto": "Cometes una infracción que tiene puntos",
-            "correcta": "Se suman puntos",
+            "correcta": "Se suman",
             "opciones": [
-              "Se suman puntos",
-              "Se restan puntos",
-              "Tú eliges"
+              "Se suman",
+              "Se restan",
+              "Lo elige el infractor"
             ],
             "pista": "Empiezas en cero."
           },
           {
+            "pregunta": "¿Puedes hacerlo?",
             "texto": "Tu licencia está suspendida y quieres revalidarla",
-            "correcta": "No puedes",
+            "correcta": "No",
             "opciones": [
-              "No puedes",
-              "Sí puedes",
+              "No",
+              "Sí",
               "Solo puedes pedir un duplicado"
             ],
             "pista": "Con la licencia suspendida no se hacen trámites."
           },
           {
+            "pregunta": "¿Está permitido?",
             "texto": "Pides el duplicado de una licencia retenida",
-            "correcta": "Es una infracción",
+            "correcta": "No: es una infracción",
             "opciones": [
-              "Es una infracción",
-              "Está permitido",
-              "Solo es infracción si la falta fue muy grave"
+              "No: es una infracción",
+              "Sí",
+              "Sí, si la falta no fue muy grave"
             ],
             "pista": "Sería una forma de evitar la retención."
           }

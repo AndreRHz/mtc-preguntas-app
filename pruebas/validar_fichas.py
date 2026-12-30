@@ -113,6 +113,12 @@ def revisar_familia(f, FICHAS):
             error(fid, donde, 'opciones repetidas o insuficientes', el['opciones'])
         if not el.get('pista'):
             error(fid, donde, 'sin pista')
+        # Pregunta propia: si está, reemplaza a la del ejercicio
+        if 'pregunta' in el and (not isinstance(el['pregunta'], str) or not el['pregunta'].strip()):
+            error(fid, donde, 'pregunta propia vacía')
+        extra = set(el) - {'img', 'ilus', 'texto', 'pregunta', 'correcta', 'opciones', 'pista'}
+        if extra:
+            error(fid, donde, 'campos desconocidos', sorted(extra))
 
     # Preguntas: explicación y resaltado
     for n in preguntas:

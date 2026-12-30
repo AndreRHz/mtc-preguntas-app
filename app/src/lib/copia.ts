@@ -128,7 +128,7 @@ export function leerCopia(texto: string): Lectura {
 // ---------- Resumen ----------
 
 export type Resumen = {
-  /** Dominadas, en camino y por repasar de las 200, como en el inicio. */
+  /** Dominadas, aprendidas y por repasar de las 200, como en el inicio. */
   cuenta: Cuenta
   simulacros: number
   /** Intento en curso: cuántas respondió, si ya venció y cuánto queda. */

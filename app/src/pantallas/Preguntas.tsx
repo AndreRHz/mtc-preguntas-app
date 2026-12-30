@@ -8,8 +8,9 @@ import { Separados } from '@/componentes/Separados'
 import { imagen, PREGUNTAS, preguntasDe } from '@/datos/preguntas'
 import type { Familia } from '@/familias/tipos'
 import type { AvancePregunta, Ronda } from '@/lib/avance'
-import { contar, type Cuenta } from '@/lib/cuenta'
-import { mezclar, ordenAlternativas } from '@/lib/orden'
+import { aprendidas, avisoAprendidas, contar, type Cuenta } from '@/lib/cuenta'
+import { anotarPosicion, mezclar, ordenPregunta } from '@/lib/orden'
+import { useEnter } from '@/componentes/ejercicios/teclas'
 import { cn } from 'cn'
 
 type Props = {
@@ -31,7 +32,8 @@ function nuevaRonda(lista: number[]): Ronda {
   const cola = mezclar(lista)
   return { cola, total: cola.length, resueltas: [], malas: [], orden: ordenDe(cola[0]), elegida: null }
 }
-const ordenDe = (n: number | undefined) => (n === undefined ? [] : ordenAlternativas(PREGUNTAS[n]))
+/** Azar, pero la correcta no queda 3 veces seguidas en la misma posición. */
+const ordenDe = (n: number | undefined) => (n === undefined ? [] : ordenPregunta(PREGUNTAS[n]))
 
 /** Una ronda guardada sirve si sus preguntas siguen siendo de la familia. */
 function sirve(r: Ronda | undefined, todas: number[]): r is Ronda {
@@ -55,6 +57,16 @@ export function Preguntas({ familia, responder, avance, guardada, guardarRonda, 
   const p = n === undefined ? undefined : PREGUNTAS[n]
   const ya = r.elegida !== null
 
+  // Anota dónde quedó la correcta en cada aparición; "vistas" las distingue.
+  const [montaje] = useState(() => Math.random().toString(36).slice(2))
+  const [vistas, setVistas] = useState(0)
+  const clave = p && `${montaje}:${vistas}`
+  useEffect(() => {
+    if (clave && p) anotarPosicion('preguntas', clave, r.orden.indexOf(p.clave))
+  }, [clave]) // eslint-disable-line react-hooks/exhaustive-deps
+  // Enter mantenido no elige y salta "Siguiente" de golpe.
+  useEnter(null)
+
   function elegir(i: number) {
     if (!p || ya) return
     const bien = i === p.clave
@@ -68,12 +80,14 @@ export function Preguntas({ familia, responder, avance, guardada, guardarRonda, 
     const [, ...cola] = r.cola
     const bien = r.elegida === p.clave
     if (!bien) cola.splice(Math.min(VUELVE_TRAS, cola.length), 0, p.n)
+    setVistas((v) => v + 1)
     setR({ ...r, cola, resueltas: bien ? [...r.resueltas, p.n] : r.resueltas, orden: ordenDe(cola[0]), elegida: null })
     setContinuada(false)
     arriba()
   }
 
   function empezar(lista: number[]) {
+    setVistas((v) => v + 1)
     setR(nuevaRonda(lista))
     setContinuada(false)
     arriba()
@@ -261,11 +275,11 @@ function Resultado({ r, familia, cuenta, practica, todas, empezar, irAlInicio }:
   )
 }
 
-/** "De las 9: 2 dominadas · 5 en camino · 2 por repasar", sin cuentas en 0. */
+/** "De las 9: 2 dominadas · 5 aprendidas · 2 por repasar", sin cuentas en 0. */
 function EstadoFamilia({ c }: { c: Cuenta }) {
   const partes = [
     c.dominadas && `${c.dominadas} ${c.dominadas > 1 ? 'dominadas' : 'dominada'}`,
-    c.enCamino && `${c.enCamino} en camino`,
+    c.aprendidas && aprendidas(c.aprendidas),
     c.porRepasar && `${c.porRepasar} por repasar`,
     c.sinResponder && `${c.sinResponder} sin responder`,
   ].filter(Boolean) as string[]
@@ -283,10 +297,10 @@ function QueFalta({ c }: { c: Cuenta }) {
   const uno = (n: number, singular: string, plural: string) => (n > 1 ? plural : singular)
   return (
     <ul className="grid list-disc gap-2 pl-6" data-falta>
-      {c.enCamino > 0 && (
+      {c.aprendidas > 0 && (
         <li>
-          {c.enCamino} en camino: si mañana {uno(c.enCamino, 'la aciertas', 'las aciertas')} a la primera,{' '}
-          {uno(c.enCamino, 'queda dominada', 'quedan dominadas')}.
+          {aprendidas(c.aprendidas)}: {avisoAprendidas(c)}. Si {uno(c.aprendidas, 'la aciertas', 'las aciertas')} a la
+          primera, {uno(c.aprendidas, 'queda dominada', 'quedan dominadas')}.
         </li>
       )}
       {c.porRepasar > 0 && (

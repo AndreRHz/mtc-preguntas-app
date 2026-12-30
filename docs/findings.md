@@ -16,7 +16,7 @@
 | Dibujos a 128 px en la ficha | En las líneas hay que distinguir de qué lado está cada una. La prueba exige 120 px o más |
 | Grupos sin señales | Solo título e idea, sin cuadrícula vacía. Se resaltan igual que los demás |
 | `build.assetsInlineLimit: 0` en Vite | Un SVG de menos de 4 KB se incrustaría en el código y perdería su nombre de archivo, que las pruebas buscan |
-| Temas que se abren y cierran en el inicio | Con 25 familias la lista es larga en el celular. Cerrado, el tema muestra nombre, avance y barra. Al abrir o recargar la app se abre el primer tema con preguntas por repasar; si no hay, el primero en camino; si tampoco, el primero sin terminar (si todo está dominado, el primero). Al volver de una familia se abre su tema y la pantalla queda a su altura, con el foco en ella. Qué temas abriste no se guarda |
+| Temas que se abren y cierran en el inicio | Con 25 familias la lista es larga en el celular. Cerrado, el tema muestra nombre, avance y barra. Al abrir o recargar la app se abre el primer tema con preguntas por repasar; si no hay, el primero con aprendidas; si tampoco, el primero sin terminar (si todo está dominado, el primero). Al volver de una familia se abre su tema y la pantalla queda a su altura, con el foco en ella. Qué temas abriste no se guarda |
 | Enseñar por familias | Las opciones revisadas suelen mostrar solo la correcta; es el diferencial del proyecto |
 | Empezar con dos familias | Probar el método antes de escribir todas las fichas |
 | Stack propuesto: React, TypeScript, Vite, Tailwind, shadcn/ui | Preguntas en un JSON, sin base de datos |
@@ -36,12 +36,13 @@
 - Por pregunta: `aciertos`, `fallos`, `ultima` (fecha y hora ISO) y `diasBien`. Se cuentan todas las respuestas, también las repeticiones dentro de una ronda.
 - `diasBien`: días en que la primera respuesta del día fue correcta. Si la primera respuesta de un día es incorrecta, vuelve a 0. Las demás respuestas del día no lo cambian.
 - El día es el del reloj del celular (fecha local), no UTC. En Lima, una respuesta a las 10 p. m. es del mismo día aunque en UTC ya sea el siguiente.
-- Dominada: `diasBien` de 2 o más. En camino: 1. Por repasar: ya respondida, con `diasBien` 0. Sin responder: no está en el avance.
+- Dos niveles: dominada, `diasBien` de 2 o más; aprendida, 1 (antes se llamaba "en camino"; solo cambió el nombre, no la regla ni lo guardado). Por repasar: ya respondida, con `diasBien` 0. Sin responder: no está en el avance.
 - Mensajes (la regla no cambia, solo se explica):
-  - El inicio dice: "Dominas una pregunta cuando la aciertas a la primera en 2 días de práctica seguidos".
-  - Familia y tema: "Dominas X de N" (o "N preguntas" si no domina ninguna), "Y en camino" y "Z por repasar". No se muestran cuentas en 0.
+  - El inicio dice: "Aprendida: la aciertas a la primera. Dominada: la aciertas a la primera también otro día." Debajo, la leyenda de los símbolos.
+  - Familia y tema: "Dominas X de N" (o "N preguntas" si no domina ninguna), "Y aprendidas" y "Z por repasar". No se muestran cuentas en 0.
+  - En la fila de la familia y en el resultado, las aprendidas llevan qué hacer: si todas se acertaron hoy, "repásalas mañana"; si alguna fue otro día, "toca repasar". El día sale de `ultima`: en una aprendida, la última respuesta es del día en que se acertó. La línea del tema y la copia solo cuentan.
   - Resultado con fallos: hoy ya no cuentan aunque las acierte al repetir; mañana debe acertarlas a la primera. "Repetir solo las que fallé" es práctica: no cambia el avance de hoy.
-  - Resultado sin fallos: cuántas están dominadas, en camino y por repasar, y qué le falta a cada grupo. "Dominas toda la familia" solo si las N lo están.
+  - Resultado sin fallos: cuántas están dominadas, aprendidas y por repasar, y qué le falta a cada grupo. "Dominas toda la familia" solo si las N lo están.
   - Si la pregunta fallada sigue con días a favor (`diasBien` > 0), el fallo no fue la primera respuesta del día: el resultado dice que fue práctica y que su avance se mantiene. Si se mezclan los dos casos, cada fallo de práctica lleva "Fue práctica". Se deduce del avance, sin guardar nada nuevo.
   - En Overpass el "·" queda pegado a lo que sigue: lleva un margen propio (`componentes/Separados.tsx`).
 - Conversión de la versión 1: se conservan aciertos, fallos y fecha. La v1 no sabía en cuántos días se acertó, así que `alPrimero` pasa a 1 día y lo demás a 0. Se guarda convertido al abrir la app.
@@ -72,7 +73,7 @@
 - El archivo `balotario-a1-copia-AAAA-MM-DD.json`, con el día del reloj del celular (`diaLocal`), no el de UTC, trae `app: "balotario-a1"`, `version: 1`, `fecha`, `avance` (tal cual, v2) y `simulacro` (tal cual, con el intento en curso si hay). Se copia lo que tiene la app en memoria, así sirve aunque el navegador no esté guardando.
 - Restaurar revisa el archivo antes de cambiar nada (`lib/copia.ts`): que sea JSON, de esta app, de una versión que la app entiende, y que cada pregunta, respuesta, ronda e intento tenga la forma correcta.
 - Si no sirve, dice por qué y no cambia nada: dañado, de otra app o de una versión más nueva. Una copia con avance v1 se convierte con `migrar`.
-- Antes de confirmar, muestra la fecha de la copia y, de la copia y de lo de ahora, lo mismo que el inicio: "Dominas X de 200", "Y en camino" y "Z por repasar", sin cuentas en 0 ("Ninguna pregunta practicada" si no hay nada). Además, los simulacros y si hay uno en curso. Avisa que reemplaza todo.
+- Antes de confirmar, muestra la fecha de la copia y, de la copia y de lo de ahora, lo mismo que el inicio: "Dominas X de 200", "Y aprendidas" y "Z por repasar", sin cuentas en 0 ("Ninguna pregunta practicada" si no hay nada). Además, los simulacros y si hay uno en curso. Avisa que reemplaza todo.
 - Si la copia trae un simulacro con el tiempo vencido, lo dice: se entrega al restaurar, con su hora de fin, y se anota una sola vez (la misma entrega de siempre).
 - Restaurar escribe `balotario-a1-deshacer` (lo de antes), el avance y el simulacro. Vuelve a leerlos y, si algo falla o no quedó igual, devuelve las tres claves a como estaban.
 - La pestaña que restaura también se pone al día: el evento `balotario-a1-restaurado` hace que `useAvance` y `useSimulacro` vuelvan a leer lo guardado, y App descarta lo abierto (una ronda). El evento `storage` solo llega a las otras pestañas.
@@ -90,6 +91,23 @@
 - El campo `fijo` marca 96 preguntas, pero incluye frases con "todas las" en medio (85, 87). La app no lo usa.
 - La app sigue la regla de CLAUDE.md: si una alternativa cita letras ("a y c son correctas"), no se mezcla. Pasa en la 19, 27 y 83.
 - "Todas…" y "Ninguna…" al inicio de la alternativa van al final; el resto se mezcla.
+
+## Comparar, orden de las alternativas y símbolos del inicio
+- Comparar (los 3 ejercicios): al acertar no se avanza solo. La opción queda en verde, con un ✓, el mensaje dice "Correcto" (o "Correcto. Esta vuelve al final." si falló antes en "elegir") y aparece "Siguiente", que toma el foco. Enter también pasa. Mientras se ve "Correcto", las otras opciones quedan desactivadas. Al pasar, no queda el mensaje anterior ni la pista.
+- El último acierto ya guarda el ejercicio como hecho, antes de "Siguiente": si se cierra la app viendo "Correcto", queda hecho.
+- Enter mantenido: se ignoran las repeticiones de tecla (`e.repeat`), en Comparar y en Preguntas. Así no se elige y se salta "Siguiente" de golpe (`componentes/ejercicios/teclas.ts`).
+- Mensaje: una sola región `aria-live` que cambia de la pista a "Correcto", para que el lector de pantalla la lea.
+- Elementos de "elegir" con `pregunta` propia: se muestra en lugar de la pregunta del ejercicio. El validador revisa que no esté vacía y avisa de campos desconocidos.
+- Orden: en Comparar ("elegir") y en Preguntas, la correcta no queda más de 2 veces seguidas en la misma posición. Se mezcla con azar y, si repetiría por tercera vez, se cambia con otra mezclable. Las que no se pueden mover (orden fijo porque citan letras, o la correcta es "Todas…"/"Ninguna…") pueden repetir.
+- La memoria de las 2 últimas posiciones va en `sessionStorage` (`balotario-a1-posiciones`), una para Comparar y otra para Preguntas: sirve entre una familia y otra, y no toca el avance. Se anota al mostrar cada pregunta. El simulacro sigue con azar puro.
+- Las opciones de "elegir" siguen la regla de las preguntas: "Todas…" y "Ninguna…" al final (hoy solo "Ninguna: no hay prueba", en alcohol).
+- Símbolo de cada familia en el inicio, a la derecha y centrado en vertical, por prioridad:
+  1. X roja: alguna por repasar.
+  2. Reloj naranja: sin empezar o con alguna sin responder.
+  3. Doble check verde: todas dominadas.
+  4. Check verde: todas respondidas y ninguna por repasar.
+- Las prioridades 3 y 4 van en ese orden porque "todas dominadas" también cumple la regla del check simple.
+- Cada símbolo tiene otra forma, así no depende solo del color, y un texto para lectores de pantalla dentro del botón. Los colores tienen contraste de 4,5 o más sobre la fila, en claro y oscuro (`--simbolo-*` en `index.css`).
 
 ## Sobre el balotario
 - El PDF es de enero de 2018 y es el que publica gob.pe.

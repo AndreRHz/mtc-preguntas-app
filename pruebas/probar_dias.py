@@ -114,15 +114,15 @@ with sync_playwright() as p:
 
     resto = lambda v, *excepto: {n: v for n in VEL if n not in excepto}
     # 28 dic 22:00 en Lima = 29 dic 03:00 UTC
-    dia(lima((2026, 12, 28), 22), {54}, '9 preguntas | 8 en camino · 1 por repasar', {54: 0, **resto(1, 54)},
+    dia(lima((2026, 12, 28), 22), {54}, '9 preguntas | 8 aprendidas: repásalas mañana · 1 por repasar', {54: 0, **resto(1, 54)},
         'día 1: falla la 54 primero; acertarla después no suma')
     # 29 dic 08:00 en Lima: mismo día UTC que el anterior, pero otro día en Lima
-    dia(lima((2026, 12, 29), 8), {55}, 'Dominas 7 de 9 | 1 en camino · 1 por repasar', {54: 1, 55: 0, **resto(2, 54, 55)},
+    dia(lima((2026, 12, 29), 8), {55}, 'Dominas 7 de 9 | 1 aprendida: repásala mañana · 1 por repasar', {54: 1, 55: 0, **resto(2, 54, 55)},
         'día 2 (mismo día en UTC): cuenta como otro día; fallar la 55 la vuelve a cero')
     # 29 dic 23:30 en Lima = 30 dic 04:30 UTC: otro día en UTC, el mismo en Lima
-    dia(lima((2026, 12, 29), 23, 30), {56}, 'Dominas 7 de 9 | 1 en camino · 1 por repasar', {54: 1, 55: 0, 56: 2},
+    dia(lima((2026, 12, 29), 23, 30), {56}, 'Dominas 7 de 9 | 1 aprendida: repásala mañana · 1 por repasar', {54: 1, 55: 0, 56: 2},
         'día 2, de noche (otro día en UTC): no suma ni resta, aunque falle la 56')
-    dia(lima((2026, 12, 31), 9), set(), 'Dominas 8 de 9 | 1 en camino', {54: 2, 55: 1, 56: 3},
+    dia(lima((2026, 12, 31), 9), set(), 'Dominas 8 de 9 | 1 aprendida: repásala mañana', {54: 2, 55: 1, 56: 3},
         'día 3: la 54 llega a 2 días')
     dia(lima((2027, 1, 1), 9), {57}, 'Dominas 8 de 9 | 1 por repasar', {55: 2, 57: 0},
         'día 4: la 57 estaba dominada y fallar primero la vuelve a cero')
@@ -143,7 +143,7 @@ with sync_playwright() as p:
     pag.goto(URL)
     pag.evaluate('localStorage.clear()')
     assert pag.locator('[data-regla]').inner_text() == \
-        'Dominas una pregunta cuando la aciertas a la primera en 2 días de práctica seguidos.'
+        'Aprendida: la aciertas a la primera. Dominada: la aciertas a la primera también otro día.'
     tema = pag.locator(f'[data-tema="{TEMA_VEL}"] [data-estado-tema]').inner_text()
     assert tema == f'{FAMILIAS_TEMA} · {PREG_TEMA} preguntas, sin empezar', tema
 
@@ -153,9 +153,9 @@ with sync_playwright() as p:
 
     pag.clock.set_fixed_time(lima((2027, 1, 10), 9))
     ronda(pag)
-    assert resultado(pag) == {'resumen': 'De las 9: 9 en camino', 'falta':
-                              '9 en camino: si mañana las aciertas a la primera, quedan dominadas.'}, resultado(pag)
-    assert inicio(pag) == '9 preguntas | 9 en camino', inicio(pag)
+    assert resultado(pag) == {'resumen': 'De las 9: 9 aprendidas', 'falta':
+                              '9 aprendidas: repásalas mañana. Si las aciertas a la primera, quedan dominadas.'}, resultado(pag)
+    assert inicio(pag) == '9 preguntas | 9 aprendidas: repásalas mañana', inicio(pag)
 
     pag.clock.set_fixed_time(lima((2027, 1, 11), 9))
     ronda(pag, {54})
@@ -180,10 +180,10 @@ with sync_playwright() as p:
 
     pag.clock.set_fixed_time(lima((2027, 1, 12), 9))
     ronda(pag)
-    assert resultado(pag) == {'resumen': 'De las 9: 8 dominadas · 1 en camino', 'falta':
-                              '1 en camino: si mañana la aciertas a la primera, queda dominada.'}, resultado(pag)
-    assert inicio(pag) == 'Dominas 8 de 9 | 1 en camino', inicio(pag)
-    print('OK al día siguiente, si la acierta -> en camino')
+    assert resultado(pag) == {'resumen': 'De las 9: 8 dominadas · 1 aprendida', 'falta':
+                              '1 aprendida: repásala mañana. Si la aciertas a la primera, queda dominada.'}, resultado(pag)
+    assert inicio(pag) == 'Dominas 8 de 9 | 1 aprendida: repásala mañana', inicio(pag)
+    print('OK al día siguiente, si la acierta -> aprendida')
 
     pag.clock.set_fixed_time(lima((2027, 1, 13), 9))
     ronda(pag)
@@ -204,11 +204,11 @@ with sync_playwright() as p:
     ronda(pag)
     ronda(pag, {54}, repetir=True)
     r = resultado(pag)
-    assert r == {'resumen': 'De las 9: 9 en camino', 'explica':
+    assert r == {'resumen': 'De las 9: 9 aprendidas', 'explica':
                  'Hoy ya la habías acertado a la primera: este fallo fue práctica y su avance se mantiene.'}, r
     assert not pag.locator('[data-practica]').count()
     assert dias(pag)[54] == 1 and guardado(pag)['preguntas']['54']['fallos'] == 1
-    assert inicio(pag) == '9 preguntas | 9 en camino', inicio(pag)
+    assert inicio(pag) == '9 preguntas | 9 aprendidas: repásalas mañana', inicio(pag)
     print('OK acierta hoy a la primera y falla al repetir -> práctica, el avance se mantiene')
 
     # Al día siguiente: falla la 55 primero (cuenta) y luego, al repetir, la 54 (práctica) y la 55
@@ -329,7 +329,7 @@ with sync_playwright() as p:
     a.wait_for_selector('[data-estado]')
     abrir_temas(a)
     ciclistas = a.locator('[data-familia=ciclistas] [data-estado]').inner_text().replace('\n', ' | ')
-    assert ciclistas == '9 preguntas | 2 en camino', ciclistas
+    assert ciclistas == '9 preguntas | 2 aprendidas: repásalas mañana', ciclistas
     print('OK la otra pestaña muestra el avance sin recargar')
 
     # Un cambio del que esta pestaña no recibió aviso tampoco se pierde
@@ -367,7 +367,7 @@ with sync_playwright() as p:
     assert g['version'] == 2 and g['ejercicios'] == {'velocidad': True} and g['rondas'] == {}, g
     assert g['preguntas']['54'] == {'aciertos': 3, 'fallos': 2, 'ultima': '2026-12-28T15:00:00.000Z', 'diasBien': 1}
     assert g['preguntas']['55'] == {'aciertos': 1, 'fallos': 4, 'ultima': '2026-12-27T15:00:00.000Z', 'diasBien': 0}
-    assert texto == '9 preguntas | 1 en camino · 1 por repasar', texto
+    assert texto == '9 preguntas | 1 aprendida: toca repasar · 1 por repasar', texto
     print('OK la versión 1 pasa a la 2 sin perder aciertos, fallos ni fechas')
 
     # Respondida al día siguiente de la última fecha v1, la 54 queda dominada

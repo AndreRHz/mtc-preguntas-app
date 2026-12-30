@@ -77,6 +77,10 @@ with sync_playwright() as p:
             boton = '[data-valor]' if fam == 'velocidad' else '[data-casilla]'
             intentos = 0
             while not pag.locator('[data-go=preguntas]').count():
+                if pag.locator('[data-siguiente]').count():  # acertó: "Correcto" y "Siguiente"
+                    assert 'Correcto' in pag.inner_text('[data-mensaje]')
+                    pag.click('[data-siguiente]')
+                    continue
                 b = pag.locator(f'{boton}:enabled')
                 if not b.count():  # el final todavía se está dibujando
                     pag.wait_for_timeout(50)
@@ -140,7 +144,7 @@ with sync_playwright() as p:
         # Un solo día: nada está dominado todavía (más casos en probar_dias.py)
         abrir_temas(pag)
         estados = [pag.locator(f'[data-familia={f}] [data-estado]').inner_text() for f in ('velocidad', 'ciclistas')]
-        assert estados == ['9 preguntas\n7 en camino · 2 por repasar'] * 2, estados
+        assert estados == ['9 preguntas\n7 aprendidas: repásalas mañana · 2 por repasar'] * 2, estados
         revisar('6-inicio-con-avance')
 
         # El botón "atrás" del navegador

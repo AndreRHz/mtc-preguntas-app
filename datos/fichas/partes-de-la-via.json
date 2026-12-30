@@ -105,6 +105,7 @@
             "pista": "Está junto a la calzada, después de la línea blanca."
           },
           {
+            "pregunta": "¿En qué parte de la vía te detienes?",
             "texto": "Te detienes por una emergencia en la carretera",
             "correcta": "Berma",
             "opciones": [

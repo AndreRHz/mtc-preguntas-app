@@ -52,7 +52,7 @@ type PreguntaV1 = { aciertos: number; fallos: number; ultima: string; alPrimero:
 /**
  * Convierte lo guardado por versiones anteriores.
  * v1 no sabía en cuántos días se acertó: si la última vez la acertó al primer
- * intento cuenta como 1 día ("en camino"); si no, 0.
+ * intento cuenta como 1 día ("aprendida"); si no, 0.
  */
 export function migrar(guardado: unknown): Avance {
   const a = guardado as { version?: number } | null

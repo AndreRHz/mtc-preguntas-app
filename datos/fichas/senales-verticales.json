@@ -73,98 +73,98 @@
       },
       "ejercicio": {
         "tipo": "elegir",
-        "pregunta": "¿Qué hace esta señal?",
+        "pregunta": "¿Qué tipo de señal es?",
         "fin": "Ya reconoces los tipos",
         "elementos": [
           {
             "img": 114,
-            "correcta": "Manda: obliga o prohíbe",
+            "correcta": "Reglamentaria: manda",
             "opciones": [
-              "Manda: obliga o prohíbe",
-              "Advierte un peligro",
-              "Informa"
+              "Reglamentaria: manda",
+              "Preventiva: advierte",
+              "Informativa: informa"
             ],
             "pista": "La palabra SOLO no da opción."
           },
           {
             "img": 119,
-            "correcta": "Advierte un peligro",
+            "correcta": "Preventiva: advierte",
             "opciones": [
-              "Advierte un peligro",
-              "Manda: obliga o prohíbe",
-              "Informa"
+              "Preventiva: advierte",
+              "Reglamentaria: manda",
+              "Informativa: informa"
             ],
             "pista": "Mira el color, no el texto: es amarilla."
           },
           {
             "img": 142,
-            "correcta": "Informa",
+            "correcta": "Informativa: informa",
             "opciones": [
-              "Informa",
-              "Manda: obliga o prohíbe",
-              "Advierte un peligro"
+              "Informativa: informa",
+              "Reglamentaria: manda",
+              "Preventiva: advierte"
             ],
             "pista": "Es azul."
           },
           {
             "img": 103,
-            "correcta": "Manda: obliga o prohíbe",
+            "correcta": "Reglamentaria: manda",
             "opciones": [
-              "Manda: obliga o prohíbe",
-              "Advierte un peligro",
-              "Informa"
+              "Reglamentaria: manda",
+              "Preventiva: advierte",
+              "Informativa: informa"
             ],
             "pista": "Tiene círculo rojo."
           },
           {
             "img": 181,
-            "correcta": "Advierte un peligro",
+            "correcta": "Preventiva: advierte",
             "opciones": [
-              "Advierte un peligro",
-              "Manda: obliga o prohíbe",
-              "Informa"
+              "Preventiva: advierte",
+              "Reglamentaria: manda",
+              "Informativa: informa"
             ],
             "pista": "Es un rombo amarillo."
           },
           {
             "img": 146,
-            "correcta": "Informa",
+            "correcta": "Informativa: informa",
             "opciones": [
-              "Informa",
-              "Manda: obliga o prohíbe",
-              "Advierte un peligro"
+              "Informativa: informa",
+              "Reglamentaria: manda",
+              "Preventiva: advierte"
             ],
             "pista": "Es azul."
           },
           {
             "img": 129,
-            "correcta": "Advierte un peligro",
+            "correcta": "Preventiva: advierte",
             "opciones": [
-              "Advierte un peligro",
-              "Manda: obliga o prohíbe",
-              "Informa"
+              "Preventiva: advierte",
+              "Reglamentaria: manda",
+              "Informativa: informa"
             ],
             "pista": "Es un rombo. El verde limón también es preventivo."
           },
           {
             "img": 33,
-            "correcta": "Manda: obliga o prohíbe",
+            "correcta": "Reglamentaria: manda",
             "opciones": [
-              "Manda: obliga o prohíbe",
-              "Advierte un peligro",
-              "Informa"
+              "Reglamentaria: manda",
+              "Preventiva: advierte",
+              "Informativa: informa"
             ],
             "pista": "El fondo es amarillo, pero lleva círculo rojo."
           },
           {
+            "pregunta": "¿Es horizontal o vertical?",
             "texto": "ZONA ESCOLAR escrito en la pista",
-            "correcta": "Está pintada en el suelo",
+            "correcta": "Horizontal: está en el suelo",
             "opciones": [
-              "Está pintada en el suelo",
-              "Advierte un peligro",
-              "Informa"
+              "Horizontal: está en el suelo",
+              "Vertical: está en un poste"
             ],
-            "pista": "No está en un poste."
+            "pista": "Mira dónde está: ¿en un poste o en la pista?"
           }
         ]
       },
@@ -329,22 +329,23 @@
           },
           {
             "img": 148,
-            "correcta": "Ya termina el no adelantar",
+            "correcta": "Termina la prohibición de adelantar",
             "opciones": [
-              "Ya termina el no adelantar",
+              "Termina la prohibición de adelantar",
               "Prohibido adelantar",
-              "Termina el no circular",
+              "Termina la prohibición de circular",
               "Termina el doble sentido"
             ],
             "pista": "Dice FIN y muestra dos autos lado a lado."
           },
           {
+            "pregunta": "¿Qué más prohíbe esta señal?",
             "texto": "R-6: prohibido voltear a la izquierda",
-            "correcta": "Ni girar a la izquierda ni en U",
+            "correcta": "Girar en U",
             "opciones": [
-              "Ni girar a la izquierda ni en U",
-              "Girar en U sí se puede",
-              "Solo seguir de frente"
+              "Girar en U",
+              "Seguir de frente",
+              "Nada más"
             ],
             "pista": "Para girar en U también empiezas hacia la izquierda."
           }
@@ -498,6 +499,7 @@
             "pista": "Las dos flechas salen del mismo punto."
           },
           {
+            "pregunta": "¿Qué indica?",
             "img": 106,
             "correcta": "Girar a la izquierda, en ambos sentidos",
             "opciones": [
@@ -644,7 +646,7 @@
             "correcta": "Ceder al que viene de frente",
             "opciones": [
               "Ceder al que viene de frente",
-              "Pasar primero tú",
+              "Tener la preferencia",
               "Pasa el que llegó primero",
               "Dejar distancia con el de adelante"
             ],
@@ -1049,7 +1051,7 @@
               "Superficie deslizante",
               "Un túnel",
               "Una curva sinuosa",
-              "Mantener la distancia"
+              "Un badén"
             ],
             "pista": "Mira las huellas del auto."
           },
@@ -1069,9 +1071,9 @@
             "correcta": "Un carril adicional",
             "opciones": [
               "Un carril adicional",
-              "Se puede adelantar",
               "Calzada reducida a la derecha",
-              "Se puede cambiar de carril"
+              "Un óvalo o rotonda",
+              "Una zona para adelantar"
             ],
             "pista": "Una flecha se une a la otra."
           },
@@ -1382,47 +1384,47 @@
       },
       "ejercicio": {
         "tipo": "elegir",
-        "pregunta": "¿A qué te acercas?",
+        "pregunta": "¿Qué significa?",
         "fin": "Ya sabes lo que viene",
         "elementos": [
           {
             "img": 133,
-            "correcta": "A una señal de PARE",
+            "correcta": "Te acercas a una señal de PARE",
             "opciones": [
-              "A una señal de PARE",
+              "Te acercas a una señal de PARE",
               "Debes parar aquí",
-              "A una señal de CEDA EL PASO",
+              "Te acercas a una señal de CEDA EL PASO",
               "Es un PARE, pero puedes seguir"
             ],
             "pista": "Es un rombo: solo avisa."
           },
           {
             "img": 134,
-            "correcta": "A una señal de CEDA EL PASO",
+            "correcta": "Te acercas a una señal de CEDA EL PASO",
             "opciones": [
-              "A una señal de CEDA EL PASO",
+              "Te acercas a una señal de CEDA EL PASO",
               "Debes ceder aquí",
-              "A una señal de PARE"
+              "Te acercas a una señal de PARE"
             ],
             "pista": "El triángulo rojo es la señal que viene."
           },
           {
             "img": 132,
-            "correcta": "A un semáforo",
+            "correcta": "Te acercas a un semáforo",
             "opciones": [
-              "A un semáforo",
-              "A un semáforo malogrado",
-              "A semáforos en ola verde"
+              "Te acercas a un semáforo",
+              "Te acercas a un semáforo malogrado",
+              "Te acercas a semáforos en ola verde"
             ],
             "pista": "Tiene los tres colores: solo avisa."
           },
           {
             "img": 135,
-            "correcta": "A un túnel",
+            "correcta": "Te acercas a un túnel",
             "opciones": [
-              "A un túnel",
-              "A una zona de camiones",
-              "A una zona con poca visibilidad"
+              "Te acercas a un túnel",
+              "Te acercas a una zona de camiones",
+              "Te acercas a una zona con poca visibilidad"
             ],
             "pista": "El arco negro es una entrada."
           }

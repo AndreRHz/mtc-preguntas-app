@@ -114,7 +114,7 @@ export function TuAvance({ avance, simulacro }: { avance: Avance; simulacro: Sim
   )
 }
 
-/** Como en el inicio: "Dominas X de 200 · Y en camino · Z por repasar", sin cuentas en 0. */
+/** Como en el inicio: "Dominas X de 200 · Y aprendidas · Z por repasar", sin cuentas en 0. */
 function partes(r: Resumen) {
   const c = r.cuenta
   const lista = [...(c.dominadas ? [principal(c)] : []), ...resto(c)]

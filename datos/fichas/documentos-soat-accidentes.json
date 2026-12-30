@@ -177,11 +177,12 @@
       },
       "ejercicio": {
         "tipo": "elegir",
-        "pregunta": "¿Qué corresponde?",
+        "pregunta": "¿Qué respondes?",
         "fin": "Ya no confundes los plazos",
         "elementos": [
           {
-            "texto": "Vigencia del SOAT",
+            "pregunta": "¿Cuánto dura el SOAT?",
+            "texto": "SOAT",
             "correcta": "1 año",
             "opciones": [
               "1 año",
@@ -192,18 +193,20 @@
             "pista": "Se renueva igual que la inspección."
           },
           {
-            "texto": "Primera inspección técnica de un auto particular",
-            "correcta": "A partir del cuarto año",
+            "pregunta": "¿Desde cuándo es obligatoria?",
+            "texto": "Inspección técnica de un auto particular",
+            "correcta": "Desde el cuarto año",
             "opciones": [
-              "A partir del cuarto año",
-              "A partir del segundo año",
-              "A partir del quinto año",
-              "Cuando compras el SOAT"
+              "Desde el cuarto año",
+              "Desde el segundo año",
+              "Desde el quinto año",
+              "Desde que lo compras"
             ],
             "pista": "No es desde que es nuevo."
           },
           {
-            "texto": "Frecuencia de la inspección técnica",
+            "pregunta": "¿Cada cuánto se hace?",
+            "texto": "Inspección técnica de un auto particular, cuando ya es obligatoria",
             "correcta": "Cada año",
             "opciones": [
               "Cada año",
@@ -211,23 +214,25 @@
               "Cada dos años",
               "Cada cuatro años"
             ],
-            "pista": "El cuatro es para saber cuándo empieza."
+            "pista": "El cuatro es para saber desde cuándo."
           },
           {
+            "pregunta": "¿Lo cubre el SOAT?",
             "texto": "Un peatón atropellado",
-            "correcta": "Lo cubre el SOAT",
+            "correcta": "Sí",
             "opciones": [
-              "Lo cubre el SOAT",
-              "No lo cubre: no iba en el auto"
+              "Sí",
+              "No: no iba en el auto"
             ],
             "pista": "Es un tercero no ocupante."
           },
           {
+            "pregunta": "¿Puedes conducir?",
             "texto": "Tienes un seguro contra todo riesgo, pero no SOAT",
-            "correcta": "No puedes conducir",
+            "correcta": "No",
             "opciones": [
-              "No puedes conducir",
-              "Puedes conducir"
+              "No",
+              "Sí"
             ],
             "pista": "Ningún otro seguro reemplaza al SOAT."
           }
@@ -293,10 +298,11 @@
       },
       "ejercicio": {
         "tipo": "elegir",
-        "pregunta": "¿Qué corresponde?",
+        "pregunta": "¿Falta algo más?",
         "fin": "Ya sabes a quién avisar",
         "elementos": [
           {
+            "pregunta": "¿Qué debes hacer?",
             "ilus": "accidente",
             "correcta": "Pedir que intervenga la policía",
             "opciones": [
@@ -309,21 +315,21 @@
           },
           {
             "texto": "Ya avisaste a la aseguradora",
-            "correcta": "Falta dejar constancia en la policía",
+            "correcta": "Sí: dejar constancia en la policía",
             "opciones": [
-              "Falta dejar constancia en la policía",
-              "Ya es suficiente",
-              "Falta avisar a los bomberos"
+              "Sí: dejar constancia en la policía",
+              "Sí: avisar a los bomberos",
+              "No, ya es suficiente"
             ],
             "pista": "Son dos avisos."
           },
           {
             "texto": "Ya hiciste la constancia policial",
-            "correcta": "Falta avisar a la aseguradora",
+            "correcta": "Sí: avisar a la aseguradora",
             "opciones": [
-              "Falta avisar a la aseguradora",
-              "Ya es suficiente",
-              "Falta avisar a un familiar"
+              "Sí: avisar a la aseguradora",
+              "Sí: avisar a un familiar",
+              "No, ya es suficiente"
             ],
             "pista": "Son dos avisos."
           }

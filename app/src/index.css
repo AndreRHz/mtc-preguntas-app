@@ -20,6 +20,10 @@
   --no: light-dark(#fde3e1, #47201f);
   --no-texto: light-dark(#8c1210, #ffc0ba);
   --resaltado: light-dark(#fff0b8, #57470f);
+  /* Símbolos del inicio: contraste de 4.5 o más sobre --card, en claro y oscuro */
+  --simbolo-rojo: light-dark(#b3121a, #ff8f87);
+  --simbolo-naranja: light-dark(#a34700, #ffb86b);
+  --simbolo-verde: light-dark(#13703a, #7fdc9a);
   --enfoque: #2b7de9;
 
   /* Nombres que usan los componentes de shadcn */
@@ -68,6 +72,9 @@
   --color-no: var(--no);
   --color-no-texto: var(--no-texto);
   --color-resaltado: var(--resaltado);
+  --color-simbolo-rojo: var(--simbolo-rojo);
+  --color-simbolo-naranja: var(--simbolo-naranja);
+  --color-simbolo-verde: var(--simbolo-verde);
   --color-tinta: #16181a;
   --radius-lg: var(--radius);
 }

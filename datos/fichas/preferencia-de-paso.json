@@ -79,73 +79,73 @@
         "elementos": [
           {
             "ilus": "cruce-otro-por-la-derecha",
-            "correcta": "El otro",
+            "correcta": "El auto naranja",
             "opciones": [
-              "El otro",
-              "Tú"
+              "El auto naranja",
+              "Yo"
             ],
             "pista": "Llegan a la vez. ¿Quién está a la derecha de quién?"
           },
           {
             "ilus": "cruce-otro-por-la-izquierda",
-            "correcta": "Tú",
+            "correcta": "Yo",
             "opciones": [
-              "Tú",
-              "El otro"
+              "Yo",
+              "El auto naranja"
             ],
             "pista": "Llegan a la vez. Tú estás a la derecha del naranja."
           },
           {
             "ilus": "cruce-otro-ya-entro",
-            "correcta": "El otro",
+            "correcta": "El auto naranja",
             "opciones": [
-              "El otro",
-              "Tú"
+              "El auto naranja",
+              "Yo"
             ],
             "pista": "Antes de mirar la derecha, mira si alguien ya está dentro."
           },
           {
             "ilus": "cruce-doble-sentido",
-            "correcta": "El otro",
+            "correcta": "El auto naranja",
             "opciones": [
-              "El otro",
-              "Tú"
+              "El auto naranja",
+              "Yo"
             ],
             "pista": "La línea amarilla indica que su vía es de doble sentido."
           },
           {
             "ilus": "rotonda-otro-circula",
-            "correcta": "El otro",
+            "correcta": "El auto naranja",
             "opciones": [
-              "El otro",
-              "Tú"
+              "El auto naranja",
+              "Yo"
             ],
             "pista": "Tú todavía no entras a la rotonda."
           },
           {
             "ilus": "rotonda-tu-circulas",
-            "correcta": "Tú",
+            "correcta": "Yo",
             "opciones": [
-              "Tú",
-              "El otro"
+              "Yo",
+              "El auto naranja"
             ],
             "pista": "Tú ya circulas por la rotonda."
           },
           {
             "ilus": "pendiente-tu-subes",
-            "correcta": "Tú",
+            "correcta": "Yo",
             "opciones": [
-              "Tú",
-              "El otro"
+              "Yo",
+              "El auto naranja"
             ],
             "pista": "Mira quién sube."
           },
           {
             "ilus": "pendiente-tu-bajas",
-            "correcta": "El otro",
+            "correcta": "El auto naranja",
             "opciones": [
-              "El otro",
-              "Tú"
+              "El auto naranja",
+              "Yo"
             ],
             "pista": "Mira quién sube."
           },
@@ -154,7 +154,7 @@
             "correcta": "El tren",
             "opciones": [
               "El tren",
-              "Tú",
+              "Yo",
               "El que llega primero"
             ],
             "pista": "Es una vía férrea."

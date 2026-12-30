@@ -65,10 +65,11 @@
       },
       "ejercicio": {
         "tipo": "elegir",
-        "pregunta": "¿Qué corresponde?",
+        "pregunta": "¿Contribuye a un choque?",
         "fin": "Ya reconoces estos riesgos",
         "elementos": [
           {
+            "pregunta": "¿Qué debes hacer?",
             "texto": "Tomaste una medicina y tienes sueño",
             "correcta": "No conducir",
             "opciones": [
@@ -79,38 +80,39 @@
             "pista": "Tus reflejos siguen siendo lentos."
           },
           {
+            "pregunta": "¿Es una distracción?",
             "texto": "Conducir preocupado por un problema",
-            "correcta": "Es una distracción",
+            "correcta": "Sí",
             "opciones": [
-              "Es una distracción",
-              "No es una distracción"
+              "Sí",
+              "No"
             ],
             "pista": "No hace falta usar las manos para distraerse."
           },
           {
             "texto": "Pavimento seco",
-            "correcta": "No contribuye a un choque",
+            "correcta": "No",
             "opciones": [
-              "No contribuye a un choque",
-              "Contribuye a un choque"
+              "No",
+              "Sí"
             ],
             "pista": "Compáralo con el pavimento húmedo."
           },
           {
             "texto": "Neumáticos desgastados",
-            "correcta": "Contribuyen a un choque",
+            "correcta": "Sí",
             "opciones": [
-              "Contribuyen a un choque",
-              "No contribuyen a un choque"
+              "Sí",
+              "No"
             ],
             "pista": "Se agarran menos a la pista."
           },
           {
             "texto": "Reductores de velocidad en la vía",
-            "correcta": "No contribuyen a un choque",
+            "correcta": "No",
             "opciones": [
-              "No contribuyen a un choque",
-              "Contribuyen a un choque"
+              "No",
+              "Sí"
             ],
             "pista": "¿Para qué se ponen?"
           }
@@ -193,7 +195,7 @@
       },
       "ejercicio": {
         "tipo": "elegir",
-        "pregunta": "¿Está bien?",
+        "pregunta": "¿Está permitido?",
         "fin": "Ya sabes cómo llevar todo",
         "elementos": [
           {

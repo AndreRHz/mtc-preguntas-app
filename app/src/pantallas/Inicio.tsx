@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { Check, CheckCheck, ChevronDown, Clock, X, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Progress } from '@/components/ui/progress'
@@ -11,9 +11,10 @@ import { imagen, preguntasDe, TEMA_DE } from '@/datos/preguntas'
 import { FAMILIAS } from '@/familias'
 import type { Familia } from '@/familias/tipos'
 import type { Avance } from '@/lib/avance'
+import { cn } from 'cn'
 import { irSimulacro } from '@/lib/ruta'
 import { aprobado, CANTIDAD, MINUTOS, nota, PARA_APROBAR, reloj, respondidas, type Simulacro } from '@/lib/simulacro'
-import { contar, empezada, principal, resto, type Cuenta } from '@/lib/cuenta'
+import { contar, empezada, principal, resto, restoConAviso, simbolo, type Cuenta, type Simbolo } from '@/lib/cuenta'
 
 /** Familias agrupadas por tema, en el orden de FAMILIAS. */
 function porTema(): [string, Familia[]][] {
@@ -27,7 +28,7 @@ function porTema(): [string, Familia[]][] {
 
 /**
  * Tema que se abre al abrir o recargar la app: el primero con preguntas por
- * repasar; si no hay, el primero en camino; si tampoco, el primero sin terminar.
+ * repasar; si no hay, el primero con aprendidas; si tampoco, el primero sin terminar.
  * Si todo está dominado, el primero.
  */
 function temaInicial(avance: Avance, temas: [string, Familia[]][]): string | undefined {
@@ -44,7 +45,7 @@ function temaInicial(avance: Avance, temas: [string, Familia[]][]): string | und
   const primero = (cumple: (c: Cuenta) => boolean) => cuentas.find(([, c]) => cumple(c))?.[0]
   return (
     primero((c) => c.porRepasar > 0) ??
-    primero((c) => c.enCamino > 0) ??
+    primero((c) => c.aprendidas > 0) ??
     primero((c) => c.dominadas < c.total) ??
     temas[0]?.[0]
   )
@@ -81,8 +82,9 @@ export function Inicio({ avance, abrir, desde, simulacro, ahora }: Props) {
     <>
       <h1>Aprende la regla completa, no solo la respuesta</h1>
       <p className="mt-2 text-muted-foreground" data-regla>
-        Dominas una pregunta cuando la aciertas a la primera en 2 días de práctica seguidos.
+        Aprendida: la aciertas a la primera. Dominada: la aciertas a la primera también otro día.
       </p>
+      <Leyenda />
       <TarjetaSimulacro s={simulacro} ahora={ahora} />
       <div className="mt-[26px] grid gap-7">
         {temas.map(([tema, familias]) => {
@@ -189,7 +191,7 @@ function FilaFamilia({
 }) {
   const portada = f.portada[0]
   return (
-    <Button variant="tarjeta" data-familia={f.id} onClick={() => abrir(f.id)} className="gap-3.5 p-3">
+    <Button variant="tarjeta" data-familia={f.id} onClick={() => abrir(f.id)} className="w-full gap-3.5 p-3">
       <span className="flex size-16 flex-none items-center justify-center" aria-hidden>
         {'disco' in portada ? (
           <Disco valor={portada.disco} tam={56} />
@@ -199,14 +201,14 @@ function FilaFamilia({
           <img src={imagen(portada.img)} alt="" className="max-h-16 max-w-16 object-contain" />
         )}
       </span>
-      <span className="grid gap-0.5">
+      <span className="grid min-w-0 flex-1 gap-0.5">
         <span className="text-[19px] leading-tight font-extrabold">{f.nombre}</span>
         {empezada(c) ? (
           <span className="text-[15px]" data-estado>
             {principal(c)}
             {resto(c).length > 0 && (
               <span className="block font-normal text-muted-foreground">
-                <Separados partes={resto(c)} />
+                <Separados partes={restoConAviso(c)} />
               </span>
             )}
           </span>
@@ -216,6 +218,53 @@ function FilaFamilia({
           </span>
         )}
       </span>
+      <IconoSimbolo s={simbolo(c)} sinEmpezar={!empezada(c)} />
     </Button>
+  )
+}
+
+const SIMBOLOS: Record<Simbolo, { Icono: LucideIcon; color: string; leyenda: string; lector: string }> = {
+  repasar: { Icono: X, color: 'text-simbolo-rojo', leyenda: 'Hay por repasar', lector: 'Tiene preguntas por repasar.' },
+  pendiente: {
+    Icono: Clock,
+    color: 'text-simbolo-naranja',
+    leyenda: 'Falta responder',
+    lector: 'Tiene preguntas sin responder.',
+  },
+  respondida: {
+    Icono: Check,
+    color: 'text-simbolo-verde',
+    leyenda: 'Todas respondidas',
+    lector: 'Todas respondidas, ninguna por repasar.',
+  },
+  dominada: { Icono: CheckCheck, color: 'text-simbolo-verde', leyenda: 'Todas dominadas', lector: 'Todas dominadas.' },
+}
+const EN_LEYENDA: Simbolo[] = ['repasar', 'pendiente', 'respondida', 'dominada']
+
+/** Símbolo de la familia: forma distinta en cada caso, para no depender solo del color. */
+function IconoSimbolo({ s, sinEmpezar }: { s: Simbolo; sinEmpezar: boolean }) {
+  const { Icono, color, lector } = SIMBOLOS[s]
+  return (
+    <span className="flex flex-none items-center self-center" data-simbolo={s}>
+      <Icono className={cn('size-6', color)} strokeWidth={2.75} aria-hidden />
+      <span className="sr-only">{sinEmpezar ? 'Sin empezar.' : lector}</span>
+    </span>
+  )
+}
+
+/** Qué quiere decir cada símbolo. */
+function Leyenda() {
+  return (
+    <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[15px] text-muted-foreground" data-leyenda>
+      {EN_LEYENDA.map((s) => {
+        const { Icono, color, leyenda } = SIMBOLOS[s]
+        return (
+          <li key={s} className="flex items-center gap-1.5 whitespace-nowrap">
+            <Icono className={cn('size-5 flex-none', color)} strokeWidth={2.75} aria-hidden />
+            {leyenda}
+          </li>
+        )
+      })}
+    </ul>
   )
 }

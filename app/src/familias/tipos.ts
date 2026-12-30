@@ -103,8 +103,10 @@ export type EjercicioElegir = {
     /** Nombre de un dibujo en datos/ilustraciones/<nombre>.svg. */
     ilus?: string
     texto?: string
+    /** Si está, se muestra en lugar de la pregunta del ejercicio. */
+    pregunta?: string
     correcta: string
-    /** Se muestran mezcladas, siempre. */
+    /** Se muestran mezcladas, pero "Todas…" y "Ninguna…" van al final. */
     opciones: string[]
     /** Se muestra al elegir una opción equivocada. */
     pista: string

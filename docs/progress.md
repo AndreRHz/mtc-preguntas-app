@@ -243,3 +243,24 @@ Comprobado
   - con el reloj a las 20:30 de Lima, el archivo lleva ese día;
   - una copia con 60 en camino se resume como "60 en camino" y, sin avance, sale "Ninguna pregunta practicada".
 - También pasan las demás pruebas en la versión compilada.
+
+## 30 de diciembre de 2026, tercera parte
+Hecho
+- Cambios por la prueba de uso:
+  - Se incluyen los textos revisados de Comparar en los 9 JSON de `datos/fichas`.
+  - Los elementos de "elegir" pueden traer su `pregunta`, que se muestra en lugar de la del ejercicio. Está en los tipos y en el validador.
+  - Comparar, en los 3 ejercicios: al acertar ya no avanza solo. Muestra la opción en verde, "Correcto" (y "Esta vuelve al final" si falló antes) y "Siguiente", que también funciona con Enter.
+  - El último acierto guarda el ejercicio como hecho, sin esperar a "Siguiente". Enter mantenido no salta de golpe.
+  - Orden: en Comparar y en Preguntas, la correcta no queda más de 2 veces seguidas en la misma posición, también entre familias. El simulacro sigue con azar puro.
+  - "En camino" pasa a llamarse "aprendida", con "repásalas mañana" o "toca repasar". La regla y el formato guardado no cambian. Nueva línea del inicio.
+  - Símbolo por familia en el inicio (X, reloj, check y doble check), con texto para lectores de pantalla y una leyenda.
+
+Comprobado
+- `probar_comparar.py` (nuevo), en 390 px y PC:
+  - mensaje en verde que no queda en la pregunta nueva, foco en "Siguiente", Enter, y Enter mantenido;
+  - el último acierto guarda el ejercicio aunque se recargue viendo "Correcto";
+  - las 200 preguntas y 199 elementos de "elegir" seguidos, sin 3 seguidas en la misma posición, salvo las fijas; posiciones repartidas, sin patrón;
+  - la pregunta propia en los 37 elementos que la traen;
+  - los 4 símbolos con sus prioridades, posición y contraste en claro y oscuro, y la leyenda;
+  - los textos nuevos, y el avance guardado no cambia.
+- Pasan también, en la versión compilada: `validar_fichas.py`, `probar_app.py`, `probar_fichas.py`, `probar_dias.py`, `probar_inicio.py`, `probar_simulacro.py` y `probar_pwa.py`. Se ajustaron a "Siguiente" y a los textos nuevos.

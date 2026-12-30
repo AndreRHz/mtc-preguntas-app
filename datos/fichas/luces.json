@@ -82,6 +82,7 @@
             "pista": "Es una carretera y no viene nadie."
           },
           {
+            "pregunta": "¿Qué haces con las luces?",
             "ilus": "cruce-de-luces",
             "correcta": "Cambias a bajas",
             "opciones": [
@@ -104,12 +105,12 @@
             "pista": "Son dos luces a la vez."
           },
           {
+            "pregunta": "¿Son obligatorias las luces bajas?",
             "texto": "Ciudad, a mediodía",
-            "correcta": "No son obligatorias las bajas",
+            "correcta": "No",
             "opciones": [
-              "No son obligatorias las bajas",
-              "Bajas, las 24 horas",
-              "Altas"
+              "No",
+              "Sí, las 24 horas"
             ],
             "pista": "La regla de las 24 horas no es para vías urbanas."
           }
@@ -191,10 +192,11 @@
       },
       "ejercicio": {
         "tipo": "elegir",
-        "pregunta": "¿Qué corresponde?",
+        "pregunta": "¿Qué debes hacer?",
         "fin": "Ya reconoces los avisos",
         "elementos": [
           {
+            "pregunta": "¿Qué significa?",
             "ilus": "triangulo-de-seguridad",
             "correcta": "Hay un vehículo inmovilizado",
             "opciones": [

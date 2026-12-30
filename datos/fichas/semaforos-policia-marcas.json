@@ -253,7 +253,7 @@
       },
       "ejercicio": {
         "tipo": "elegir",
-        "pregunta": "¿Qué corresponde?",
+        "pregunta": "¿Qué haces?",
         "fin": "Ya sabes quién manda",
         "elementos": [
           {
@@ -297,12 +297,13 @@
             "pista": "No le ves ni el pecho ni la espalda."
           },
           {
+            "pregunta": "¿Quiénes deben obedecerlos?",
             "texto": "Hay dispositivos de control y ningún policía",
-            "correcta": "Obedecen conductores y peatones",
+            "correcta": "Conductores y peatones",
             "opciones": [
-              "Obedecen conductores y peatones",
-              "Obedecen solo los conductores",
-              "Obedecen solo los peatones"
+              "Conductores y peatones",
+              "Solo los conductores",
+              "Solo los peatones"
             ],
             "pista": "Son para todos los usuarios de la vía."
           }
@@ -475,12 +476,13 @@
             "pista": "Mira solo la línea más cercana al auto azul."
           },
           {
+            "pregunta": "¿Cuándo puede pasar a la berma el auto azul?",
             "ilus": "borde-de-calzada",
-            "correcta": "A la berma, solo en una emergencia",
+            "correcta": "Solo en una emergencia",
             "opciones": [
-              "A la berma, solo en una emergencia",
-              "A la berma, si hay congestión",
-              "A la berma, cuando quiera"
+              "Solo en una emergencia",
+              "Si hay congestión",
+              "Cuando quiera"
             ],
             "pista": "Es la línea blanca que separa el carril de la berma."
           },
