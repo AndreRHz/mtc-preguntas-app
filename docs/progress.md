@@ -231,3 +231,15 @@ Comprobado
   - `persist` se pide una vez; sin `navigator.storage` la app sigue.
 - En `npm run dev` no se registra el service worker.
 - También pasan `validar_fichas.py`, `probar_simulacro.py`, `probar_fichas.py`, `probar_inicio.py`, `probar_app.py` y `probar_dias.py`, en la versión compilada.
+
+## 30 de diciembre de 2026, segunda parte
+Hecho
+- Copia del avance, dos arreglos:
+  - El nombre del archivo usa el día de Lima (`diaLocal`). Antes, después de las 7 p. m., salía el día siguiente.
+  - El resumen al restaurar muestra también "en camino" y "por repasar", como el inicio, sin cuentas en 0.
+
+Comprobado
+- `probar_pwa.py`, en 390 px y PC:
+  - con el reloj a las 20:30 de Lima, el archivo lleva ese día;
+  - una copia con 60 en camino se resume como "60 en camino" y, sin avance, sale "Ninguna pregunta practicada".
+- También pasan las demás pruebas en la versión compilada.

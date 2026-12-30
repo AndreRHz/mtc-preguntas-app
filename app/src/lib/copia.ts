@@ -1,5 +1,6 @@
 import { PREGUNTAS } from '@/datos/preguntas'
-import { type Avance, CLAVE_AVANCE, migrar, RESTAURADO } from '@/lib/avance'
+import { type Avance, CLAVE_AVANCE, diaLocal, migrar, RESTAURADO } from '@/lib/avance'
+import { contar, type Cuenta } from '@/lib/cuenta'
 import { CANTIDAD, CLAVE_SIMULACRO, respondidas, type Simulacro } from '@/lib/simulacro'
 
 /** Lo que había antes de la última restauración, para deshacerla. */
@@ -27,7 +28,8 @@ export function descargar(copia: Copia) {
   const blob = new Blob([JSON.stringify(copia, null, 1)], { type: 'application/json' })
   const a = document.createElement('a')
   a.href = URL.createObjectURL(blob)
-  a.download = `balotario-a1-copia-${copia.fecha.slice(0, 10)}.json`
+  // El día del reloj del celular, no el de UTC (en Lima, después de las 7 p. m. ya es mañana en UTC).
+  a.download = `balotario-a1-copia-${diaLocal(new Date(copia.fecha))}.json`
   document.body.append(a)
   a.click()
   a.remove()
@@ -126,7 +128,8 @@ export function leerCopia(texto: string): Lectura {
 // ---------- Resumen ----------
 
 export type Resumen = {
-  dominadas: number
+  /** Dominadas, en camino y por repasar de las 200, como en el inicio. */
+  cuenta: Cuenta
   simulacros: number
   /** Intento en curso: cuántas respondió, si ya venció y cuánto queda. */
   intento: { respondidas: number; vencido: boolean; quedaMs: number } | null
@@ -135,7 +138,7 @@ export type Resumen = {
 export function resumir(avance: Avance, simulacro: Simulacro, ahora = Date.now()): Resumen {
   const i = simulacro.intento
   return {
-    dominadas: Object.values(avance.preguntas).filter((p) => p.diasBien >= 2).length,
+    cuenta: contar(avance.preguntas, Object.keys(PREGUNTAS).map(Number)),
     simulacros: simulacro.historial.length,
     intento: i ? { respondidas: respondidas(i), vencido: ahora >= i.fin, quedaMs: i.fin - ahora } : null,
   }

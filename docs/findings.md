@@ -69,10 +69,10 @@
 
 ## Copia del avance
 - "Tu avance", al final del inicio: "Guardar una copia" y "Restaurar una copia".
-- El archivo `balotario-a1-copia-AAAA-MM-DD.json` trae `app: "balotario-a1"`, `version: 1`, `fecha`, `avance` (tal cual, v2) y `simulacro` (tal cual, con el intento en curso si hay). Se copia lo que tiene la app en memoria, así sirve aunque el navegador no esté guardando.
+- El archivo `balotario-a1-copia-AAAA-MM-DD.json`, con el día del reloj del celular (`diaLocal`), no el de UTC, trae `app: "balotario-a1"`, `version: 1`, `fecha`, `avance` (tal cual, v2) y `simulacro` (tal cual, con el intento en curso si hay). Se copia lo que tiene la app en memoria, así sirve aunque el navegador no esté guardando.
 - Restaurar revisa el archivo antes de cambiar nada (`lib/copia.ts`): que sea JSON, de esta app, de una versión que la app entiende, y que cada pregunta, respuesta, ronda e intento tenga la forma correcta.
 - Si no sirve, dice por qué y no cambia nada: dañado, de otra app o de una versión más nueva. Una copia con avance v1 se convierte con `migrar`.
-- Antes de confirmar, muestra la fecha de la copia y, de la copia y de lo de ahora, las preguntas dominadas, los simulacros y si hay uno en curso. Avisa que reemplaza todo.
+- Antes de confirmar, muestra la fecha de la copia y, de la copia y de lo de ahora, lo mismo que el inicio: "Dominas X de 200", "Y en camino" y "Z por repasar", sin cuentas en 0 ("Ninguna pregunta practicada" si no hay nada). Además, los simulacros y si hay uno en curso. Avisa que reemplaza todo.
 - Si la copia trae un simulacro con el tiempo vencido, lo dice: se entrega al restaurar, con su hora de fin, y se anota una sola vez (la misma entrega de siempre).
 - Restaurar escribe `balotario-a1-deshacer` (lo de antes), el avance y el simulacro. Vuelve a leerlos y, si algo falla o no quedó igual, devuelve las tres claves a como estaban.
 - La pestaña que restaura también se pone al día: el evento `balotario-a1-restaurado` hace que `useAvance` y `useSimulacro` vuelvan a leer lo guardado, y App descarta lo abierto (una ronda). El evento `storage` solo llega a las otras pestañas.

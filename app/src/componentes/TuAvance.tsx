@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button'
 import { Separados } from '@/componentes/Separados'
 import type { Avance } from '@/lib/avance'
 import { type Copia, descargar, deshacer, hacerCopia, leerCopia, paraDeshacer, restaurar, resumir, type Resumen } from '@/lib/copia'
+import { principal, resto } from '@/lib/cuenta'
 import { CANTIDAD, reloj, type Simulacro } from '@/lib/simulacro'
 
 type Estado =
@@ -113,17 +114,23 @@ export function TuAvance({ avance, simulacro }: { avance: Avance; simulacro: Sim
   )
 }
 
+/** Como en el inicio: "Dominas X de 200 · Y en camino · Z por repasar", sin cuentas en 0. */
+function partes(r: Resumen) {
+  const c = r.cuenta
+  const lista = [...(c.dominadas ? [principal(c)] : []), ...resto(c)]
+  if (!lista.length) lista.push('Ninguna pregunta practicada')
+  if (r.simulacros) lista.push(`${r.simulacros} ${r.simulacros === 1 ? 'simulacro' : 'simulacros'}`)
+  if (r.intento && !r.intento.vencido) lista.push(`un simulacro en curso (quedan ${reloj(r.intento.quedaMs)})`)
+  return lista
+}
+
 function Linea({ titulo, r }: { titulo: string; r: Resumen }) {
   return (
     <li className="grid gap-0.5">
       <b>{titulo}</b>
       <span>
         <Separados
-          partes={[
-            `${r.dominadas} ${r.dominadas === 1 ? 'pregunta dominada' : 'preguntas dominadas'}`,
-            `${r.simulacros} ${r.simulacros === 1 ? 'simulacro' : 'simulacros'}`,
-            ...(r.intento && !r.intento.vencido ? [`un simulacro en curso (quedan ${reloj(r.intento.quedaMs)})`] : []),
-          ]}
+          partes={partes(r)}
         />
       </span>
     </li>

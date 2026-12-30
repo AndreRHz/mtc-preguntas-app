@@ -321,8 +321,12 @@ with sync_playwright() as p:
         subir(pag, texto_copia)
         pag.wait_for_selector('[data-revisar-copia]')
         rev = pag.inner_text('[data-revisar-copia]')
-        assert 'La copia, del' in rev and '3 preguntas dominadas' in rev and '1 simulacro' in rev and 'en curso' in rev, rev
-        assert 'Lo que tienes ahora' in rev and '0 preguntas dominadas' in rev and '0 simulacros' in rev, rev
+        copia_txt, ahora_txt = rev.split('Lo que tienes ahora')
+        assert 'La copia, del' in copia_txt and 'Dominas 3 de 200' in copia_txt and '1 por repasar' in copia_txt, copia_txt
+        assert '1 simulacro' in copia_txt and 'en curso' in copia_txt and 'en camino' not in copia_txt, copia_txt
+        # Lo de ahora (B): 1 en camino; sin cuentas en 0
+        assert '1 en camino' in ahora_txt and 'Dominas' not in ahora_txt and 'por repasar' not in ahora_txt, ahora_txt
+        assert 'simulacro' not in ahora_txt.split('Restaurar reemplaza')[0] and ' 0 ' not in ahora_txt, ahora_txt
         assert 'reemplaza todo' in rev
         assert not pag.locator('[data-vencido]').count()
         assert todo(pag) == b, 'revisar no cambia nada'
@@ -392,6 +396,27 @@ with sync_playwright() as p:
             assert todo(pag) == antes, ('falla al guardar', clave)
             pag.evaluate('fallarEn("")')
         print(nombre, 'OK archivo dañado, de otra app y más nuevo, y guardado a la mitad: no cambia nada')
+        ctx.close()
+
+        # ---------- 6b. Resumen con 60 en camino; nombre del archivo con el día de Lima ----------
+        ctx = nuevo()
+        pag = pagina(ctx)
+        pag.clock.install(time=datetime(2027, 3, 10, 20, 30, tzinfo=timezone(timedelta(hours=-5))))
+        iniciar(pag)
+        en_camino = {str(n): {'aciertos': 1, 'fallos': 0, 'ultima': '2027-03-10T15:00:00.000Z', 'diasBien': 1} for n in list(Q)[:60]}
+        sembrar(pag, {AV: {'version': 2, 'preguntas': en_camino, 'ejercicios': {}, 'rondas': {}}})
+        with pag.expect_download() as d:
+            pag.click('[data-guardar-copia]')
+        assert d.value.suggested_filename == 'balotario-a1-copia-2027-03-10.json', ('día de Lima, no UTC', d.value.suggested_filename)
+        d.value.save_as(CAPTURAS / 'en-camino.json')
+        sembrar(pag, {})
+        subir(pag, (CAPTURAS / 'en-camino.json').read_text(encoding='utf-8'))
+        pag.wait_for_selector('[data-revisar-copia]')
+        copia_txt, ahora_txt = pag.inner_text('[data-revisar-copia]').split('Lo que tienes ahora')
+        assert '60 en camino' in copia_txt and 'Dominas' not in copia_txt and 'por repasar' not in copia_txt, copia_txt
+        assert 'Ninguna pregunta practicada' in ahora_txt, ahora_txt
+        pag.screenshot(path=str(CAPTURAS / f'{nombre}-4-en-camino.png'), full_page=True)
+        print(nombre, 'OK resumen con en camino y por repasar, sin cuentas en 0; archivo con el día de Lima a las 20:30')
         ctx.close()
 
         # ---------- 7. Copia con un simulacro vencido: se avisa y se anota una vez, con su hora de fin ----------
