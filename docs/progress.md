@@ -193,3 +193,17 @@ Comprobado
   - una sola anotación al recargar y con dos pestañas, con `navigator.locks` y sin él;
   - ir a la ficha y volver al resultado.
 - También pasan `validar_fichas.py`, `probar_fichas.py`, `probar_inicio.py`, `probar_app.py` y `probar_dias.py`.
+
+## 29 de diciembre de 2026, séptima parte
+Hecho
+- Simulacro, tres correcciones:
+  - Si localStorage falla, el intento sigue en memoria (antes se perdía al responder la primera) y sale el aviso "Este navegador no está guardando. Si cierras la app, pierdes el intento."
+  - Si guardar falla al entregar, no se anota en el avance: solo se anota cuando el intento ya está en el historial guardado. Se muestra el resultado y se avisa que no se guardó ni contó. Al recargar, el intento reaparece y cuenta una sola vez.
+  - Enter en la alternativa ya elegida pasa a la siguiente. En los demás botones solo activa ese botón.
+
+Comprobado
+- `probar_simulacro.py`, con `setItem` que falla, en la versión compilada, en 390 px y PC:
+  - falla desde el principio: el intento sigue y se ve el aviso; al entregar, el avance y el historial previos quedan intactos;
+  - falla solo al entregar: no se anota; al volver a guardar y recargar, el intento se entrega y cuenta una vez;
+  - teclado: Enter en la elegida, en otra alternativa, en Anterior y en la 40.
+- También pasan `validar_fichas.py`, `probar_fichas.py`, `probar_inicio.py`, `probar_app.py` y `probar_dias.py`.

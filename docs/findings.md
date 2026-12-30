@@ -57,10 +57,12 @@
 - En 0 se entrega solo, en cualquier pantalla de la app: el simulacro vive en `App.tsx`. Si el tiempo terminó con la app cerrada, se entrega al abrirla.
 - Entregar pide confirmación y dice cuántas faltan. Una sin responder cuenta como error y no cambia el avance.
 - Abandonar pide confirmación y borra el intento sin que cuente.
-- Teclado: A, B, C y D eligen y Enter pasa a la siguiente. Si el foco está en un botón, Enter solo activa ese botón. En la 40, Enter no entrega. Con una confirmación abierta, las letras no cambian la respuesta y el foco va al texto de la confirmación.
+- Teclado: A, B, C y D eligen y Enter pasa a la siguiente. Si el foco está en la alternativa ya elegida, Enter también pasa a la siguiente. En los demás botones (otra alternativa, la cuadrícula, Anterior…), Enter solo activa ese botón. Al cambiar de pregunta el foco sale de las alternativas, para que otro Enter no elija una sin querer. En la 40, Enter no entrega. Con una confirmación abierta, las letras no cambian la respuesta y el foco va al texto de la confirmación.
 - Al entregar, cada respondida pasa por `anotar` con la hora del fin del intento (al entregar, o `fin` si se acabó el tiempo). Así cuenta en el día del examen, no en el día en que se abre la app.
 - Si una pregunta ya tiene una respuesta posterior a esa hora (`ultima` más reciente), solo suma el acierto o el fallo: no cambia `diasBien` ni pone una fecha anterior en `ultima` (`anotarEn` en `lib/avance.ts`).
 - Una sola anotación: antes de anotar se vuelve a leer lo guardado; si el intento ya no está en curso, no se hace nada. Primero se pasa al historial y después se anota: si algo falla en medio, no se anota, pero nunca dos veces. Con `navigator.locks` dos pestañas no entregan a la vez. `navigator.locks` solo existe en HTTPS y localhost: abierta por la red de la casa (`http://192.168…`) se entrega sin candado, con la misma lectura previa.
+- Si localStorage no guarda (sin espacio o modo privado), el intento sigue en memoria, como el avance: cada cambio parte de lo que hay en memoria y no de lo guardado. Se avisa: "Este navegador no está guardando. Si cierras la app, pierdes el intento."
+- Al entregar, solo se anota en el avance si, al leer de nuevo, el intento ya está en el historial guardado y ya no en curso. Si guardar falló, se muestra el resultado con el aviso de que no queda en el historial ni contó para el avance, y no sale en "Tus intentos". El intento sigue guardado como estaba: al recargar reaparece y, al entregarlo, cuenta una sola vez.
 - Inicio: una tarjeta arriba de los temas. Sin intento, las reglas en una línea y la nota del último; con uno en curso, el tiempo que queda y "Continuar el simulacro".
 
 ## Orden de las alternativas

@@ -27,6 +27,10 @@ type Props = {
   vista: VistaSimulacro
   simulacro: Datos
   ahora: number
+  /** false si el navegador no está guardando. */
+  guardando: boolean
+  /** Id del intento entregado que no se pudo guardar. */
+  sinGuardar: string | null
   empezar: () => void
   cambiarIntento: (f: (i: Intento) => Intento) => void
   abandonar: () => void
@@ -84,7 +88,7 @@ function Reglas({ simulacro: s, empezar }: Props) {
 
 type Confirmar = 'entregar' | 'abandonar' | null
 
-function Examen({ i, ahora, cambiarIntento, entregar, abandonar }: Props & { i: Intento }) {
+function Examen({ i, ahora, guardando, cambiarIntento, entregar, abandonar }: Props & { i: Intento }) {
   const [confirmar, setConfirmar] = useState<Confirmar>(null)
   const confirmarRef = useRef<HTMLDivElement>(null)
   const n = i.preguntas[i.pos]
@@ -99,6 +103,9 @@ function Examen({ i, ahora, cambiarIntento, entregar, abandonar }: Props & { i: 
   const ir = (pos: number) => {
     setConfirmar(null)
     cambiarIntento((x) => ({ ...x, pos }))
+    // El foco no se queda en una alternativa de la pregunta nueva: otro Enter la elegiría.
+    const activo = document.activeElement
+    if (activo instanceof HTMLElement && activo.matches('[data-alt]')) activo.blur()
     scrollTo(0, 0)
   }
 
@@ -114,9 +121,12 @@ function Examen({ i, ahora, cambiarIntento, entregar, abandonar }: Props & { i: 
       const activo = document.activeElement as HTMLElement | null
       // Si el foco está en un botón o enlace, Enter solo lo activa a él.
       const enControl = activo?.closest('button, a, input, select, textarea')
+      // Salvo en la alternativa ya elegida: ahí Enter pasa a la siguiente.
+      const enElegida = activo?.matches('[data-alt][aria-pressed="true"]')
       if (e.key === 'Enter') {
-        if (enControl || confirmar || i.pos >= CANTIDAD - 1) return // en la 40, Enter no entrega
-        e.preventDefault()
+        if (confirmar || (enControl && !enElegida)) return
+        e.preventDefault() // en la elegida, que Enter no la vuelva a pulsar
+        if (i.pos >= CANTIDAD - 1) return // en la 40, Enter no entrega
         ir(i.pos + 1)
         return
       }
@@ -143,6 +153,11 @@ function Examen({ i, ahora, cambiarIntento, entregar, abandonar }: Props & { i: 
           {reloj(restante)}
         </p>
       </div>
+      {!guardando && (
+        <p role="alert" className="rounded-[10px] bg-no px-4 py-3 font-semibold text-no-texto" data-sin-guardar>
+          Este navegador no está guardando. Si cierras la app, pierdes el intento.
+        </p>
+      )}
       {restante <= AVISO_MS && (
         <p role="alert" className="rounded-[10px] bg-no px-4 py-3 font-semibold text-no-texto" data-aviso>
           Quedan 5 minutos o menos. Al llegar a 0, se entrega solo.
@@ -266,6 +281,7 @@ const buscar = (nombre: string) => FAMILIAS.find((f) => f.nombre === nombre)
 function Resultado({
   e,
   historial,
+  sinGuardar,
   empezar,
   verFicha,
   irAlInicio,
@@ -285,6 +301,11 @@ function Resultado({
       <p className="text-muted-foreground">
         {e.como === 'tiempo' ? 'Se entregó solo al acabarse el tiempo. ' : ''}Para aprobar necesitas {PARA_APROBAR}.
       </p>
+      {sinGuardar === e.id && (
+        <p role="alert" className="rounded-[10px] bg-no px-4 py-3 font-semibold text-no-texto" data-no-guardado>
+          Este navegador no pudo guardar el resultado: no queda en tu historial ni contó para tu avance.
+        </p>
+      )}
 
       <h3>Por tema</h3>
       <ul className="grid gap-3" data-por-tema>
@@ -344,7 +365,7 @@ function Resultado({
         Hacer otro simulacro
       </Button>
       <Button onClick={irAlInicio}>Ver las familias</Button>
-      <Historial historial={historial} />
+      <Historial historial={historial.filter((h) => h.id !== sinGuardar)} />
     </>
   )
 }

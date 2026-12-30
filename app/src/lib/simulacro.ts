@@ -55,11 +55,13 @@ export function leerSimulacro(): Simulacro {
   }
 }
 
+/** Devuelve si se pudo guardar. */
 function guardarSimulacro(s: Simulacro) {
   try {
     localStorage.setItem(CLAVE_SIMULACRO, JSON.stringify(s))
+    return true
   } catch {
-    // Sin espacio o en modo privado: el intento sigue en memoria.
+    return false // Sin espacio o en modo privado: el intento sigue en memoria.
   }
 }
 
@@ -113,46 +115,61 @@ type Anotar = (respuestas: { n: number; bien: boolean }[], cuando: Date) => void
 export function useSimulacro(anotar: Anotar) {
   const [s, setS] = useState(leerSimulacro)
   const [ahora, setAhora] = useState(Date.now)
+  /** false si el último guardado falló: entonces manda lo que hay en memoria. */
+  const [guardando, setGuardando] = useState(true)
+  /** Intento entregado que no se pudo guardar: se muestra, pero no contó. */
+  const [sinGuardar, setSinGuardar] = useState<string | null>(null)
+  const memoria = useRef(s)
+  const alDia = useRef(true)
   const anotarRef = useRef(anotar)
   useEffect(() => {
     anotarRef.current = anotar
   }, [anotar])
 
+  /** Lo último guardado; si guardar falla, lo que hay en memoria (como en avance.ts). */
+  const base = () => (alDia.current ? leerSimulacro() : memoria.current)
+  const poner = (despues: Simulacro) => {
+    alDia.current = guardarSimulacro(despues)
+    setGuardando(alDia.current)
+    memoria.current = despues
+    setS(despues)
+  }
+  const ponerSinGuardar = (leido: Simulacro) => {
+    memoria.current = leido
+    setS(leido)
+  }
+
   /** Cambia el intento en curso, partiendo de lo último guardado. */
   const cambiarIntento = useCallback((f: (i: Intento) => Intento) => {
-    const base = leerSimulacro()
-    if (!base.intento) return setS(base)
-    const despues = { ...base, intento: f(base.intento) }
-    guardarSimulacro(despues)
-    setS(despues)
+    const b = base()
+    if (!b.intento) return ponerSinGuardar(b)
+    poner({ ...b, intento: f(b.intento) })
   }, [])
 
   const empezar = useCallback(() => {
-    const base = leerSimulacro()
-    if (base.intento) return setS(base) // ya hay uno (quizás de otra pestaña): se continúa
-    const despues = { ...base, intento: nuevoIntento() }
-    guardarSimulacro(despues)
-    setS(despues)
+    const b = base()
+    if (b.intento) return ponerSinGuardar(b) // ya hay uno (quizás de otra pestaña): se continúa
+    setSinGuardar(null)
+    poner({ ...b, intento: nuevoIntento() })
   }, [])
 
-  const abandonar = useCallback(() => {
-    const despues = { ...leerSimulacro(), intento: null }
-    guardarSimulacro(despues)
-    setS(despues)
-  }, [])
+  const abandonar = useCallback(() => poner({ ...base(), intento: null }), [])
 
   /**
    * Entrega el intento `id` una sola vez. Antes de anotar vuelve a leer lo
-   * guardado: si ya no está en curso (lo entregó otra pestaña o una recarga),
-   * no hace nada. Primero lo pasa al historial y después anota: si algo falla en
-   * medio, no se anota, pero nunca dos veces. Con navigator.locks (solo en HTTPS
-   * y localhost), además, dos pestañas no entregan a la vez.
+   * guardado: si otra pestaña ya lo pasó al historial, no hace nada. Solo anota
+   * en el avance si, al leer de nuevo, el intento ya está en el historial
+   * guardado y ya no en curso. Si guardar falla, muestra el resultado sin
+   * anotar: al recargar, el intento reaparece y aún puede contar una vez.
+   * Con navigator.locks (solo en HTTPS y localhost), además, dos pestañas no
+   * entregan a la vez; sin él, basta la lectura previa.
    */
   const entregar = useCallback(async (id: string, como: Entregado['como']) => {
     const hacer = () => {
-      const base = leerSimulacro()
-      const i = base.intento
-      if (!i || i.id !== id) return setS(base)
+      const guardado = leerSimulacro()
+      if (guardado.historial.some((h) => h.id === id)) return ponerSinGuardar(guardado)
+      const i = (alDia.current ? guardado : memoria.current).intento
+      if (!i || i.id !== id) return ponerSinGuardar(alDia.current ? guardado : memoria.current)
       const termino = Math.min(Date.now(), i.fin)
       const entregado: Entregado = {
         id: i.id,
@@ -162,9 +179,13 @@ export function useSimulacro(anotar: Anotar) {
         respuestas: i.respuestas,
         como,
       }
-      const despues: Simulacro = { ...base, intento: null, historial: [entregado, ...base.historial] }
-      guardarSimulacro(despues)
-      setS(despues)
+      poner({ ...guardado, intento: null, historial: [entregado, ...guardado.historial] })
+      const leido = leerSimulacro()
+      if (leido.intento?.id === id || !leido.historial.some((h) => h.id === id)) {
+        setSinGuardar(id) // no quedó en el historial guardado: no se anota
+        return
+      }
+      setSinGuardar(null)
       // Las sin responder no cambian el avance.
       const lista = i.preguntas
         .filter((n) => i.respuestas[n] !== undefined)
@@ -197,11 +218,13 @@ export function useSimulacro(anotar: Anotar) {
   // Si otra pestaña cambia el simulacro, esta se pone al día.
   useEffect(() => {
     const alCambiar = (e: StorageEvent) => {
-      if (e.key === CLAVE_SIMULACRO || e.key === null) setS(leerSimulacro())
+      if (e.key !== CLAVE_SIMULACRO && e.key !== null) return
+      memoria.current = leerSimulacro()
+      setS(memoria.current)
     }
     addEventListener('storage', alCambiar)
     return () => removeEventListener('storage', alCambiar)
   }, [])
 
-  return { simulacro: s, ahora, empezar, cambiarIntento, abandonar, entregar }
+  return { simulacro: s, ahora, guardando, sinGuardar, empezar, cambiarIntento, abandonar, entregar }
 }

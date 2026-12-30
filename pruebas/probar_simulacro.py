@@ -104,6 +104,23 @@ def sin_ayudas(pag):
         assert palabra not in main, palabra
 
 
+# setItem falla mientras dure fallar(true). La marca vive en sessionStorage: sigue al recargar.
+FALLAR = """{
+  const original = Storage.prototype.setItem
+  window.fallar = (si) => original.call(sessionStorage, 'fallar', si ? '1' : '')
+  Storage.prototype.setItem = function (...a) {
+    if (this === localStorage && sessionStorage.getItem('fallar')) throw new DOMException('Lleno', 'QuotaExceededError')
+    return original.apply(this, a)
+  }
+}"""
+
+
+def sembrar(pag, avance, simulacro):
+    pag.evaluate('([a, ka, s, ks]) => { localStorage.setItem(ka, JSON.stringify(a)); localStorage.setItem(ks, JSON.stringify(s)) }',
+                 [avance, AV, simulacro, SIM])
+    pag.reload()
+
+
 def lima(*fecha):
     return datetime(*fecha, tzinfo=LIMA)
 
@@ -172,10 +189,33 @@ with sync_playwright() as p:
         assert intento(pag)['respuestas'][str(n)] == intento(pag)['orden'][str(n)][1]
         pag.keyboard.press('Enter')
         pag.wait_for_selector('[data-numero]:text-is("Pregunta 4 de 40")')
-        # Con el foco en un botón, Enter solo activa ese botón
+        # Con el foco en una alternativa no elegida, Enter solo la elige
+        n = actual(pag)
+        alts = pag.locator('[data-alt]')
+        alts.nth(1).focus()
+        pag.keyboard.press('Enter')
+        pag.wait_for_selector('[data-alt][aria-pressed=true]')
+        pag.wait_for_timeout(200)
+        assert pag.inner_text('[data-numero]') == 'Pregunta 4 de 40', 'Enter en una alternativa no elegida no avanza'
+        assert intento(pag)['respuestas'][str(n)] == int(alts.nth(1).get_attribute('data-alt'))
+        # En la ya elegida, Enter pasa a la siguiente, sin cambiar la respuesta
+        pag.keyboard.press('Enter')
+        pag.wait_for_selector('[data-numero]:text-is("Pregunta 5 de 40")')
+        assert pag.evaluate('!document.activeElement.matches("[data-alt]")'), 'el foco sale de las alternativas'
+        assert str(actual(pag)) not in intento(pag)['respuestas'], 'otro Enter no elige en la pregunta nueva'
+        pag.keyboard.press('Enter')
+        pag.wait_for_selector('[data-numero]:text-is("Pregunta 6 de 40")')
+        assert str(actual(pag)) not in intento(pag)['respuestas']
+        # Lo mismo después de elegir con el mouse
         pag.locator('[data-alt]').first.click()
         pag.keyboard.press('Enter')
-        assert pag.inner_text('[data-numero]') == 'Pregunta 4 de 40', 'Enter en una alternativa no avanza'
+        pag.wait_for_selector('[data-numero]:text-is("Pregunta 7 de 40")')
+        # En los demás botones, Enter solo activa ese botón
+        pag.locator('[data-anterior]').focus()
+        pag.keyboard.press('Enter')
+        pag.wait_for_selector('[data-numero]:text-is("Pregunta 6 de 40")')
+        pag.wait_for_timeout(200)
+        assert pag.inner_text('[data-numero]') == 'Pregunta 6 de 40', 'Enter en Anterior no avanza además'
         pag.locator('[data-celda="9"]').focus()
         pag.keyboard.press('Enter')
         pag.wait_for_selector('[data-numero]:text-is("Pregunta 9 de 40")')
@@ -184,6 +224,12 @@ with sync_playwright() as p:
         # En la 40, Enter no entrega
         ir_a(pag, 40)
         pag.locator('main').focus()
+        pag.keyboard.press('Enter')
+        pag.wait_for_timeout(300)
+        assert intento(pag) and pag.inner_text('[data-numero]') == 'Pregunta 40 de 40'
+        assert not pag.locator('[data-confirmar]').count()
+        # En la 40, con el foco en la elegida, tampoco
+        pag.locator('[data-alt]').first.click()
         pag.keyboard.press('Enter')
         pag.wait_for_timeout(300)
         assert intento(pag) and pag.inner_text('[data-numero]') == 'Pregunta 40 de 40'
@@ -199,7 +245,7 @@ with sync_playwright() as p:
         assert intento(pag)['respuestas'][str(n)] == elegida
         assert intento(pag) and pag.locator('[data-confirmar="entregar"]').count()
         pag.click('[data-confirmar="entregar"] [data-no]')
-        print(nombre, 'OK teclado: A-D, Enter, Enter en botones, en la 40 y con la confirmación abierta')
+        print(nombre, 'OK teclado: A-D, Enter, Enter en la elegida y en otros botones, en la 40 y con la confirmación abierta')
 
         # ---------- 3. Abandonar ----------
         pag.click('[data-abandonar]')
@@ -398,6 +444,96 @@ with sync_playwright() as p:
             assert len(guardado(a1, SIM)['historial']) == 1, candado
             print(nombre, 'OK una sola anotación con dos pestañas,', 'con' if candado else 'sin', 'navigator.locks')
             ctx.close()
+
+        # ---------- 10. localStorage que no guarda: el intento sigue en memoria ----------
+        # Se siembra un avance y un historial, y después setItem falla siempre.
+        ctx = nuevo()
+        ctx.add_init_script(FALLAR)
+        pag = pagina(ctx)
+        pag.goto(URL)
+        pag.evaluate('localStorage.clear()')
+        avance_previo = {'version': 2, 'preguntas': {'1': {'aciertos': 3, 'fallos': 1, 'ultima': '2027-01-05T15:00:00.000Z', 'diasBien': 1}},
+                         'ejercicios': {'velocidad': True}, 'rondas': {}}
+        historial_previo = [{'id': 'viejo', 'inicio': 1, 'termino': 600001, 'preguntas': list(Q)[:40],
+                             'respuestas': {str(n): CLAVE[n] for n in list(Q)[:36]}, 'como': 'entregado'}]
+        sembrar(pag, avance_previo, {'version': 1, 'intento': None, 'historial': historial_previo})
+        pag.evaluate('fallar(true)')
+        empezar(pag)
+        pag.wait_for_selector('[data-sin-guardar]')
+        assert 'Este navegador no está guardando. Si cierras la app, pierdes el intento.' in pag.inner_text('[data-sin-guardar]')
+        hechas = []
+        for k in range(1, 4):
+            pag.click(f'[data-celda="{k}"]')
+            pag.wait_for_selector(f'[data-numero]:text-is("Pregunta {k} de 40")')
+            n = actual(pag)
+            pag.click(f'[data-alt="{CLAVE[n]}"]')
+            pag.wait_for_selector(f'[data-celda="{k}"][data-respondida]')
+            hechas.append(n)
+        assert pag.locator('[data-celda][data-respondida]').count() == 3, 'las respuestas siguen en memoria'
+        assert pag.locator('[data-alt][aria-pressed=true]').count() == 1
+        pag.click('#familias')  # salir y volver dentro de la app
+        pag.wait_for_selector('[data-simulacro-inicio]')
+        assert '3 de 40 respondidas' in pag.inner_text('[data-estado-simulacro]')
+        pag.click('[data-ir-simulacro]')
+        pag.wait_for_selector('[data-sin-guardar]')
+        pag.click('[data-entregar]')
+        pag.click('[data-confirmar="entregar"] [data-si]')
+        pag.wait_for_selector('[data-no-guardado]')
+        assert pag.inner_text('[data-nota]').startswith('3 de 40')
+        assert 'no queda en tu historial ni contó para tu avance' in pag.inner_text('[data-no-guardado]')
+        assert pag.locator('[data-intento]').count() == 1, 'en "Tus intentos" solo está el guardado'
+        assert guardado(pag, AV) == avance_previo, 'el avance no cambia'
+        assert guardado(pag, SIM)['historial'] == historial_previo and guardado(pag, SIM)['intento'] is None
+        pag.screenshot(path=f'{CAPTURAS}/{nombre}-4-no-guardado.png', full_page=True)
+        print(nombre, 'OK sin guardar: el intento sigue en memoria, con aviso; al entregar no anota ni pierde nada')
+        ctx.close()
+
+        # ---------- 11. Guardar falla al entregar: no se anota; al recargar cuenta una vez ----------
+        ctx = nuevo()
+        ctx.add_init_script(FALLAR)
+        pag = pagina(ctx)
+        pag.goto(URL)
+        pag.evaluate('localStorage.clear()')
+        sembrar(pag, avance_previo, {'version': 1, 'intento': None, 'historial': historial_previo})
+        empezar(pag)
+        hechas = [responder(pag, True)]
+        for k in (2, 3):
+            ir_a(pag, k)
+            hechas.append(responder(pag, k == 2))
+        assert not pag.locator('[data-sin-guardar]').count()
+        en_curso = intento(pag)
+        pag.evaluate('fallar(true)')
+        pag.click('[data-entregar]')
+        pag.click('[data-confirmar="entregar"] [data-si]')
+        pag.wait_for_selector('[data-no-guardado]')
+        assert pag.inner_text('[data-veredicto]') == 'No aprobado' and pag.inner_text('[data-nota]').startswith('2 de 40')
+        assert guardado(pag, AV) == avance_previo, 'sin confirmar el historial, no se anota'
+        assert guardado(pag, SIM)['intento'] == en_curso and guardado(pag, SIM)['historial'] == historial_previo
+        # Vuelve a guardar y recarga: el intento reaparece y cuenta una sola vez
+        pag.evaluate('fallar(false)')
+        pag.reload()  # estaba en #/simulacro/resultado: vuelve a mostrar el intento
+        pag.wait_for_selector('[data-numero]')
+        assert pag.locator('[data-celda][data-respondida]').count() == 3
+        pag.goto(URL)
+        pag.wait_for_selector('[data-simulacro-inicio]')
+        assert 'En curso' in pag.inner_text('[data-estado-simulacro]')
+        pag.click('[data-ir-simulacro]')
+        pag.wait_for_selector('[data-numero]')
+        assert not pag.locator('[data-sin-guardar]').count()
+        entregar(pag, 37)
+        assert not pag.locator('[data-no-guardado]').count()
+        g = guardado(pag, AV)
+        assert total_anotado(pag) == 4 + 3, ('lo previo más las 3 respondidas', g)
+        if 1 not in hechas:
+            assert g['preguntas']['1'] == avance_previo['preguntas']['1']
+        assert g['ejercicios'] == avance_previo['ejercicios']
+        h = guardado(pag, SIM)['historial']
+        assert [x['id'] for x in h] == [en_curso['id'], 'viejo'] and h[1] == historial_previo[0], 'historial completo'
+        pag.reload()
+        pag.wait_for_selector('[data-veredicto]')
+        assert total_anotado(pag) == 4 + 3, 'una sola vez'
+        print(nombre, 'OK si falla al entregar no anota; al recargar se entrega y cuenta una sola vez')
+        ctx.close()
 
         assert not errores, errores
     nav.close()
