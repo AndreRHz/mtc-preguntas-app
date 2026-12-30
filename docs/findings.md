@@ -85,7 +85,27 @@
 - Fuentes (campo `fuente` de `datos/fichas/licencia-infracciones.json`): Balotario A-I; Reglamento Nacional de Tránsito, TUO D.S. 016-2009-MTC (arts. 94, 107, 109, 130, 132, 144, 299, 312, 313 y 317, y cuadro de infracciones M.1 a M.4, G.9, G.14, G.24, G.25, G.38, G.61, L.6 y L.7); Reglamento de Licencias, D.S. 007-2016-MTC (arts. 9, 13, 19, 22, 25 y 33).
 - El plazo de 24 meses de la pregunta 47 (100 puntos en 24 meses, suspensión) sigue la clave del balotario, sin confirmarlo en la norma.
 - La pregunta 19 tiene la alternativa "a y c son correctas": no se mezcla.
-- Revisado contra preguntas.json, familias.json y los dibujos: las 23 explicaciones siguen la clave. Aviso al usuario: el dibujo `mototaxi.svg` parece una camioneta roja de cuatro ruedas, no una mototaxi de tres; no se cambió.
+- Revisado contra preguntas.json, familias.json y los dibujos: las 23 explicaciones siguen la clave. `mototaxi.svg` ya muestra una mototaxi de tres ruedas (el usuario lo reemplazó el 29 de diciembre de 2026).
+
+## Luces (tema "Velocidad y luces")
+- Fuentes (campo `fuente` de `datos/fichas/luces.json`): Balotario A-I; Reglamento Nacional de Tránsito, TUO D.S. 016-2009-MTC (arts. 148, 152, 153, 210 y 225).
+- "Límites de velocidad" sigue en `app/src/familias/velocidad.ts`; el JSON trae las otras 2 familias del tema.
+
+## Conducción segura
+- Fuentes (campo `fuente` de `datos/fichas/conduccion-segura.json`): Balotario A-I; Reglamento Nacional de Tránsito, TUO D.S. 016-2009-MTC (arts. 2, 85, 86, 89, 96, 97, 98, 106-G, 124, 130, 132 y 228).
+- La pregunta 166 (emisiones prohibidas sobre el límite máximo) sigue la clave del balotario, sin confirmarla en la norma.
+- La 83 tiene la alternativa "a y b son correctas": no se mezcla.
+
+## Documentos, SOAT y accidentes
+- Fuentes (campo `fuente` de `datos/fichas/documentos-soat-accidentes.json`): Balotario A-I; Reglamento Nacional de Tránsito, TUO D.S. 016-2009-MTC (art. 91); Reglamento del SOAT, TUO D.S. 024-2002-MTC; Revisión Técnica Vehicular, gob.pe/397.
+- La pregunta 172 (la placa autoriza la circulación) sigue la clave del balotario, sin confirmarla en la norma.
+
+## Partes de la vía
+- Fuentes (campo `fuente` de `datos/fichas/partes-de-la-via.json`): Balotario A-I; Reglamento Nacional de Tránsito, TUO D.S. 016-2009-MTC (art. 2).
+
+## Las 200 preguntas
+- Los 4 últimos JSON (luces, conducción segura, documentos y partes de la vía) se revisaron contra la clave y los dibujos: sin errores. Las 40 explicaciones siguen la clave.
+- `validar_fichas.py` comprueba que la app tenga las 39 familias de familias.json y que cada una de las 200 preguntas esté en una sola familia.
 
 ## Señales de ciclistas, peatones y escolares
 - El dibujo basta, sin mirar el código. Sin líneas: zona. Con líneas: te acercas a un cruce. Con flecha: el cruce está ahí.

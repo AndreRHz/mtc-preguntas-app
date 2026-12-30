@@ -22,6 +22,12 @@ Q = {p['n']: p for p in json.load(open(RAIZ / 'datos/preguntas.json', encoding='
 CLAVE = {n: 'abcd'.index(p['clave']) for n, p in Q.items()}
 VEL = sorted(n for n, p in Q.items() if p['familia'] == 'Límites de velocidad')
 LIMA = timezone(timedelta(hours=-5))
+# El tema de velocidad, contado desde los datos
+TEMA_VEL = next(f['tema'] for f in json.load(open(RAIZ / 'datos/familias.json', encoding='utf-8'))
+                if f['familia'] == 'Límites de velocidad')
+DEL_TEMA = [f for f in json.load(open(RAIZ / 'datos/familias.json', encoding='utf-8')) if f['tema'] == TEMA_VEL]
+PREG_TEMA = sum(len(f['preguntas']) for f in DEL_TEMA)
+FAMILIAS_TEMA = f'{len(DEL_TEMA)} familia{"s" if len(DEL_TEMA) > 1 else ""}'
 LISTO = '[data-alt]:enabled, h2:has-text("Acertaste")'
 
 
@@ -138,8 +144,8 @@ with sync_playwright() as p:
     pag.evaluate('localStorage.clear()')
     assert pag.locator('[data-regla]').inner_text() == \
         'Dominas una pregunta cuando la aciertas a la primera en 2 días de práctica seguidos.'
-    tema = pag.locator('[data-tema="Velocidad y luces"] [data-estado-tema]').inner_text()
-    assert tema == '1 familia · 9 preguntas, sin empezar', tema
+    tema = pag.locator(f'[data-tema="{TEMA_VEL}"] [data-estado-tema]').inner_text()
+    assert tema == f'{FAMILIAS_TEMA} · {PREG_TEMA} preguntas, sin empezar', tema
 
     def resultado(pag):
         return {k: pag.locator(f'[data-{k}]').inner_text() for k in ('resumen', 'explica', 'falta')
@@ -168,8 +174,8 @@ with sync_playwright() as p:
                  '1 por repasar: aciértala a la primera mañana y otro día más.'}, r
     assert dias(pag)[54] == 0 and guardado(pag)['preguntas']['54']['aciertos'] == 3
     assert inicio(pag) == 'Dominas 8 de 9 | 1 por repasar', inicio(pag)
-    tema = pag.locator('[data-tema="Velocidad y luces"] [data-estado-tema]').inner_text()
-    assert tema == '1 familia · Dominas 8 de 9 · 1 por repasar', tema
+    tema = pag.locator(f'[data-tema="{TEMA_VEL}"] [data-estado-tema]').inner_text()
+    assert tema == f'{FAMILIAS_TEMA} · Dominas 8 de {PREG_TEMA} · 1 por repasar', tema
     print('OK acierta ayer, falla hoy y acierta al repetir -> por repasar')
 
     pag.clock.set_fixed_time(lima((2027, 1, 12), 9))

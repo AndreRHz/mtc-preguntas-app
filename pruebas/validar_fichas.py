@@ -3,6 +3,8 @@
 Revisa en cada archivo: cobertura (cada familia del tema, con todas sus
 preguntas), ids, imágenes, dibujos (ilus), opciones, explicaciones y resaltados.
 Entre archivos: que no se repitan ids de familia y que la app cargue todos.
+Sin rutas, también la app entera: las 39 familias de familias.json y las 200
+preguntas, cada una en una sola familia.
 
 Uso: python pruebas/validar_fichas.py [rutas de JSON]   (sin rutas: todos)
 """
@@ -152,6 +154,24 @@ for ruta in ARCHIVOS:
     familias, total = revisar_archivo(ruta)
     resumen.append(f'{ruta.name}: {familias} familias y {total} preguntas')
 if not sys.argv[1:]:
+    # La app entera: cada pregunta, en una sola familia
+    de = {}
+    for ruta in TODOS:
+        for f in json.load(open(ruta, encoding='utf-8'))['familias']:
+            for n in {int(n) for n in [*f['explicaciones'], *f['resaltar']]}:
+                de.setdefault(n, []).append(f['id'])
+    for fid, nombre in YA_EN_LA_APP.items():
+        for n, p in PREGUNTAS.items():
+            if p['familia'] == nombre:
+                de.setdefault(n, []).append(fid)
+    if faltan := sorted(set(PREGUNTAS) - set(de)):
+        error('preguntas que no están en ninguna familia de la app', faltan)
+    for n, fams in sorted(de.items()):
+        if len(fams) > 1:
+            error(n, 'pregunta en más de una familia', fams)
+    if set(ids_familia) and len(ids_familia) != len(LISTA):
+        error('la app tiene', len(ids_familia), 'familias; familias.json tiene', len(LISTA))
+    resumen.append(f'la app: {len(ids_familia)} familias y {len(de)} preguntas, cada una en una sola familia')
     for nombre in sorted(set(re.findall(r"'([\w-]+\.json)'", CARGA)) - {r.name for r in TODOS}):
         error(nombre, 'fichas.ts lo carga, pero no está en datos/fichas')
 

@@ -1,0 +1,256 @@
+{
+  "tema": "Velocidad y luces",
+  "fuente": "Balotario A-I; Reglamento Nacional de Tránsito, TUO D.S. 016-2009-MTC (arts. 148, 152, 153, 210 y 225)",
+  "familias": [
+    {
+      "id": "luces",
+      "nombre": "Luces",
+      "portada": [
+        "luces-bajas-ciudad",
+        "luces-altas-carretera"
+      ],
+      "intro": "La luz depende de dónde estés y de si alguien viene de frente.",
+      "recordar": "ciudad, bajas; carretera, altas. Si viene otro vehículo de frente, cambias a bajas. Con neblina, bajas y rompenieblas.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "noc",
+            "titulo": "De noche",
+            "idea": "Las altas iluminan más lejos, pero deslumbran.",
+            "senales": [
+              {
+                "id": "luces-bajas-ciudad",
+                "ilus": "luces-bajas-ciudad",
+                "dibujo": "Vía urbana",
+                "significa": "Luces bajas",
+                "ojo": "Bajas en toda la ciudad, también en las intersecciones"
+              },
+              {
+                "id": "luces-altas-carretera",
+                "ilus": "luces-altas-carretera",
+                "dibujo": "Carretera, sin nadie de frente",
+                "significa": "Luces altas"
+              },
+              {
+                "id": "cruce-de-luces",
+                "ilus": "cruce-de-luces",
+                "dibujo": "Carretera, con un vehículo de frente",
+                "significa": "Cambia de altas a bajas",
+                "ojo": "Antes de cruzarse, no después"
+              },
+              {
+                "id": "neblina",
+                "ilus": "neblina",
+                "dibujo": "Neblina",
+                "significa": "Luces bajas junto con las rompenieblas",
+                "ojo": "Las dos, no solo una"
+              }
+            ]
+          },
+          {
+            "id": "dia",
+            "titulo": "¿Luces bajas las 24 horas en la ciudad?",
+            "idea": "No es obligatorio en las vías urbanas. Esa frase es la incorrecta en el balotario.",
+            "senales": []
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué luces usas?",
+        "fin": "Ya sabes qué luces usar",
+        "elementos": [
+          {
+            "ilus": "luces-bajas-ciudad",
+            "correcta": "Bajas",
+            "opciones": [
+              "Bajas",
+              "Altas",
+              "Altas solo en las esquinas"
+            ],
+            "pista": "Hay edificios: estás en la ciudad."
+          },
+          {
+            "ilus": "luces-altas-carretera",
+            "correcta": "Altas",
+            "opciones": [
+              "Altas",
+              "Bajas",
+              "De emergencia"
+            ],
+            "pista": "Es una carretera y no viene nadie."
+          },
+          {
+            "ilus": "cruce-de-luces",
+            "correcta": "Cambias a bajas",
+            "opciones": [
+              "Cambias a bajas",
+              "Mantienes las altas",
+              "Enciendes las de emergencia",
+              "Cambias a altas"
+            ],
+            "pista": "Podrías deslumbrar al que viene."
+          },
+          {
+            "ilus": "neblina",
+            "correcta": "Bajas y rompenieblas",
+            "opciones": [
+              "Bajas y rompenieblas",
+              "Solo altas",
+              "Solo bajas",
+              "Solo rompenieblas"
+            ],
+            "pista": "Son dos luces a la vez."
+          },
+          {
+            "texto": "Ciudad, a mediodía",
+            "correcta": "No son obligatorias las bajas",
+            "opciones": [
+              "No son obligatorias las bajas",
+              "Bajas, las 24 horas",
+              "Altas"
+            ],
+            "pista": "La regla de las 24 horas no es para vías urbanas."
+          }
+        ]
+      },
+      "explicaciones": {
+        "22": "En la ciudad, de noche, siempre luces bajas. No se cambia a altas en las intersecciones.",
+        "98": "Con neblina se usan juntas las bajas y las rompenieblas. Una sola no basta.",
+        "159": "Preguntan por la incorrecta: en vías urbanas no es obligatorio llevar las luces bajas las 24 horas. Las otras tres son ciertas.",
+        "162": "En carretera, altas; antes de cruzarte con otro vehículo, bajas.",
+        "168": "Viene alguien de frente: cambias de altas a bajas para no deslumbrarlo."
+      },
+      "resaltar": {
+        "22": [
+          "luces-bajas-ciudad"
+        ],
+        "98": [
+          "neblina"
+        ],
+        "159": [
+          "dia"
+        ],
+        "162": [
+          "luces-altas-carretera",
+          "cruce-de-luces"
+        ],
+        "168": [
+          "cruce-de-luces"
+        ]
+      }
+    },
+    {
+      "id": "luces-emergencia",
+      "nombre": "Luces de emergencia y vehículo detenido",
+      "portada": [
+        "luces-intermitentes",
+        "triangulo-de-seguridad"
+      ],
+      "intro": "Las intermitentes y el triángulo avisan a los demás que hay un vehículo detenido o en problemas.",
+      "recordar": "intermitentes para detenerte en una zona peligrosa o hacer una maniobra riesgosa. Triángulo rojo: hay un vehículo inmovilizado.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "avi",
+            "titulo": "Los dos avisos",
+            "idea": "Avisan de un riesgo. No dan órdenes.",
+            "senales": [
+              {
+                "id": "luces-intermitentes",
+                "ilus": "luces-intermitentes",
+                "dibujo": "Luces intermitentes de emergencia",
+                "significa": "Detención, parada o estacionamiento en zona peligrosa, o maniobra riesgosa",
+                "ojo": "No sirven para girar ni para cambiar de carril: para eso es la direccional"
+              },
+              {
+                "id": "triangulo-de-seguridad",
+                "ilus": "triangulo-de-seguridad",
+                "dibujo": "Triángulo rojo en la calzada",
+                "significa": "Hay un vehículo inmovilizado",
+                "ojo": "No significa obras ni que debas detenerte"
+              }
+            ]
+          },
+          {
+            "id": "fal",
+            "titulo": "Si tu vehículo falla",
+            "idea": "Primero avisas, después te mueves.",
+            "senales": [
+              {
+                "id": "falla",
+                "dibujo": "Tratas de llevarlo al costado de la autopista",
+                "significa": "Activa las intermitentes de emergencia",
+                "ojo": "No te quedes en medio ni salgas rápido del vehículo"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué corresponde?",
+        "fin": "Ya reconoces los avisos",
+        "elementos": [
+          {
+            "ilus": "triangulo-de-seguridad",
+            "correcta": "Hay un vehículo inmovilizado",
+            "opciones": [
+              "Hay un vehículo inmovilizado",
+              "Hay obras en la calzada",
+              "Debes detenerte"
+            ],
+            "pista": "Lo pone el conductor de un vehículo con problemas."
+          },
+          {
+            "texto": "Tu auto falla en la autopista y lo llevas al costado",
+            "correcta": "Encender las intermitentes",
+            "opciones": [
+              "Encender las intermitentes",
+              "Quedarte donde estás",
+              "Salir rápido del auto"
+            ],
+            "pista": "Los demás tienen que verte."
+          },
+          {
+            "texto": "Vas a girar en una esquina",
+            "correcta": "Encender la direccional",
+            "opciones": [
+              "Encender la direccional",
+              "Encender las intermitentes"
+            ],
+            "pista": "No es una emergencia."
+          },
+          {
+            "texto": "Te detienes en una zona peligrosa",
+            "correcta": "Encender las intermitentes",
+            "opciones": [
+              "Encender las intermitentes",
+              "Encender la direccional",
+              "Encender las luces altas"
+            ],
+            "pista": "Hay que avisar del riesgo."
+          }
+        ]
+      },
+      "explicaciones": {
+        "27": "El triángulo avisa que hay un vehículo inmovilizado. No ordena detenerse, por eso \"a y c\" es incorrecta.",
+        "29": "Son para detenerse o estacionar en zona peligrosa y para maniobras riesgosas. Para girar se usan las direccionales.",
+        "68": "Enciendes las intermitentes mientras lo llevas al costado, para que los demás te vean."
+      },
+      "resaltar": {
+        "27": [
+          "triangulo-de-seguridad"
+        ],
+        "29": [
+          "luces-intermitentes"
+        ],
+        "68": [
+          "falla"
+        ]
+      }
+    }
+  ]
+}

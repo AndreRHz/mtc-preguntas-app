@@ -158,3 +158,15 @@ Comprobado
 - Contenido revisado contra la clave y los dibujos. Aviso: `mototaxi.svg` no parece una mototaxi.
 - `validar_fichas.py`: 5 archivos, 27 familias y 142 preguntas, en orden.
 - En la versión compilada, en 390 px y PC: las 27 familias de los JSON (`probar_fichas.py`), `probar_inicio.py`, `probar_app.py` y `probar_dias.py`. El formato del avance no cambió.
+
+## 29 de diciembre de 2026, quinta parte
+Hecho
+- Las últimas 10 familias (40 preguntas): `luces.json`, `conduccion-segura.json`, `documentos-soat-accidentes.json` y `partes-de-la-via.json`, con 18 dibujos nuevos. La app tiene las 39 familias y las 200 preguntas.
+- `mototaxi.svg` reemplazado por el usuario: ahora se reconoce. Quitado el pendiente de findings.md.
+- El pie dice "Las 200 preguntas del balotario A-I", con el aviso de que no es una página del MTC.
+- `probar_dias.py` cuenta las familias y preguntas de "Velocidad y luces" desde los datos.
+- Nueva comprobación: cada una de las 200 preguntas está en una sola familia (`validar_fichas.py`, y en el navegador `probar_inicio.py` suma las 200 y cuenta las 39 familias).
+
+Comprobado
+- Contenido revisado contra la clave y los dibujos: sin errores. El validador detecta una pregunta en dos familias (probado en memoria, sin tocar los datos).
+- En la versión compilada, en 390 px y PC: las 37 familias de los JSON (`probar_fichas.py`), `probar_inicio.py`, `probar_app.py` y `probar_dias.py`. El formato del avance no cambió.

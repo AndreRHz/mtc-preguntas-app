@@ -45,8 +45,6 @@ export const preguntasDe = (familia: string) =>
 type FamiliaListada = { id: number; tema: string; familia: string }
 const LISTA = familiasJson as FamiliaListada[]
 
-export const TOTAL_FAMILIAS = LISTA.length
-
 /** Tema de cada familia, según datos/familias.json. */
 export const TEMA_DE: Record<string, string> = Object.fromEntries(LISTA.map((f) => [f.familia, f.tema]))
 

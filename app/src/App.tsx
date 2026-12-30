@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Pasos } from '@/componentes/Pasos'
-import { TOTAL_FAMILIAS } from '@/datos/preguntas'
-import { buscarFamilia, FAMILIAS } from '@/familias'
+import { buscarFamilia } from '@/familias'
 import { useAvance } from '@/lib/avance'
 import { ir, useRuta } from '@/lib/ruta'
 import { Comparar } from '@/pantallas/Comparar'
@@ -78,8 +77,8 @@ export default function App() {
       </main>
       <footer className={`${bloque} border-t pt-[18px] pb-8`}>
         <p className="text-[15px] text-muted-foreground">
-          Versión de prueba con {FAMILIAS.length} de {TOTAL_FAMILIAS} familias. Proyecto independiente: no es una página del
-          MTC. Preguntas del balotario publicado en gob.pe.
+          Las 200 preguntas del balotario A-I. Proyecto independiente: no es una página del MTC. Preguntas del balotario
+          publicado en gob.pe.
         </p>
       </footer>
     </>

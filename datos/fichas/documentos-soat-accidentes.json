@@ -1,0 +1,346 @@
+{
+  "tema": "Documentos, SOAT y accidentes",
+  "fuente": "Balotario A-I; Reglamento Nacional de Tránsito, TUO D.S. 016-2009-MTC (art. 91); Reglamento del SOAT, TUO D.S. 024-2002-MTC; Revisión Técnica Vehicular, gob.pe/397",
+  "familias": [
+    {
+      "id": "documentos",
+      "nombre": "Documentos del vehículo",
+      "portada": [
+        "placa"
+      ],
+      "intro": "Antes de salir, revisa tres documentos y la placa.",
+      "recordar": "llevas identidad, SOAT y tarjeta de identificación vehicular. El contrato de compraventa no. La placa autoriza a circular.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "lle",
+            "titulo": "Lo que debes portar",
+            "idea": "Y mostrar si la autoridad lo pide.",
+            "senales": [
+              {
+                "id": "dni",
+                "dibujo": "Documento de identidad",
+                "significa": "Sí"
+              },
+              {
+                "id": "soatv",
+                "dibujo": "SOAT vigente",
+                "significa": "Sí",
+                "ojo": "Puede ser virtual"
+              },
+              {
+                "id": "tar",
+                "dibujo": "Tarjeta de identificación vehicular",
+                "significa": "Sí"
+              },
+              {
+                "id": "con",
+                "dibujo": "Contrato de compraventa",
+                "significa": "No"
+              }
+            ]
+          },
+          {
+            "id": "pla",
+            "titulo": "La placa",
+            "idea": "No la confundas con la tarjeta.",
+            "senales": [
+              {
+                "id": "placa",
+                "ilus": "placa",
+                "dibujo": "Placa Única Nacional de Rodaje",
+                "significa": "Autoriza la circulación e identifica al vehículo y a su titular",
+                "ojo": "La tarjeta de identificación vehicular no autoriza a circular"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Es obligatorio?",
+        "fin": "Ya sabes qué llevar",
+        "elementos": [
+          {
+            "texto": "Llevar el contrato de compraventa",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí"
+            ],
+            "pista": "No es uno de los tres documentos."
+          },
+          {
+            "texto": "Llevar el SOAT impreso",
+            "correcta": "No: puede ser virtual",
+            "opciones": [
+              "No: puede ser virtual",
+              "Sí, siempre impreso"
+            ],
+            "pista": "Lo obligatorio es que esté vigente."
+          },
+          {
+            "texto": "Llevar la tarjeta de identificación vehicular",
+            "correcta": "Sí",
+            "opciones": [
+              "Sí",
+              "No"
+            ],
+            "pista": "Es uno de los tres documentos."
+          },
+          {
+            "ilus": "placa",
+            "correcta": "Sí, llevarla y que se vea",
+            "opciones": [
+              "Sí, llevarla y que se vea",
+              "No, si llevas la tarjeta"
+            ],
+            "pista": "Es la que autoriza a circular."
+          }
+        ]
+      },
+      "explicaciones": {
+        "40": "Son tres: identidad, SOAT vigente y tarjeta de identificación vehicular. El contrato de compraventa no se exige.",
+        "171": "Preguntan a qué NO está obligado. Las tres cosas son obligatorias, así que es \"ninguna de las alternativas\".",
+        "172": "Es la placa: autoriza a circular e identifica al vehículo y a su titular. La trampa es la tarjeta."
+      },
+      "resaltar": {
+        "40": [
+          "lle"
+        ],
+        "171": [
+          "tar",
+          "placa",
+          "soatv"
+        ],
+        "172": [
+          "placa"
+        ]
+      }
+    },
+    {
+      "id": "soat-inspeccion",
+      "nombre": "SOAT e inspección técnica",
+      "portada": [
+        "soat"
+      ],
+      "intro": "Los dos se renuevan cada año. Lo distinto es cuándo empiezan.",
+      "recordar": "SOAT, 1 año, desde el primer día. Inspección técnica, cada año, a partir del cuarto.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "soa",
+            "titulo": "SOAT: Seguro Obligatorio de Accidentes de Tránsito",
+            "idea": "Es el único seguro que se exige para conducir.",
+            "senales": [
+              {
+                "id": "soat",
+                "ilus": "soat",
+                "dibujo": "¿Cuánto dura?",
+                "significa": "1 año"
+              },
+              {
+                "id": "cub",
+                "dibujo": "¿A quién cubre?",
+                "significa": "A los ocupantes y a los terceros no ocupantes",
+                "ojo": "No solo a los que van dentro"
+              },
+              {
+                "id": "otr",
+                "dibujo": "¿Otro seguro lo reemplaza?",
+                "significa": "No",
+                "ojo": "Aunque también cubra a ocupantes y terceros"
+              }
+            ]
+          },
+          {
+            "id": "ins",
+            "titulo": "Inspección técnica, vehículo particular",
+            "idea": "Hasta 9 asientos, contando al conductor.",
+            "senales": [
+              {
+                "id": "des",
+                "dibujo": "¿Desde cuándo?",
+                "significa": "A partir del cuarto año",
+                "ojo": "Se cuenta desde el año siguiente al de fabricación"
+              },
+              {
+                "id": "fre",
+                "dibujo": "¿Cada cuánto?",
+                "significa": "Cada año"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué corresponde?",
+        "fin": "Ya no confundes los plazos",
+        "elementos": [
+          {
+            "texto": "Vigencia del SOAT",
+            "correcta": "1 año",
+            "opciones": [
+              "1 año",
+              "6 meses",
+              "2 años",
+              "4 años"
+            ],
+            "pista": "Se renueva igual que la inspección."
+          },
+          {
+            "texto": "Primera inspección técnica de un auto particular",
+            "correcta": "A partir del cuarto año",
+            "opciones": [
+              "A partir del cuarto año",
+              "A partir del segundo año",
+              "A partir del quinto año",
+              "Cuando compras el SOAT"
+            ],
+            "pista": "No es desde que es nuevo."
+          },
+          {
+            "texto": "Frecuencia de la inspección técnica",
+            "correcta": "Cada año",
+            "opciones": [
+              "Cada año",
+              "Cada medio año",
+              "Cada dos años",
+              "Cada cuatro años"
+            ],
+            "pista": "El cuatro es para saber cuándo empieza."
+          },
+          {
+            "texto": "Un peatón atropellado",
+            "correcta": "Lo cubre el SOAT",
+            "opciones": [
+              "Lo cubre el SOAT",
+              "No lo cubre: no iba en el auto"
+            ],
+            "pista": "Es un tercero no ocupante."
+          },
+          {
+            "texto": "Tienes un seguro contra todo riesgo, pero no SOAT",
+            "correcta": "No puedes conducir",
+            "opciones": [
+              "No puedes conducir",
+              "Puedes conducir"
+            ],
+            "pista": "Ningún otro seguro reemplaza al SOAT."
+          }
+        ]
+      },
+      "explicaciones": {
+        "23": "Cubre a los ocupantes y también a los terceros que no iban en el vehículo, como un peatón.",
+        "24": "Solo el SOAT es exigible. Otro seguro no lo reemplaza, aunque cubra lo mismo.",
+        "62": "En un vehículo particular es cada año.",
+        "63": "A partir del cuarto año, contado desde el año siguiente al de fabricación.",
+        "64": "El SOAT dura 1 año."
+      },
+      "resaltar": {
+        "23": [
+          "cub"
+        ],
+        "24": [
+          "otr"
+        ],
+        "62": [
+          "fre"
+        ],
+        "63": [
+          "des"
+        ],
+        "64": [
+          "soat"
+        ]
+      }
+    },
+    {
+      "id": "accidente",
+      "nombre": "Qué hacer en un accidente",
+      "portada": [
+        "accidente"
+      ],
+      "intro": "Dos avisos: policía y aseguradora.",
+      "recordar": "avisa a los dos, policía y compañía de seguros. Nunca abandones el lugar.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "avi",
+            "titulo": "¿A quién avisas?",
+            "idea": "Vale para el conductor, el propietario y el prestador del servicio.",
+            "senales": [
+              {
+                "id": "accidente",
+                "ilus": "accidente",
+                "dibujo": "Accidente con daños personales o materiales",
+                "significa": "Solicita la intervención de la policía",
+                "ojo": "No abandones el lugar"
+              },
+              {
+                "id": "dos",
+                "dibujo": "Después",
+                "significa": "Avisa a la compañía de seguros y deja constancia en la delegación policial más cercana",
+                "ojo": "Las opciones con \"solo\" o \"únicamente\" están incompletas"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué corresponde?",
+        "fin": "Ya sabes a quién avisar",
+        "elementos": [
+          {
+            "ilus": "accidente",
+            "correcta": "Pedir que intervenga la policía",
+            "opciones": [
+              "Pedir que intervenga la policía",
+              "Llamar a un familiar",
+              "Ir a la estación de bomberos",
+              "Irte del lugar"
+            ],
+            "pista": "¿Qué autoridad debe intervenir?"
+          },
+          {
+            "texto": "Ya avisaste a la aseguradora",
+            "correcta": "Falta dejar constancia en la policía",
+            "opciones": [
+              "Falta dejar constancia en la policía",
+              "Ya es suficiente",
+              "Falta avisar a los bomberos"
+            ],
+            "pista": "Son dos avisos."
+          },
+          {
+            "texto": "Ya hiciste la constancia policial",
+            "correcta": "Falta avisar a la aseguradora",
+            "opciones": [
+              "Falta avisar a la aseguradora",
+              "Ya es suficiente",
+              "Falta avisar a un familiar"
+            ],
+            "pista": "Son dos avisos."
+          }
+        ]
+      },
+      "explicaciones": {
+        "65": "Son dos cosas: avisar a la aseguradora y dejar constancia en la delegación policial. Una sola no basta.",
+        "170": "Con daños personales o materiales, pides que intervenga la policía y no te vas del lugar."
+      },
+      "resaltar": {
+        "65": [
+          "dos"
+        ],
+        "170": [
+          "accidente"
+        ]
+      }
+    }
+  ]
+}

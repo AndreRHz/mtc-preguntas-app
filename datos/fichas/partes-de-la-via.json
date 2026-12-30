@@ -1,0 +1,146 @@
+{
+  "tema": "Partes de la vía",
+  "fuente": "Balotario A-I; Reglamento Nacional de Tránsito, TUO D.S. 016-2009-MTC (art. 2)",
+  "familias": [
+    {
+      "id": "partes",
+      "nombre": "Partes de la vía",
+      "portada": [
+        "via-calzada",
+        "via-acera",
+        "via-berma"
+      ],
+      "intro": "Todo es vía. Cada parte tiene un usuario. En los dibujos, la parte pintada de naranja es la que se pregunta.",
+      "recordar": "acera para peatones, calzada para vehículos, carril para una fila, berma para emergencias.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "par",
+            "titulo": "De un lado al otro",
+            "idea": "El carril es una parte de la calzada.",
+            "senales": [
+              {
+                "id": "via-acera",
+                "ilus": "via-acera",
+                "dibujo": "Al costado, elevada",
+                "significa": "Acera: para los peatones"
+              },
+              {
+                "id": "via-calzada",
+                "ilus": "via-calzada",
+                "dibujo": "Toda la parte por donde pasan los vehículos",
+                "significa": "Calzada: para vehículos y, eventualmente, el cruce de peatones y animales"
+              },
+              {
+                "id": "via-carril",
+                "ilus": "via-carril",
+                "dibujo": "Una sola franja de la calzada",
+                "significa": "Carril: para una fila de vehículos"
+              },
+              {
+                "id": "via-berma",
+                "ilus": "via-berma",
+                "dibujo": "Junto a la calzada, en carreteras",
+                "significa": "Berma: para emergencias y, eventualmente, peatones",
+                "ojo": "No está habilitada para circular"
+              }
+            ]
+          },
+          {
+            "id": "com",
+            "titulo": "Cada usuario en su lugar",
+            "idea": "Ciclista es a ciclovía como conductor es a calzada, y como peatón es a acera.",
+            "senales": []
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué parte de la vía es?",
+        "fin": "Ya reconoces todas las partes",
+        "elementos": [
+          {
+            "ilus": "via-acera",
+            "correcta": "Acera",
+            "opciones": [
+              "Acera",
+              "Berma",
+              "Calzada",
+              "Carril"
+            ],
+            "pista": "Por ahí van los peatones."
+          },
+          {
+            "ilus": "via-calzada",
+            "correcta": "Calzada",
+            "opciones": [
+              "Calzada",
+              "Carril",
+              "Berma",
+              "Acera"
+            ],
+            "pista": "Abarca todas las filas de vehículos."
+          },
+          {
+            "ilus": "via-carril",
+            "correcta": "Carril",
+            "opciones": [
+              "Carril",
+              "Calzada",
+              "Berma",
+              "Acera"
+            ],
+            "pista": "Es solo una fila."
+          },
+          {
+            "ilus": "via-berma",
+            "correcta": "Berma",
+            "opciones": [
+              "Berma",
+              "Acera",
+              "Carril",
+              "Calzada"
+            ],
+            "pista": "Está junto a la calzada, después de la línea blanca."
+          },
+          {
+            "texto": "Te detienes por una emergencia en la carretera",
+            "correcta": "Berma",
+            "opciones": [
+              "Berma",
+              "Acera",
+              "Carril",
+              "Calzada"
+            ],
+            "pista": "No está habilitada para circular."
+          }
+        ]
+      },
+      "explicaciones": {
+        "48": "El carril es la parte de la calzada para una sola fila de vehículos.",
+        "180": "El ciclista va por la ciclovía y el conductor, por la calzada.",
+        "189": "Contigua a la calzada, para emergencias y peatones: es la berma.",
+        "190": "Para vehículos y, eventualmente, el cruce de peatones y animales: es la calzada.",
+        "191": "La parte destinada a los peatones es la acera."
+      },
+      "resaltar": {
+        "48": [
+          "via-carril"
+        ],
+        "180": [
+          "com"
+        ],
+        "189": [
+          "via-berma"
+        ],
+        "190": [
+          "via-calzada"
+        ],
+        "191": [
+          "via-acera"
+        ]
+      }
+    }
+  ]
+}

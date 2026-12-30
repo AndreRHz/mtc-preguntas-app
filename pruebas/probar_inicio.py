@@ -62,6 +62,13 @@ with sync_playwright() as p:
         abrir_temas(pag)
         TEMAS = pag.locator('section[data-tema]').evaluate_all('e => e.map(s => s.dataset.tema)')
         assert len(TEMAS) >= 5, TEMAS
+        # Toda la app: las 39 familias y las 200 preguntas, cada una en una sola familia
+        LISTA = json.load(open(RAIZ / 'datos/familias.json', encoding='utf-8'))
+        assert pag.locator('[data-familia]').count() == len(LISTA)
+        totales = [int(t.split(' · ')[1].split()[0]) for t in pag.locator('[data-estado-tema]').all_inner_texts()]
+        assert sum(totales) == len(Q) == 200, totales
+        pie = pag.inner_text('footer')
+        assert 'Las 200 preguntas del balotario A-I' in pie and 'no es una página del MTC' in pie, pie
         nombre_de = dict(zip(
             pag.locator('[data-familia]').evaluate_all('e => e.map(b => b.dataset.familia)'),
             pag.locator('[data-familia] > span:nth-child(2) > span:first-child').all_inner_texts()))

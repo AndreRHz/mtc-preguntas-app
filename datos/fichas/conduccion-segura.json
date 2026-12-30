@@ -1,0 +1,542 @@
+{
+  "tema": "Conducción segura",
+  "fuente": "Balotario A-I; Reglamento Nacional de Tránsito, TUO D.S. 016-2009-MTC (arts. 2, 85, 86, 89, 96, 97, 98, 106-G, 124, 130, 132 y 228)",
+  "familias": [
+    {
+      "id": "cansancio",
+      "nombre": "Cansancio y distracciones",
+      "portada": [
+        "sueno",
+        "celular-al-volante"
+      ],
+      "intro": "Conducir pide toda tu atención. El sueño y las distracciones te la quitan.",
+      "recordar": "con sueño no se conduce: ni despacio ni acompañado. Todo lo que te distrae cuenta, también las preocupaciones.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "sue",
+            "titulo": "Sueño",
+            "idea": "Ir despacio o con un copiloto no lo soluciona.",
+            "senales": [
+              {
+                "id": "sueno",
+                "ilus": "sueno",
+                "dibujo": "Somnolencia",
+                "significa": "Decides más lento y cometes errores",
+                "ojo": "No tiene que ver con el mal genio"
+              },
+              {
+                "id": "med",
+                "dibujo": "Un medicamento te da sueño",
+                "significa": "No conduzcas",
+                "ojo": "Tampoco despacio"
+              }
+            ]
+          },
+          {
+            "id": "dis",
+            "titulo": "Distracciones",
+            "idea": "Todas pueden causar un accidente.",
+            "senales": [
+              {
+                "id": "celular-al-volante",
+                "ilus": "celular-al-volante",
+                "dibujo": "Celular, radio y preocupaciones",
+                "significa": "Las tres distraen",
+                "ojo": "Distraerse también es pensar en otra cosa"
+              }
+            ]
+          },
+          {
+            "id": "cho",
+            "titulo": "¿Qué contribuye a un choque?",
+            "idea": "En la pregunta, los tres factores de la lista deben ser peligrosos.",
+            "senales": [
+              {
+                "id": "fac",
+                "dibujo": "Pavimento húmedo, neumáticos desgastados y cansancio",
+                "significa": "Los tres contribuyen",
+                "ojo": "Pavimento seco y reductores de velocidad no son peligros"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Qué corresponde?",
+        "fin": "Ya reconoces estos riesgos",
+        "elementos": [
+          {
+            "texto": "Tomaste una medicina y tienes sueño",
+            "correcta": "No conducir",
+            "opciones": [
+              "No conducir",
+              "Conducir despacio",
+              "Conducir con un copiloto"
+            ],
+            "pista": "Tus reflejos siguen siendo lentos."
+          },
+          {
+            "texto": "Conducir preocupado por un problema",
+            "correcta": "Es una distracción",
+            "opciones": [
+              "Es una distracción",
+              "No es una distracción"
+            ],
+            "pista": "No hace falta usar las manos para distraerse."
+          },
+          {
+            "texto": "Pavimento seco",
+            "correcta": "No contribuye a un choque",
+            "opciones": [
+              "No contribuye a un choque",
+              "Contribuye a un choque"
+            ],
+            "pista": "Compáralo con el pavimento húmedo."
+          },
+          {
+            "texto": "Neumáticos desgastados",
+            "correcta": "Contribuyen a un choque",
+            "opciones": [
+              "Contribuyen a un choque",
+              "No contribuyen a un choque"
+            ],
+            "pista": "Se agarran menos a la pista."
+          },
+          {
+            "texto": "Reductores de velocidad en la vía",
+            "correcta": "No contribuyen a un choque",
+            "opciones": [
+              "No contribuyen a un choque",
+              "Contribuyen a un choque"
+            ],
+            "pista": "¿Para qué se ponen?"
+          }
+        ]
+      },
+      "explicaciones": {
+        "39": "Si el medicamento te da sueño, no conduces. Ir despacio o acompañado no evita el riesgo.",
+        "185": "Preocupaciones, celular y radio: las tres te quitan atención.",
+        "186": "Con sueño tomas decisiones lentas y cometes errores. Ir lento o acompañado no lo cambia.",
+        "188": "Húmedo, desgastados y cansancio: los tres son peligrosos. Las otras listas incluyen pavimento seco o reductores de velocidad."
+      },
+      "resaltar": {
+        "39": [
+          "med"
+        ],
+        "185": [
+          "celular-al-volante"
+        ],
+        "186": [
+          "sueno"
+        ],
+        "188": [
+          "fac"
+        ]
+      }
+    },
+    {
+      "id": "ocupantes-carga",
+      "nombre": "Ocupantes, puertas y carga",
+      "portada": [
+        "cinturon",
+        "carga-sobresale"
+      ],
+      "intro": "Todo va dentro, cerrado y sujeto: personas, puertas y carga.",
+      "recordar": "cinturón para todos, una persona por asiento, puertas cerradas y carga dentro de la carrocería.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "per",
+            "titulo": "Personas",
+            "idea": "Lo que manda es el número de asientos.",
+            "senales": [
+              {
+                "id": "cinturon",
+                "ilus": "cinturon",
+                "dibujo": "Cinturón de seguridad",
+                "significa": "Obligatorio adelante, y atrás si el vehículo lo tiene o debe tenerlo",
+                "ojo": "No es solo para el conductor"
+              },
+              {
+                "id": "num",
+                "dibujo": "Número de personas",
+                "significa": "Los asientos que indica la tarjeta de identificación vehicular",
+                "ojo": "Única excepción: niños en brazos en los asientos posteriores"
+              }
+            ]
+          },
+          {
+            "id": "veh",
+            "titulo": "Vehículo y carga",
+            "idea": "Sin excepciones.",
+            "senales": [
+              {
+                "id": "carga-sobresale",
+                "ilus": "carga-sobresale",
+                "dibujo": "La carga sobresale por los lados",
+                "significa": "No debe pasar las dimensiones de la carrocería",
+                "ojo": "Llevarla bien sujeta no lo corrige"
+              },
+              {
+                "id": "pue",
+                "dibujo": "Puertas, capot y maletera",
+                "significa": "Siempre cerrados",
+                "ojo": "No hay casos especiales ni autorizaciones"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Está bien?",
+        "fin": "Ya sabes cómo llevar todo",
+        "elementos": [
+          {
+            "ilus": "carga-sobresale",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí, si va bien sujeta"
+            ],
+            "pista": "Mira el ancho de la carga y el de la carrocería."
+          },
+          {
+            "texto": "Pasajero de atrás sin cinturón, en un auto que lo trae de fábrica",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí: atrás no es obligatorio"
+            ],
+            "pista": "La regla también vale atrás."
+          },
+          {
+            "texto": "Niño en brazos en el asiento posterior",
+            "correcta": "Sí, es la excepción",
+            "opciones": [
+              "Sí, es la excepción",
+              "No, nunca",
+              "Sí, también adelante"
+            ],
+            "pista": "Es el único caso que no cuenta como asiento."
+          },
+          {
+            "texto": "6 personas de la misma familia en un auto de 5 asientos",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí, si son familia",
+              "Sí, si no tapan la vista"
+            ],
+            "pista": "Cuenta los asientos, no el parentesco."
+          },
+          {
+            "texto": "Maletera entreabierta porque la carga no entra",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí, es un caso especial"
+            ],
+            "pista": "No hay excepciones."
+          }
+        ]
+      },
+      "explicaciones": {
+        "81": "Las tres son ciertas: obligatorio adelante, también atrás si lo tiene o debe tenerlo, y no solo para el conductor.",
+        "85": "El máximo es el número de asientos de la tarjeta de identificación vehicular. Solo se exceptúan los niños en brazos atrás.",
+        "165": "La carga no debe pasar las dimensiones de la carrocería. Las opciones que la aceptan \"bien sujeta\" son la trampa.",
+        "193": "Todo cerrado: puertas, capot y maletera, sin casos especiales."
+      },
+      "resaltar": {
+        "81": [
+          "cinturon"
+        ],
+        "85": [
+          "num"
+        ],
+        "165": [
+          "carga-sobresale"
+        ],
+        "193": [
+          "pue"
+        ]
+      }
+    },
+    {
+      "id": "conductas",
+      "nombre": "Conductas permitidas y prohibidas",
+      "portada": [
+        "ciclista-sujeto"
+      ],
+      "intro": "Casi todas las opciones con \"sí, siempre y cuando…\" son falsas.",
+      "recordar": "punto neutro, remolcar ciclistas y carreras en la calle: no, sin excepciones. Una mano fuera del volante: solo para accionar un comando.",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "pro",
+            "titulo": "Prohibido, sin excepciones",
+            "idea": "Ninguna condición lo permite.",
+            "senales": [
+              {
+                "id": "neu",
+                "dibujo": "Conducir en punto neutro",
+                "significa": "Prohibido",
+                "ojo": "Tampoco al bajar una pendiente"
+              },
+              {
+                "id": "ciclista-sujeto",
+                "ilus": "ciclista-sujeto",
+                "dibujo": "Llevar a un ciclista sujeto a tu auto",
+                "significa": "Prohibido y con multa",
+                "ojo": "Ni por atrás, ni despacio, ni con cuidado"
+              },
+              {
+                "id": "car",
+                "dibujo": "Carreras en la calle",
+                "significa": "Prohibido: solo en un circuito, autódromo o pista autorizada",
+                "ojo": "El permiso municipal para usar la calle no vale"
+              }
+            ]
+          },
+          {
+            "id": "per",
+            "titulo": "Permitido, con un límite",
+            "idea": "Fíjate en la condición.",
+            "senales": [
+              {
+                "id": "man",
+                "dibujo": "Conducir con una mano",
+                "significa": "Solo cuando necesitas accionar un comando, como los cambios",
+                "ojo": "No puedes compartir tu asiento ni dejar que otro tome el volante"
+              },
+              {
+                "id": "boc",
+                "dibujo": "Bocina",
+                "significa": "Únicamente para evitar situaciones peligrosas",
+                "ojo": "\"Tratar de no usarla\" es muy débil: es una obligación"
+              },
+              {
+                "id": "emi",
+                "dibujo": "Emisiones contaminantes",
+                "significa": "Prohibidas si superan el límite máximo",
+                "ojo": "No están prohibidas del todo ni solo en la ciudad"
+              }
+            ]
+          },
+          {
+            "id": "com",
+            "titulo": "Al cargar combustible",
+            "idea": "Evita cualquier chispa.",
+            "senales": [
+              {
+                "id": "gri",
+                "dibujo": "En el grifo",
+                "significa": "Nadie fuma: ni el conductor ni los acompañantes",
+                "ojo": "El motor va apagado"
+              }
+            ]
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Está permitido?",
+        "fin": "Ya reconoces las trampas",
+        "elementos": [
+          {
+            "texto": "Bajar una pendiente en punto neutro",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí, en pendientes",
+              "Sí, si tienes experiencia"
+            ],
+            "pista": "No hay excepciones."
+          },
+          {
+            "ilus": "ciclista-sujeto",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí, si va despacio",
+              "Sí, si se sujeta por atrás"
+            ],
+            "pista": "Ninguna condición lo permite."
+          },
+          {
+            "texto": "Una mano en el volante mientras haces un cambio",
+            "correcta": "Sí",
+            "opciones": [
+              "Sí",
+              "No"
+            ],
+            "pista": "Necesitas accionar un comando."
+          },
+          {
+            "texto": "Llevar a un bebé en tu asiento mientras conduces",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí, si es menor de un año"
+            ],
+            "pista": "El asiento del conductor no se comparte."
+          },
+          {
+            "texto": "Una carrera en un autódromo autorizado",
+            "correcta": "Sí",
+            "opciones": [
+              "Sí",
+              "No"
+            ],
+            "pista": "Es el lugar que corresponde."
+          },
+          {
+            "texto": "Una carrera en la calle, de madrugada",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí, con permiso municipal",
+              "Sí, si no hay tráfico"
+            ],
+            "pista": "La hora no cambia la regla."
+          },
+          {
+            "texto": "Fumar en el grifo, si solo lo hace el acompañante",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí"
+            ],
+            "pista": "Vale para todos los que van en el auto."
+          }
+        ]
+      },
+      "explicaciones": {
+        "43": "Está prohibido siempre, también al bajar una pendiente y aunque tengas experiencia.",
+        "83": "Solo para evitar situaciones peligrosas. Usarla sin necesidad sí es infracción.",
+        "86": "Nadie debe fumar, ni el conductor ni sus acompañantes. El motor va apagado.",
+        "87": "Está prohibido y se multa. Las opciones con \"siempre y cuando\" son la trampa.",
+        "88": "Solo en un circuito, autódromo o pista autorizada. Las calles no valen, ni de madrugada ni con permiso municipal.",
+        "153": "Puedes soltar una mano solo para accionar un comando, como los cambios de velocidad.",
+        "166": "Lo prohibido es superar el límite máximo, en cualquier lugar."
+      },
+      "resaltar": {
+        "43": [
+          "neu"
+        ],
+        "83": [
+          "boc"
+        ],
+        "86": [
+          "gri"
+        ],
+        "87": [
+          "ciclista-sujeto"
+        ],
+        "88": [
+          "car"
+        ],
+        "153": [
+          "man"
+        ],
+        "166": [
+          "emi"
+        ]
+      }
+    },
+    {
+      "id": "respeto",
+      "nombre": "Respeto en la vía",
+      "portada": [
+        "peaton-en-el-cruce"
+      ],
+      "intro": "Las respuestas correctas son las más completas.",
+      "recordar": "los más expuestos son peatones, niños, adultos mayores, personas con movilidad reducida y ciclistas. Desconfía de \"únicamente\".",
+      "ficha": {
+        "tipo": "senales",
+        "grupos": [
+          {
+            "id": "vul",
+            "titulo": "Usuarios vulnerables",
+            "idea": "Merecen especial protección.",
+            "senales": [
+              {
+                "id": "peaton-en-el-cruce",
+                "ilus": "peaton-en-el-cruce",
+                "dibujo": "Peatones, niños, adultos mayores, personas con movilidad reducida y ciclistas",
+                "significa": "Todos son vulnerables",
+                "ojo": "Los ciclistas también"
+              }
+            ]
+          },
+          {
+            "id": "com",
+            "titulo": "¿Qué orienta tu comportamiento?",
+            "idea": "Valorar la vida, respetar la integridad física de los demás y respetar a la autoridad de tránsito: las tres.",
+            "senales": []
+          }
+        ]
+      },
+      "ejercicio": {
+        "tipo": "elegir",
+        "pregunta": "¿Es un usuario vulnerable?",
+        "fin": "Ya sabes a quién proteger",
+        "elementos": [
+          {
+            "ilus": "peaton-en-el-cruce",
+            "correcta": "Sí",
+            "opciones": [
+              "Sí",
+              "No"
+            ],
+            "pista": "Va a pie, sin nada que lo proteja."
+          },
+          {
+            "texto": "Un ciclista",
+            "correcta": "Sí",
+            "opciones": [
+              "Sí",
+              "No"
+            ],
+            "pista": "No tiene una carrocería que lo proteja."
+          },
+          {
+            "texto": "Un adulto mayor",
+            "correcta": "Sí",
+            "opciones": [
+              "Sí",
+              "No"
+            ],
+            "pista": "Necesita más tiempo para cruzar."
+          },
+          {
+            "texto": "El conductor de un camión",
+            "correcta": "No",
+            "opciones": [
+              "No",
+              "Sí"
+            ],
+            "pista": "Va protegido por su vehículo."
+          }
+        ]
+      },
+      "explicaciones": {
+        "149": "Las tres son ciertas: valor por la vida, respeto a los demás y respeto a la autoridad.",
+        "150": "Es la lista completa. Las opciones con \"únicamente\" o que excluyen a los ciclistas son falsas."
+      },
+      "resaltar": {
+        "149": [
+          "com"
+        ],
+        "150": [
+          "peaton-en-el-cruce"
+        ]
+      }
+    }
+  ]
+}

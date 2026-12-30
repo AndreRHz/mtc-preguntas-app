@@ -4,7 +4,7 @@
 Web instalable (PWA) para aprender las 200 preguntas del balotario A-I del MTC y aprobar el examen de conocimientos. Al fallar, enseña la familia completa, no solo la respuesta correcta.
 
 ## Siguiente paso
-Christian estudia con las 29 familias de la app (todo "Señales verticales", "Semáforos, policía y marcas en la vía", "Preferencia de paso", "Maniobras, giros y estacionamiento" y "Licencia, infracciones y alcohol", y "Límites de velocidad") y dice si recuerda mejor. Si el método funciona, se escriben las fichas de los otros temas, con los tipos de ficha y ejercicio que ya existen.
+Fase 4, Simulacro: 40 preguntas al azar en 40 minutos, sin ayudas, con 35 para aprobar. Las 200 preguntas ya tienen su familia en la app. Mientras tanto, Christian estudia con las 39 familias y dice si recuerda mejor.
 
 ## Fases
 ### Fase 1. Contenido base (en curso)
@@ -40,7 +40,7 @@ Lista cuando: Christian confirma que así recuerda mejor. Si no, se cambia el m�
 - [ ] Pantallas: temas, familia, ficha, ejercicio y preguntas
 - [ ] Practicar por tema o las 200
 - [ ] Mis errores, con repaso en días distintos
-- [ ] Resto de fichas: 10 familias de 4 temas
+- [x] Las 39 familias y las 200 preguntas, cada una en una sola familia (9 temas en `datos/fichas/` y 2 familias en `.ts`)
 
 ### Fase 4. Simulacro
 - [ ] 40 preguntas, 40 minutos, 35 para aprobar, sin ayudas
