@@ -10,6 +10,8 @@ import { imagen, preguntasDe, TEMA_DE } from '@/datos/preguntas'
 import { FAMILIAS } from '@/familias'
 import type { Familia } from '@/familias/tipos'
 import type { Avance } from '@/lib/avance'
+import { irSimulacro } from '@/lib/ruta'
+import { aprobado, CANTIDAD, MINUTOS, nota, PARA_APROBAR, reloj, respondidas, type Simulacro } from '@/lib/simulacro'
 import { contar, empezada, principal, resto, type Cuenta } from '@/lib/cuenta'
 
 /** Familias agrupadas por tema, en el orden de FAMILIAS. */
@@ -52,9 +54,11 @@ type Props = {
   abrir: (id: string) => void
   /** Familia de la que se vuelve. Sin ella (al abrir o recargar), se usa temaInicial. */
   desde?: string
+  simulacro: Simulacro
+  ahora: number
 }
 
-export function Inicio({ avance, abrir, desde }: Props) {
+export function Inicio({ avance, abrir, desde, simulacro, ahora }: Props) {
   const temas = porTema()
   const [abiertos, setAbiertos] = useState<string[]>(() => {
     const deFamilia = desde && FAMILIAS.find((f) => f.id === desde)
@@ -78,6 +82,7 @@ export function Inicio({ avance, abrir, desde }: Props) {
       <p className="mt-2 text-muted-foreground" data-regla>
         Dominas una pregunta cuando la aciertas a la primera en 2 días de práctica seguidos.
       </p>
+      <TarjetaSimulacro s={simulacro} ahora={ahora} />
       <div className="mt-[26px] grid gap-7">
         {temas.map(([tema, familias]) => {
           const c = contar(
@@ -130,6 +135,44 @@ export function Inicio({ avance, abrir, desde }: Props) {
         })}
       </div>
     </>
+  )
+}
+
+/** Entrada al simulacro, arriba de los temas. */
+function TarjetaSimulacro({ s, ahora }: { s: Simulacro; ahora: number }) {
+  const ultimo = s.historial[0]
+  return (
+    <section className="mt-[26px] grid gap-3 rounded-xl border-2 border-senal bg-card p-4" data-simulacro-inicio>
+      <h2 className="text-[25px]">Simulacro del examen</h2>
+      {s.intento ? (
+        <>
+          <p data-estado-simulacro>
+            <Separados
+              partes={[`En curso: quedan ${reloj(s.intento.fin - ahora)}`, `${respondidas(s.intento)} de ${CANTIDAD} respondidas`]}
+            />
+          </p>
+          <Button variant="default" data-ir-simulacro onClick={() => irSimulacro()}>
+            Continuar el simulacro
+          </Button>
+        </>
+      ) : (
+        <>
+          <p data-estado-simulacro>
+            {CANTIDAD} preguntas al azar, {MINUTOS} minutos y {PARA_APROBAR} para aprobar, sin ayudas.
+            {ultimo && (
+              <>
+                {' '}
+                Último: <b>{aprobado(ultimo) ? 'aprobado' : 'no aprobado'}</b>, {nota(ultimo)} de {CANTIDAD}.
+              </>
+            )}
+          </p>
+          <Button variant="default" data-ir-simulacro onClick={() => irSimulacro()}>
+            Hacer un simulacro
+          </Button>
+          {ultimo && <Button onClick={() => irSimulacro('resultado')}>Ver el último resultado</Button>}
+        </>
+      )}
+    </section>
   )
 }
 

@@ -170,3 +170,26 @@ Hecho
 Comprobado
 - Contenido revisado contra la clave y los dibujos: sin errores. El validador detecta una pregunta en dos familias (probado en memoria, sin tocar los datos).
 - En la versión compilada, en 390 px y PC: las 37 familias de los JSON (`probar_fichas.py`), `probar_inicio.py`, `probar_app.py` y `probar_dias.py`. El formato del avance no cambió.
+
+## 29 de diciembre de 2026, sexta parte
+Hecho
+- Fase 4, Simulacro, en `#/simulacro`:
+  - 40 preguntas distintas al azar, 40 minutos y 35 para aprobar, sin ayudas;
+  - una pregunta a la vez, Anterior y Siguiente, una cuadrícula del 1 al 40 y teclas A–D y Enter;
+  - el tiempo sale de la hora de fin guardada, con aviso a los 5 minutos, y se entrega solo en 0 en cualquier pantalla o al abrir la app;
+  - continuar al recargar y abandonar sin que cuente.
+- Resultado: aprobado o no, nota, tiempo, aciertos por tema (los más flojos primero), falladas y sin responder con la correcta, la explicación y su ficha, e historial.
+- Al entregar se anota en el avance una sola vez, con la hora del fin del intento. Se guarda en su propia clave (`balotario-a1-simulacro`); el formato del avance no cambió.
+- El modo equilibrado y el aviso al salir de la página quedan fuera de esta versión.
+
+Comprobado
+- `probar_simulacro.py`, en la versión compilada, en 390 px y PC:
+  - 40 sin repetir, sin ayudas visibles, recarga y salir sin perder nada;
+  - 35 aprueba y 34 no, y una sin responder es error y no cambia el avance;
+  - teclado: Enter en un botón, en la 40 y con una confirmación abierta;
+  - abandonar;
+  - tiempo moviendo el reloj: el aviso, 0 en otra pantalla y 0 con la app cerrada;
+  - la regla de la primera respuesta del día y una respuesta posterior al fin;
+  - una sola anotación al recargar y con dos pestañas, con `navigator.locks` y sin él;
+  - ir a la ficha y volver al resultado.
+- También pasan `validar_fichas.py`, `probar_fichas.py`, `probar_inicio.py`, `probar_app.py` y `probar_dias.py`.

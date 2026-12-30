@@ -3,24 +3,32 @@ import { Button } from '@/components/ui/button'
 import { Pasos } from '@/componentes/Pasos'
 import { buscarFamilia } from '@/familias'
 import { useAvance } from '@/lib/avance'
-import { ir, useRuta } from '@/lib/ruta'
+import { ir, irSimulacro, useRuta } from '@/lib/ruta'
+import { useSimulacro } from '@/lib/simulacro'
 import { Comparar } from '@/pantallas/Comparar'
 import { Ficha } from '@/pantallas/Ficha'
 import { Inicio } from '@/pantallas/Inicio'
 import { Preguntas } from '@/pantallas/Preguntas'
+import { Simulacro } from '@/pantallas/Simulacro'
 
 const bloque = 'px-[max(5vw,16px)] *:mx-auto *:max-w-[860px]'
 
 export default function App() {
   const ruta = useRuta()
-  const { avance, responder, terminarEjercicio, guardarRonda } = useAvance()
+  const { avance, responder, responderVarias, terminarEjercicio, guardarRonda } = useAvance()
+  // El simulacro vive aquí: al llegar a 0 se entrega en cualquier pantalla.
+  const sim = useSimulacro(responderVarias)
   const main = useRef<HTMLElement>(null)
   const familia = ruta.familia ? buscarFamilia(ruta.familia) : undefined
   // Última familia abierta: al volver al inicio, se abre su tema. Al abrir o
   // recargar la app no hay ninguna.
   const [ultima, setUltima] = useState<string>()
   if (familia && familia.id !== ultima) setUltima(familia.id)
+  if (ruta.simulacro && ultima) setUltima(undefined)
   const desde = familia ? undefined : ultima
+  // Si se llegó a la ficha desde el resultado del simulacro, la cabecera ofrece volver.
+  const [desdeResultado, setDesdeResultado] = useState(false)
+  if (desdeResultado && !familia && !ruta.simulacro) setDesdeResultado(false) // en el inicio se olvida
 
   const arriba = () => {
     scrollTo(0, 0)
@@ -37,7 +45,12 @@ export default function App() {
       <header className={`${bloque} bg-senal py-[18px] text-tinta`}>
         <div className="flex flex-wrap items-center gap-3">
           <b className="flex-1 text-[19px] font-extrabold">Practica tu balotario A-I</b>
-          {familia && (
+          {familia && desdeResultado && (
+            <Button variant="cabecera" id="volver-resultado" onClick={() => irSimulacro('resultado')}>
+              Volver al resultado
+            </Button>
+          )}
+          {(familia || ruta.simulacro) && (
             <Button variant="cabecera" id="familias" onClick={() => ir(null)}>
               Familias
             </Button>
@@ -45,8 +58,26 @@ export default function App() {
         </div>
       </header>
       <main ref={main} tabIndex={-1} className={`${bloque} pt-[26px] pb-11 outline-0`}>
-        {!familia ? (
-          <Inicio avance={avance} abrir={(id) => ir(id)} desde={desde} />
+        {ruta.simulacro ? (
+          <div className="grid gap-4">
+            <Simulacro
+              vista={ruta.simulacro}
+              {...sim}
+              verFicha={(id) => {
+                setDesdeResultado(true)
+                ir(id)
+              }}
+              irAlInicio={() => ir(null)}
+            />
+          </div>
+        ) : !familia ? (
+          <Inicio
+            avance={avance}
+            abrir={(id) => ir(id)}
+            desde={desde}
+            simulacro={sim.simulacro}
+            ahora={sim.ahora}
+          />
         ) : (
           <div>
             <Pasos actual={ruta.paso} ir={(p) => ir(familia.id, p)} />

@@ -28,7 +28,8 @@ React, TypeScript, Vite, Tailwind y shadcn/ui, en `app/`.
 - Para una familia nueva con un ejercicio existente, no escribas código: agrégala a un JSON de `datos/fichas/`. Un JSON nuevo se suma con una línea en `ARCHIVOS` de `familias/fichas.ts`.
 - Tipos de ficha: tabla, cuadrícula y señales. Ejercicios: llevar a su valor, ubicar en una cuadrícula y elegir.
 - Las imágenes de `app/public/img/` las genera `scripts/5_imagenes_app.py`.
-- Pruebas: `python pruebas/validar_fichas.py` (sin navegador). Con la app abierta: `python pruebas/probar_app.py URL` (velocidad y ciclistas), `python pruebas/probar_fichas.py URL [archivo.json] [--claro-y-oscuro]` (las familias de los JSON) `python pruebas/probar_dias.py URL` (días distintos, ronda guardada y avance) y `python pruebas/probar_inicio.py URL` (qué tema se abre en el inicio y el teclado).
+- Pruebas: `python pruebas/validar_fichas.py` (sin navegador). Con la app abierta: `python pruebas/probar_app.py URL` (velocidad y ciclistas), `python pruebas/probar_fichas.py URL [archivo.json] [--claro-y-oscuro]` (las familias de los JSON) `python pruebas/probar_dias.py URL` (días distintos, ronda guardada y avance) `python pruebas/probar_inicio.py URL` (qué tema se abre en el inicio y el teclado) y `python pruebas/probar_simulacro.py URL` (el simulacro: tiempo, entrega, teclado y una sola anotación).
+- El simulacro se guarda aparte, en `balotario-a1-simulacro` (`app/src/lib/simulacro.ts`). Al entregar se anota en el avance una sola vez.
 - Si cambias el formato del avance, sube `version` en `app/src/lib/avance.ts` y convierte lo guardado sin perder datos.
 
 ## Git

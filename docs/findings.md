@@ -27,6 +27,7 @@
 | Imágenes de la app con `scripts/5_imagenes_app.py` | Recorta solo una lista fija (120 a 128); otras imágenes no tienen código debajo y se dañarían |
 | Fuente Overpass instalada, no desde Google | Para que funcione sin internet cuando sea PWA |
 | Direcciones como `#/velocidad/preguntas` | El botón "atrás" del celular funciona sin librería de rutas |
+| Simulacro en `#/simulacro` y `#/simulacro/resultado` | Un solo modo, al azar. El resultado se ve hasta que empieza otro intento; al ir a una ficha y volver (atrás o "Volver al resultado") sigue ahí |
 
 ## Avance guardado
 - Clave `balotario-a1-avance` en el navegador, con `version: 2`.
@@ -46,6 +47,21 @@
 - Varias pestañas: cada cambio parte de lo último guardado en el dispositivo, no de lo que la pestaña leyó al abrirse. Si otra pestaña guarda, esta se pone al día sola (evento `storage`). Si guardar falla (sin espacio), se sigue con lo que hay en memoria.
 - Dos pestañas con la misma familia comparten una sola ronda guardada: queda la última que respondió.
 - El avance del prototipo no se traslada: estaba en otra dirección y con otro formato.
+
+## Simulacro
+- Clave propia `balotario-a1-simulacro`, con `version: 1`: el intento en curso (`intento`) y los entregados (`historial`, del más reciente al más antiguo). El avance (`balotario-a1-avance`) no cambia de formato.
+- Intento: `id`, `inicio`, `fin` (inicio + 40 minutos), las 40 `preguntas`, el `orden` de las alternativas de cada una, las `respuestas` (índice de la alternativa original) y `pos` (la pregunta que se ve). Las horas son milisegundos.
+- 40 preguntas distintas, mezclando las 200. El orden de las alternativas sale de `ordenAlternativas` al empezar y se guarda: no cambia aunque se recargue.
+- Sin ayudas hasta entregar: no se ve si acertó, ni explicación, ficha, tema o familia. La alternativa elegida se marca en amarillo, no en verde ni rojo.
+- Tiempo: lo que queda es `fin` menos la hora actual, recalculado cada segundo y al volver a la app. Sigue bien si se recarga o se bloquea el celular. A los 5 minutos o menos sale un aviso (`role="alert"`).
+- En 0 se entrega solo, en cualquier pantalla de la app: el simulacro vive en `App.tsx`. Si el tiempo terminó con la app cerrada, se entrega al abrirla.
+- Entregar pide confirmación y dice cuántas faltan. Una sin responder cuenta como error y no cambia el avance.
+- Abandonar pide confirmación y borra el intento sin que cuente.
+- Teclado: A, B, C y D eligen y Enter pasa a la siguiente. Si el foco está en un botón, Enter solo activa ese botón. En la 40, Enter no entrega. Con una confirmación abierta, las letras no cambian la respuesta y el foco va al texto de la confirmación.
+- Al entregar, cada respondida pasa por `anotar` con la hora del fin del intento (al entregar, o `fin` si se acabó el tiempo). Así cuenta en el día del examen, no en el día en que se abre la app.
+- Si una pregunta ya tiene una respuesta posterior a esa hora (`ultima` más reciente), solo suma el acierto o el fallo: no cambia `diasBien` ni pone una fecha anterior en `ultima` (`anotarEn` en `lib/avance.ts`).
+- Una sola anotación: antes de anotar se vuelve a leer lo guardado; si el intento ya no está en curso, no se hace nada. Primero se pasa al historial y después se anota: si algo falla en medio, no se anota, pero nunca dos veces. Con `navigator.locks` dos pestañas no entregan a la vez. `navigator.locks` solo existe en HTTPS y localhost: abierta por la red de la casa (`http://192.168…`) se entrega sin candado, con la misma lectura previa.
+- Inicio: una tarjeta arriba de los temas. Sin intento, las reglas en una línea y la nota del último; con uno en curso, el tiempo que queda y "Continuar el simulacro".
 
 ## Orden de las alternativas
 - El campo `fijo` marca 96 preguntas, pero incluye frases con "todas las" en medio (85, 87). La app no lo usa.

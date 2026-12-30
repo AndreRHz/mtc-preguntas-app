@@ -4,7 +4,7 @@
 Web instalable (PWA) para aprender las 200 preguntas del balotario A-I del MTC y aprobar el examen de conocimientos. Al fallar, enseña la familia completa, no solo la respuesta correcta.
 
 ## Siguiente paso
-Fase 4, Simulacro: 40 preguntas al azar en 40 minutos, sin ayudas, con 35 para aprobar. Las 200 preguntas ya tienen su familia en la app. Mientras tanto, Christian estudia con las 39 familias y dice si recuerda mejor.
+Fase 5, Cierre: uso sin internet e instalación (PWA) y exportar el avance. El simulacro ya está. Mientras tanto, Christian estudia con las 39 familias y los simulacros, y dice si recuerda mejor.
 
 ## Fases
 ### Fase 1. Contenido base (en curso)
@@ -43,10 +43,17 @@ Lista cuando: Christian confirma que así recuerda mejor. Si no, se cambia el m�
 - [x] Las 39 familias y las 200 preguntas, cada una en una sola familia (9 temas en `datos/fichas/` y 2 familias en `.ts`)
 
 ### Fase 4. Simulacro
-- [ ] 40 preguntas, 40 minutos, 35 para aprobar, sin ayudas
-- [ ] Modo real (al azar) y modo equilibrado (proporcional por tema)
-- [ ] Teclas A, B, C, D y Enter; aviso al salir de la página
-- [ ] Resultado por tema
+- [x] 40 preguntas al azar de las 200, 40 minutos, 35 para aprobar, sin ayudas
+- [x] Una pregunta a la vez, con cuadrícula del 1 al 40; se puede cambiar la respuesta hasta entregar
+- [x] Tiempo con la hora de fin guardada; aviso a los 5 minutos; se entrega solo en 0, también con la app cerrada
+- [x] Continuar al recargar; abandonar sin que cuente
+- [x] Teclas A, B, C, D y Enter
+- [x] Resultado por tema, falladas con su ficha e historial de intentos
+- [x] Al entregar se anota en el avance, una sola vez, con la regla de la primera respuesta del día
+
+Fuera de esta versión:
+- Modo equilibrado (preguntas proporcionales por tema). Solo hay un modo: al azar.
+- Aviso al salir de la página: no hace falta, el intento se guarda y se puede continuar.
 
 ### Fase 5. Cierre
 - [ ] "¿Estoy listo?" con la probabilidad de aprobar

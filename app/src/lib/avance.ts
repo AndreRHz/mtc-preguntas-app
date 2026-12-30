@@ -102,6 +102,17 @@ export function anotar(p: AvancePregunta | undefined, bien: boolean, ahora = new
   }
 }
 
+/**
+ * Anota una respuesta dada en `cuando` (por ejemplo, el fin de un simulacro).
+ * Si la pregunta ya tiene una respuesta posterior, solo suma el acierto o el
+ * fallo: no cambia `diasBien` ni pone en `ultima` una fecha anterior.
+ */
+export function anotarEn(p: AvancePregunta | undefined, bien: boolean, cuando: Date): AvancePregunta {
+  if (p?.ultima && new Date(p.ultima) > cuando)
+    return { ...p, aciertos: p.aciertos + (bien ? 1 : 0), fallos: p.fallos + (bien ? 0 : 1) }
+  return anotar(p, bien, cuando)
+}
+
 export function useAvance() {
   const [avance, setAvance] = useState(leerAvance)
   const memoria = useRef(avance)
@@ -150,5 +161,16 @@ export function useAvance() {
     [cambiar],
   )
 
-  return { avance, responder, terminarEjercicio, guardarRonda }
+  /** Anota varias respuestas a la vez, todas con la misma hora. */
+  const responderVarias = useCallback(
+    (respuestas: { n: number; bien: boolean }[], cuando: Date) =>
+      cambiar((a) => {
+        const preguntas = { ...a.preguntas }
+        for (const { n, bien } of respuestas) preguntas[n] = anotarEn(preguntas[n], bien, cuando)
+        return { ...a, preguntas }
+      }),
+    [cambiar],
+  )
+
+  return { avance, responder, responderVarias, terminarEjercicio, guardarRonda }
 }
