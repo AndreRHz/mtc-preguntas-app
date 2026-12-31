@@ -177,7 +177,7 @@
 - Estas señales son verde limón, no amarillas. Las escolares tienen forma de casa.
 
 ## Normas que cambiaron (referencia interna, no se muestra en la app)
-- D.S. 025-2021-MTC: 30 km/h en calles y jirones, 50 km/h en avenidas. El balotario marca 40 (pregunta 54) y 60 (pregunta 55), y el simulador oficial del MTC también (lo comprobó Christian el 28 de diciembre de 2026).
+- D.S. 025-2021-MTC: 30 km/h en calles y jirones, 50 km/h en avenidas. El balotario marca 40 (pregunta 54) y 60 (pregunta 55), y el simulador oficial del MTC también (lo comprobó el usuario el 28 de diciembre de 2026).
 - Fuente: https://www.gob.pe/26617-nuevos-limites-de-velocidad-en-zonas-urbanas-a-nivel-nacional
 - La app enseña solo los valores del examen: escolar 30, calles y jirones 40, avenidas 60, vías expresas 80, carretera 100.
 
@@ -187,6 +187,15 @@
 - Si fallas todas las que no sabes: con 180 dominadas apruebas 82% de las veces, con 185, 95%.
 
 ## Preguntas abiertas
-- ¿El examen presencial usa las mismas claves que el simulador en la 54 y la 55? Christian lo consulta en su centro de evaluación.
+- ¿El examen presencial usa las mismas claves que el simulador en la 54 y la 55? El usuario lo consulta en su centro de evaluación.
 - ¿Hay más respuestas desfasadas? Falta contrastar 194. Ya se revisaron los límites máximos (54 a 58 y 74), pero no el mínimo (59).
-- ¿Cuándo es el examen de Christian?
+- ¿Cuándo es el examen del usuario?
+
+## Publicación
+- GitHub Pages en https://andrerhz.github.io/mtc-preguntas-app/, con `.github/workflows/publicar.yml`: en cada push a `main`, `npm ci` y `npm run build` en `app/`, y publica `app/dist`.
+- Acciones oficiales, comprobadas el 31 de diciembre de 2026: `actions/checkout@v7`, `actions/setup-node@v7` (Node 26, como en el computador del usuario), `actions/upload-pages-artifact@v5` y `actions/deploy-pages@v5`. Sin `actions/configure-pages`: la app ya usa rutas relativas (`base: './'`) y no necesita leer la configuración de Pages.
+- Permisos mínimos: el flujo solo lee el repositorio (`contents: read`). Solo el trabajo que publica tiene `pages: write` e `id-token: write`. `checkout` sin guardar credenciales.
+- En GitHub hay que elegir una vez Settings > Pages > Source: "GitHub Actions".
+- `package-lock.json` ya trae los paquetes nativos de Linux (rolldown, lightningcss, tailwind, oxlint), así que `npm ci` funciona en el servidor de GitHub.
+- Vista previa al compartir (Open Graph) en `app/index.html`. La imagen es `app/public/compartir.png`, de 1200 x 630. La genera `scripts/7_imagen_compartir.py`, con el rombo de los iconos y la fuente de la app, sin logos del MTC. La dirección de la imagen es absoluta, porque las redes sociales no aceptan una relativa. No se guarda para el uso sin internet (`globIgnores`).
+- Pie de todas las pantallas: la fecha del balotario (enero de 2018), "Tu avance se guarda solo en este navegador" y "Reportar un error", que abre los Issues del repositorio en otra pestaña.

@@ -1,0 +1,54 @@
+# Publica la app en GitHub Pages con cada push a main.
+# Dirección: https://andrerhz.github.io/mtc-preguntas-app/
+# En GitHub hay que elegir una vez: Settings > Pages > Source: "GitHub Actions".
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # también se puede lanzar a mano desde la pestaña Actions
+
+# Permisos mínimos: por defecto, solo leer el repositorio.
+permissions:
+  contents: read
+
+# Una sola publicación a la vez; si llega otra, la que está en curso termina.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      # Sin actions/configure-pages: la app ya usa rutas relativas (base './' en vite.config.ts).
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: app/dist
+
+  publicar:
+    needs: compilar
+    runs-on: ubuntu-latest
+    # Solo este trabajo puede publicar: necesita escribir en Pages y el token OIDC.
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacion.outputs.page_url }}
+    steps:
+      - id: publicacion
+        uses: actions/deploy-pages@v5

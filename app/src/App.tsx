@@ -115,10 +115,24 @@ export default function App() {
         )}
       </main>
       <footer className={`${bloque} border-t pt-[18px] pb-8`}>
-        <p className="text-[15px] text-muted-foreground">
-          Las 200 preguntas del balotario A-I. Proyecto independiente: no es una página del MTC. Preguntas del balotario
-          publicado en gob.pe.
-        </p>
+        <div className="grid gap-2 text-[15px] text-muted-foreground" data-pie>
+          <p>
+            Las 200 preguntas del balotario A-I. Proyecto independiente: no es una página del MTC. Preguntas del balotario
+            publicado en gob.pe (versión de enero de 2018).
+          </p>
+          <p>Tu avance se guarda solo en este navegador.</p>
+          <p>
+            <a
+              href="https://github.com/AndreRHz/mtc-preguntas-app/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-foreground underline underline-offset-4"
+              data-reportar
+            >
+              Reportar un error
+            </a>
+          </p>
+        </div>
       </footer>
       <AvisoVersion />
     </>

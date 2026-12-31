@@ -4,13 +4,13 @@
 Web instalable (PWA) para aprender las 200 preguntas del balotario A-I del MTC y aprobar el examen de conocimientos. Al fallar, enseña la familia completa, no solo la respuesta correcta.
 
 ## Siguiente paso
-Fase 5, segunda parte: "¿Estoy listo?" con la probabilidad de aprobar, revisión de diseño y publicación (por ejemplo en usuario.github.io/mtc-preguntas-app/). La copia del avance, la instalación y el uso sin internet ya están. Mientras tanto, Christian estudia con las 39 familias y los simulacros, y dice si recuerda mejor.
+Fase 5, segunda parte: "¿Estoy listo?" con la probabilidad de aprobar y revisión de diseño. La publicación en GitHub Pages (https://andrerhz.github.io/mtc-preguntas-app/) está preparada: falta que el usuario elija "GitHub Actions" en Settings > Pages y haga push. La copia del avance, la instalación y el uso sin internet ya están. Mientras tanto, el usuario estudia con las 39 familias y los simulacros, y dice si recuerda mejor.
 
 ## Fases
 ### Fase 1. Contenido base (en curso)
 - [x] Extraer las 200 preguntas, alternativas y claves del PDF
 - [x] Proponer familias para las 200 preguntas
-- [x] Revisión de Christian: todo aprobado
+- [x] Revisión del usuario: todo aprobado
 - [x] Recortar las 67 imágenes
 - [ ] Contrastar las 200 respuestas con el reglamento vigente
 
@@ -19,9 +19,9 @@ Lista cuando: cada pregunta tiene familia aprobada, imagen si le toca y nota int
 ### Fase 2. Dos familias de prueba (en curso)
 - [x] Ficha, ejercicio y 9 preguntas de "Límites de velocidad"
 - [x] Ficha, ejercicio y 9 preguntas de "Ciclistas, peatones y escolares"
-- [ ] Christian estudia con ellas y opina
+- [ ] El usuario estudia con ellas y opina
 
-Lista cuando: Christian confirma que así recuerda mejor. Si no, se cambia el método antes de seguir.
+Lista cuando: el usuario confirma que así recuerda mejor. Si no, se cambia el método antes de seguir.
 
 ### Fase 3. Aprender
 - [x] App en React con las 2 familias de prueba: ficha, comparar y preguntas
@@ -66,7 +66,8 @@ Fuera de esta versión:
 - [x] Instalación (manifest e iconos propios) y uso sin internet tras la primera visita
 - [x] Aviso "Hay una versión nueva" con "Actualizar", sin recargar solo
 - [x] Funciona en una subcarpeta
-- [ ] Revisión de diseño, pruebas y publicación
+- [x] Publicación preparada: flujo de GitHub Pages, vista previa al compartir y pie con fecha del balotario y "Reportar un error"
+- [ ] Revisión de diseño, pruebas y publicación (el usuario activa Pages y hace push)
 
 ## Fuera de la primera versión
 Cuentas de usuario, servidor, otras categorías de licencia y tiendas de apps.

@@ -37,6 +37,8 @@ export default defineConfig({
       workbox: {
         // Todo lo compilado: código, las 200 preguntas, imágenes, dibujos y fuentes.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,woff,json,webmanifest}'],
+        // La imagen para compartir solo la leen las redes sociales: no hace falta sin conexión.
+        globIgnores: ['compartir.png'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
       },

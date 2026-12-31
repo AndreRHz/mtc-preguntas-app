@@ -218,15 +218,22 @@ with sync_playwright() as p:
         pag.click('#familias')
         pag.wait_for_selector('[data-tu-avance]')
         assert pag.url.startswith(URL)
-        print(nombre, 'OK subcarpeta: rutas, manifest, iconos (192, 512, maskable, iPhone) y alcance del service worker')
+        # Vista previa al compartir: dirección absoluta de la imagen, que existe y mide 1200 x 630
+        og = pag.evaluate("() => Object.fromEntries([...document.querySelectorAll('meta[property^=og]')].map(m => [m.getAttribute('property'), m.content]))")
+        assert og['og:image'] == 'https://andrerhz.github.io/mtc-preguntas-app/compartir.png', og
+        assert og['og:url'] == 'https://andrerhz.github.io/mtc-preguntas-app/' and og['og:title'] and og['og:description'], og
+        tam = pag.evaluate("async () => { const i = new Image(); i.src = 'compartir.png'; await i.decode(); return [i.naturalWidth, i.naturalHeight] }")
+        assert tam == [1200, 630], tam
+        print(nombre, 'OK subcarpeta: rutas, manifest, iconos (192, 512, maskable, iPhone) alcance del service worker y vista previa al compartir')
 
         # ---------- 2. Todo sin conexión ----------
         ctx.set_offline(True)
         pag.reload()
         pag.wait_for_selector('[data-tu-avance]')
         # Todo lo compilado, menos el propio service worker (el navegador lo guarda aparte)
+        # y la imagen para compartir, que solo leen las redes sociales (globIgnores en vite.config.ts)
         archivos = sorted(str(f.relative_to(DIST)).replace('\\', '/') for f in DIST.rglob('*')
-                          if f.is_file() and not re.fullmatch(r'sw\.js|workbox-[\w-]+\.js', f.name))
+                          if f.is_file() and not re.fullmatch(r'sw\.js|workbox-[\w-]+\.js|compartir\.png', f.name))
         fallan = pag.evaluate('async l => { const m = []; for (const f of l) { try { const r = await fetch(f); if (!r.ok) m.push(f) } catch { m.push(f) } } return m }', archivos)
         assert not fallan, ('sin conexión no cargan', fallan)
         assert len([a for a in archivos if a.startswith('img/')]) == 67

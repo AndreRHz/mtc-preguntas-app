@@ -35,6 +35,7 @@ React, TypeScript, Vite, Tailwind y shadcn/ui, en `app/`.
 - Las alternativas cortadas en el PDF se completan en `COMPLETAR` de `scripts/2_asignar_familias.py`.
 - La copia del avance está en `app/src/lib/copia.ts`. Lo de antes de restaurar queda en `balotario-a1-deshacer`. Si cambias el formato del avance o del simulacro, la copia debe seguir leyendo las versiones anteriores.
 - Uso sin internet e instalación: vite-plugin-pwa en `vite.config.ts`. Nunca recargues solo: el aviso "Hay una versión nueva" espera a "Actualizar". Los iconos los genera `scripts/6_iconos.py`.
+- Publicación: GitHub Pages con `.github/workflows/publicar.yml` (cada push a main). La imagen al compartir la genera `scripts/7_imagen_compartir.py`.
 - Si cambias el formato del avance, sube `version` en `app/src/lib/avance.ts` y convierte lo guardado sin perder datos.
 
 ## Git

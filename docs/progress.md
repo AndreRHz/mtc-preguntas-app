@@ -12,11 +12,11 @@ Comprobado
 
 Sin comprobar
 - Respuestas contra el reglamento vigente, salvo la 54 y la 55.
-- Clasificación en familias: es propuesta, falta la revisión de Christian.
+- Clasificación en familias: es propuesta, falta la revisión del usuario.
 
 ## 28 de diciembre de 2026, segunda parte
 Hecho
-- Christian aprobó las 39 familias sin cambios.
+- El usuario aprobó las 39 familias sin cambios.
 - Recortadas las 67 imágenes, cada una asociada a su pregunta.
 - Creada la página de prueba con 2 familias y 18 preguntas.
 
@@ -26,7 +26,7 @@ Comprobado
 - Límites máximos de velocidad vigentes, contrastados con notas de prensa. El mínimo (la mitad del máximo) sale solo del balotario.
 
 Sin comprobar
-- Uso en el celular real de Christian.
+- Uso en el celular real del usuario.
 - Si el método ayuda a recordar.
 
 ## 28 de diciembre de 2026, tercera parte
@@ -57,7 +57,7 @@ Comprobado
 - Capturas revisadas a ojo: el diseño coincide con el prototipo.
 
 Sin comprobar
-- Uso en el celular real de Christian.
+- Uso en el celular real del usuario.
 - Si el método ayuda a recordar.
 
 ## 28 de diciembre de 2026, quinta parte
@@ -75,7 +75,7 @@ Comprobado
 - Las dos pruebas pasan en desarrollo y en la versión compilada, en celular y PC.
 
 Sin comprobar
-- Uso en el celular real de Christian, durante varios días.
+- Uso en el celular real del usuario, durante varios días.
 
 ## 28 de diciembre de 2026, sexta parte
 Hecho
@@ -108,7 +108,7 @@ Comprobado
 - Las pruebas anteriores (`probar_app.py` y `probar_dias.py`) pasan. El formato del avance no cambió.
 
 Sin comprobar
-- Uso en el celular real de Christian.
+- Uso en el celular real del usuario.
 
 ## 29 de diciembre de 2026
 Hecho
@@ -310,3 +310,17 @@ Comprobado
   - si se acaba el tiempo con una elegida sin "Siguiente", cuenta;
   - los textos nuevos de las confirmaciones.
 - También pasan `probar_pwa.py` y `probar_inicio.py`.
+
+## 31 de diciembre de 2026, publicación preparada
+Hecho
+- Flujo `.github/workflows/publicar.yml` para GitHub Pages, con acciones oficiales en su versión actual y permisos mínimos.
+- Vista previa al compartir: título, descripción e imagen propia de 1200 x 630 (`scripts/7_imagen_compartir.py`).
+- Pie: fecha del balotario, "Tu avance se guarda solo en este navegador" y "Reportar un error" (Issues).
+- Docs sin el nombre del usuario. El historial de Git no se reescribió.
+- README con el enlace de la app y al día: qué tiene, publicación, scripts del 1 al 7, pruebas y entorno virtual.
+
+Comprobado
+- `probar_pwa.py` y `probar_inicio.py` pasan en la versión compilada. Las etiquetas Open Graph están en el `index.html` compilado, y la imagen está en `dist/` pero no en la precarga.
+
+Pendiente del usuario
+- En GitHub: Settings > Pages > Source: "GitHub Actions". Después, push a `main`.
