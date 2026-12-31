@@ -324,3 +324,15 @@ Comprobado
 
 Pendiente del usuario
 - En GitHub: Settings > Pages > Source: "GitHub Actions". Después, push a `main`.
+
+## 31 de diciembre de 2026, para Google
+Hecho
+- Título y descripción de la página pensados para buscar en Google, sin cambiar el nombre de la app.
+- Frase visible arriba del inicio: qué es la app.
+- `sitemap.xml` con la dirección de la app y la etiqueta de verificación de Google.
+
+Comprobado
+- `probar_pwa.py` comprueba el título, la descripción (155 caracteres como máximo, con las palabras pedidas y sin "oficial"), el sitemap, la frase del inicio y que el nombre de la app instalada no cambió. Pasa junto con `probar_inicio.py`.
+
+Pendiente del usuario
+- Tras publicar: en Search Console, verificar la propiedad y enviar `sitemap.xml`.

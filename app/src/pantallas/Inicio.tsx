@@ -80,6 +80,9 @@ export function Inicio({ avance, abrir, desde, simulacro, ahora }: Props) {
 
   return (
     <>
+      <p className="mb-2 text-[15px] font-semibold text-muted-foreground" data-que-es>
+        Simulacro y práctica gratis del examen de conocimientos para el brevete A1 (A-I) en Perú.
+      </p>
       <h1>Aprende la regla completa, no solo la respuesta</h1>
       <p className="mt-2 text-muted-foreground" data-regla>
         Aprendida: la aciertas a la primera. Dominada: la aciertas a la primera también otro día.

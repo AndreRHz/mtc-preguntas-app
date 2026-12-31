@@ -65,8 +65,9 @@ def publicar():
 def version_nueva():
     """Simula una versión nueva: cambia el título de index.html y su revisión en sw.js."""
     html = SERVIDO / SUB / 'index.html'
-    html.write_text(html.read_text(encoding='utf-8').replace('<title>Practica tu balotario A-I</title>',
-                                                             '<title>Practica tu balotario A-I (nueva)</title>'), encoding='utf-8')
+    texto, cambios = re.subn(r'<title>(.*?)</title>', r'<title>\1 (nueva)</title>', html.read_text(encoding='utf-8'))
+    assert cambios == 1, 'no encontré el título en index.html'
+    html.write_text(texto, encoding='utf-8')
     sw = SERVIDO / SUB / 'sw.js'
     texto, cambios = re.subn(r'(url:\s*"index\.html",\s*revision:\s*")[^"]+(")', r'\g<1>nueva-123\2',
                              sw.read_text(encoding='utf-8'))
@@ -224,16 +225,28 @@ with sync_playwright() as p:
         assert og['og:url'] == 'https://andrerhz.github.io/mtc-preguntas-app/' and og['og:title'] and og['og:description'], og
         tam = pag.evaluate("async () => { const i = new Image(); i.src = 'compartir.png'; await i.decode(); return [i.naturalWidth, i.naturalHeight] }")
         assert tam == [1200, 630], tam
-        print(nombre, 'OK subcarpeta: rutas, manifest, iconos (192, 512, maskable, iPhone) alcance del service worker y vista previa al compartir')
+        # Para Google: título, descripción de hasta 155 caracteres, sitemap y la frase del inicio.
+        # El nombre de la app instalada no cambia (se comprueba en el manifest, arriba).
+        assert pag.title() == 'Simulacro de examen de manejo A1 Perú: 200 preguntas del balotario', pag.title()
+        desc = pag.get_attribute('meta[name=description]', 'content')
+        assert len(desc) <= 155 and all(t in desc for t in ('examen de conocimientos', 'brevete A-I', 'gratis')), desc
+        assert 'oficial' not in desc.lower()
+        assert pag.get_attribute('meta[name=google-site-verification]', 'content') == '3yPMjIeM5Eeku8-jitKW2O2_URjNOLPmRMmRPs0k5JQ'
+        mapa = pag.evaluate("fetch('sitemap.xml').then(r => r.text())")
+        assert re.findall(r'<loc>(.*?)</loc>', mapa) == ['https://andrerhz.github.io/mtc-preguntas-app/'], mapa
+        pag.goto(URL)
+        assert pag.inner_text('[data-que-es]') == 'Simulacro y práctica gratis del examen de conocimientos para el brevete A1 (A-I) en Perú.'
+        assert pag.locator('[data-que-es]').is_visible()
+        print(nombre, 'OK subcarpeta: rutas, manifest, iconos (192, 512, maskable, iPhone) alcance del service worker, vista previa al compartir, título, descripción, sitemap y verificación de Google')
 
         # ---------- 2. Todo sin conexión ----------
         ctx.set_offline(True)
         pag.reload()
         pag.wait_for_selector('[data-tu-avance]')
         # Todo lo compilado, menos el propio service worker (el navegador lo guarda aparte)
-        # y la imagen para compartir, que solo leen las redes sociales (globIgnores en vite.config.ts)
+        # y lo que solo leen las redes sociales y Google: la imagen para compartir (globIgnores) y sitemap.xml
         archivos = sorted(str(f.relative_to(DIST)).replace('\\', '/') for f in DIST.rglob('*')
-                          if f.is_file() and not re.fullmatch(r'sw\.js|workbox-[\w-]+\.js|compartir\.png', f.name))
+                          if f.is_file() and not re.fullmatch(r'sw\.js|workbox-[\w-]+\.js|compartir\.png|sitemap\.xml', f.name))
         fallan = pag.evaluate('async l => { const m = []; for (const f of l) { try { const r = await fetch(f); if (!r.ok) m.push(f) } catch { m.push(f) } } return m }', archivos)
         assert not fallan, ('sin conexión no cargan', fallan)
         assert len([a for a in archivos if a.startswith('img/')]) == 67
