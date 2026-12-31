@@ -20,7 +20,6 @@ import {
   PARA_APROBAR,
   porTema,
   reloj,
-  respondidas,
   type Simulacro as Datos,
   usado,
 } from '@/lib/simulacro'
@@ -134,8 +133,9 @@ function Examen({ i, ahora, guardando, cambiarIntento, entregar, abandonar }: Pr
   const orden = i.orden[n]
   const elegida = i.respuestas[n]
   const restante = i.fin - ahora
-  const hechas = respondidas(i)
-  const faltan = CANTIDAD - hechas
+  // El avance que se ve cuenta las que ya pasaste con "Siguiente", no la elegida en la actual
+  // (esa se guarda al instante y cuenta igual si recargas o se acaba el tiempo).
+  const hechas = i.pos
 
   const elegir = (alt: number) => cambiarIntento((x) => ({ ...x, respuestas: { ...x.respuestas, [n]: alt } }))
   const ultima = i.pos >= CANTIDAD - 1
@@ -244,15 +244,13 @@ function Examen({ i, ahora, guardando, cambiarIntento, entregar, abandonar }: Pr
       {confirmar === 'entregar' ? (
         <div className="grid gap-3 rounded-xl bg-card p-4" data-confirmar="entregar">
           <p ref={confirmarRef} tabIndex={-1} className="font-semibold outline-0">
-            {faltan
-              ? `Te ${faltan > 1 ? `faltan ${faltan}` : 'falta 1'} sin responder: ${faltan > 1 ? 'cuentan' : 'cuenta'} como error. ¿Entregas el simulacro?`
-              : `Respondiste las ${CANTIDAD}. ¿Entregas el simulacro?`}
+            ¿Seguro que quieres entregar? Después no podrás cambiar tus respuestas.
           </p>
           <Button variant="default" data-si onClick={() => void entregar(i.id, 'entregado')}>
-            Entregar
+            Sí, entregar
           </Button>
           <Button data-no onClick={() => setConfirmar(null)}>
-            Seguir respondiendo
+            No, volver a la pregunta {CANTIDAD}
           </Button>
         </div>
       ) : confirmar === 'abandonar' ? (
@@ -264,7 +262,7 @@ function Examen({ i, ahora, guardando, cambiarIntento, entregar, abandonar }: Pr
             Abandonar el simulacro
           </Button>
           <Button variant="default" data-no onClick={() => setConfirmar(null)}>
-            Seguir respondiendo
+            No, seguir con el simulacro
           </Button>
         </div>
       ) : (
@@ -281,12 +279,12 @@ function Examen({ i, ahora, guardando, cambiarIntento, entregar, abandonar }: Pr
         <h3 id="avance-simulacro" className="text-[17px]">
           Tu avance en el simulacro
         </h3>
-        <p className="text-[15px] text-muted-foreground">
+        <p className="text-[15px] text-muted-foreground" data-respondidas>
           {hechas} de {CANTIDAD} respondidas
         </p>
         <ol className="grid grid-cols-10 gap-1" aria-hidden>
           {i.preguntas.map((m, k) => {
-            const hecha = i.respuestas[m] !== undefined
+            const hecha = k < i.pos
             return (
               <li
                 key={m}

@@ -13,7 +13,7 @@ import type { Familia } from '@/familias/tipos'
 import type { Avance } from '@/lib/avance'
 import { cn } from 'cn'
 import { irSimulacro } from '@/lib/ruta'
-import { aprobado, CANTIDAD, MINUTOS, nota, PARA_APROBAR, reloj, respondidas, type Simulacro } from '@/lib/simulacro'
+import { aprobado, CANTIDAD, MINUTOS, nota, PARA_APROBAR, reloj, type Simulacro } from '@/lib/simulacro'
 import { contar, empezada, principal, resto, restoConAviso, simbolo, type Cuenta, type Simbolo } from '@/lib/cuenta'
 
 /** Familias agrupadas por tema, en el orden de FAMILIAS. */
@@ -152,7 +152,7 @@ function TarjetaSimulacro({ s, ahora }: { s: Simulacro; ahora: number }) {
         <>
           <p data-estado-simulacro>
             <Separados
-              partes={[`En curso: quedan ${reloj(s.intento.fin - ahora)}`, `${respondidas(s.intento)} de ${CANTIDAD} respondidas`]}
+              partes={[`En curso: quedan ${reloj(s.intento.fin - ahora)}`, `${s.intento.pos} de ${CANTIDAD} respondidas`]}
             />
           </p>
           <Button variant="default" data-ir-simulacro onClick={() => irSimulacro()}>

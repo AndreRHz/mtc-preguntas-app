@@ -63,7 +63,8 @@
 - Tiempo: lo que queda es `fin` menos la hora actual, recalculado cada segundo y al volver a la app. Sigue bien si se recarga o se bloquea el celular. A los 5 minutos o menos sale un aviso (`role="alert"`).
 - En 0 se entrega solo, en cualquier pantalla de la app: el simulacro vive en `App.tsx`. Si el tiempo terminó con la app cerrada, se entrega al abrirla.
 - Como el examen real: una a la vez, sin volver atrás ni pasar sin responder. No hay "Anterior" y la cuadrícula ("Tu avance en el simulacro", separada por una línea) solo informa: no son botones. "Siguiente" está desactivado hasta elegir. La respuesta se puede cambiar hasta pulsar "Siguiente".
-- "Entregar" aparece solo en la 40, ya respondida, y pide confirmación. Si se acaba el tiempo, las que faltan cuentan como error y no cambian el avance.
+- "Entregar" aparece solo en la 40, ya respondida, y pide confirmación: "¿Seguro que quieres entregar? Después no podrás cambiar tus respuestas.", con "Sí, entregar" y "No, volver a la pregunta 40". Abandonar: "No, seguir con el simulacro".
+- El avance que se ve (barra, "N de 40 respondidas", celdas marcadas y la tarjeta del inicio) cuenta las preguntas ya pasadas con "Siguiente" (`pos`): en la 1 está en 0 y en la 40 muestra 39 hasta entregar. La respuesta elegida se guarda al instante: si se recarga o se acaba el tiempo, cuenta igual. Si se acaba el tiempo, las que faltan cuentan como error y no cambian el avance.
 - Al recargar sigue en `pos`. Un intento de la versión anterior con preguntas saltadas antes de `pos` sigue en la primera sin responder (`sinSaltos`, al leer; no cambia el formato).
 - Resultado, en este orden: nota (y modo), por tema, para repasar, "Tus intentos", "Hacer otro simulacro" (lleva a las reglas, para elegir el modo) y "Ver las familias".
 - Abandonar pide confirmación y borra el intento sin que cuente.

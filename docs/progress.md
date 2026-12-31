@@ -297,3 +297,16 @@ Comprobado
 - `probar_pwa.py`: un modo inválido en la copia se rechaza; "equilibrado" y las copias de antes del modo se aceptan.
 - También pasan, una vez, en la versión compilada: `validar_fichas.py`, `probar_app.py`, `probar_fichas.py`, `probar_dias.py`, `probar_inicio.py` y `probar_comparar.py`.
 - Para regenerar los datos se instaló `pdfplumber` 0.11.10, la última que funciona con Pillow 12.3.0 (la 0.11.11 pedía Pillow 13 y chocaba con streamlit).
+
+## 31 de diciembre de 2026, segunda parte
+Hecho
+- Simulacro, confirmación al entregar: "¿Seguro que quieres entregar? Después no podrás cambiar tus respuestas.", con "Sí, entregar" y "No, volver a la pregunta 40". Ya no menciona las que faltan. Al abandonar: "No, seguir con el simulacro".
+- La barra, "N de 40 respondidas" y las celdas avanzan al pulsar "Siguiente", no al elegir. La tarjeta del inicio cuenta igual. La respuesta elegida se sigue guardando al instante.
+
+Comprobado
+- `probar_simulacro.py`, en 390 px y PC:
+  - el avance empieza en 0 en la 1, no cambia al elegir y muestra 39 en la 40 hasta entregar;
+  - al recargar con una elegida sin "Siguiente", sigue elegida;
+  - si se acaba el tiempo con una elegida sin "Siguiente", cuenta;
+  - los textos nuevos de las confirmaciones.
+- También pasan `probar_pwa.py` y `probar_inicio.py`.

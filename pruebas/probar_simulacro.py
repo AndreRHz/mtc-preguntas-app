@@ -112,12 +112,16 @@ def jugar(pag, bien, mal):
     return hechas
 
 
-def entregar(pag, faltan=0):
+CONFIRMAR_ENTREGA = '¿Seguro que quieres entregar? Después no podrás cambiar tus respuestas.'
+
+
+def entregar(pag):
     pag.click('[data-entregar]')
-    texto = pag.inner_text('[data-confirmar="entregar"]')
-    esperado = ('Respondiste las 40' if not faltan else
-                'Te falta 1 sin responder' if faltan == 1 else f'Te faltan {faltan} sin responder')
-    assert esperado in texto, texto
+    c = '[data-confirmar="entregar"]'
+    assert pag.inner_text(f'{c} p') == CONFIRMAR_ENTREGA, pag.inner_text(f'{c} p')
+    assert 'sin responder' not in pag.inner_text(c), 'en la 40 ya no puede faltar ninguna'
+    assert pag.inner_text(f'{c} [data-si]') == 'Sí, entregar'
+    assert pag.inner_text(f'{c} [data-no]') == 'No, volver a la pregunta 40'
     pag.click('[data-confirmar="entregar"] [data-si]')
     pag.wait_for_selector('[data-veredicto]')
 
@@ -137,6 +141,18 @@ def sin_ayudas(pag):
         assert not pag.locator(sel).count(), sel
     for palabra in ('Correcto', 'No es esa', 'Ver la ficha'):
         assert palabra not in main, palabra
+
+
+def avance_visto(pag):
+    """Lo que muestra el avance: barra, texto "N de 40 respondidas" y celdas marcadas."""
+    # La barra: el indicador se corre translateX(-(100 - valor)%)
+    estilo = pag.get_attribute('main [data-slot=progress-indicator]', 'style')
+    barra = 100 - float(re.search(r'translateX\(-([\d.]+)%\)', estilo).group(1))
+    texto = int(re.match(r'(\d+) de 40 respondidas', pag.inner_text('[data-respondidas]')).group(1))
+    celdas = pag.locator('[data-celda][data-respondida]').evaluate_all('e => e.map(c => +c.dataset.celda)')
+    assert celdas == list(range(1, texto + 1)), ('las marcadas son las ya pasadas', celdas, texto)
+    assert round(barra * 40 / 100) == texto, (barra, texto)
+    return texto
 
 
 def quieto(pag, k, que):
@@ -215,14 +231,19 @@ with sync_playwright() as p:
         assert not pag.locator('[data-anterior]').count() and 'Anterior' not in pag.inner_text('main')
         assert not pag.locator('[data-avance] button, [data-avance] a, [data-celda] button').count()
         assert pag.inner_text('[data-avance] h3') == 'Tu avance en el simulacro'
+        assert avance_visto(pag) == 0, 'en la 1 empieza en 0'
         responder(pag, False)  # elegir una mala tampoco muestra nada
         sin_ayudas(pag)
+        assert avance_visto(pag) == 0, 'elegir no avanza la barra; se guarda igual'
+        assert len(intento(pag)['respuestas']) == 1
         pag.screenshot(path=f'{CAPTURAS}/{nombre}-1-pregunta.png', full_page=True)
 
         # Recarga: misma pregunta, mismas respuestas y mismo orden
-        for _ in range(6):
+        for k in range(6):
             siguiente(pag)
+            assert avance_visto(pag) == k + 1, 'avanza al pulsar "Siguiente"'
             responder(pag, True)
+            assert avance_visto(pag) == k + 1
         orden = pag.locator('[data-alt]').evaluate_all('e => e.map(b => +b.dataset.alt)')
         antes = intento(pag)
         pag.reload()
@@ -231,12 +252,13 @@ with sync_playwright() as p:
         assert pag.locator('[data-alt]').evaluate_all('e => e.map(b => +b.dataset.alt)') == orden
         assert intento(pag) == antes
         assert pag.locator('[data-alt][aria-pressed=true]').count() == 1
-        assert pag.locator('[data-celda][data-respondida]').count() == 7
+        assert avance_visto(pag) == 6, 'la 7, elegida sin pulsar "Siguiente": sigue elegida, sin contar en el avance'
+        assert str(actual(pag)) in intento(pag)['respuestas']
         # Salir y volver desde el inicio
         pag.click('#familias')
         pag.wait_for_selector('[data-simulacro-inicio]')
         assert 'En curso' in pag.inner_text('[data-estado-simulacro]')
-        assert '7 de 40 respondidas' in pag.inner_text('[data-estado-simulacro]')
+        assert '6 de 40 respondidas' in pag.inner_text('[data-estado-simulacro]')
         pag.click('[data-ir-simulacro]')
         pag.wait_for_selector('[data-numero]:text-is("Pregunta 7 de 40")')
         assert total_anotado(pag) == 0, 'durante el intento no se anota nada'
@@ -303,8 +325,10 @@ with sync_playwright() as p:
         quieto(pag, 40, 'Enter en la 40 sin responder')
         assert not pag.locator('[data-confirmar]').count()
         # En la 40, con el foco en la elegida, Enter tampoco entrega
+        assert avance_visto(pag) == 39
         pag.locator('[data-alt]').first.click()
         pag.wait_for_selector('[data-entregar]')
+        assert avance_visto(pag) == 39, 'en la 40 muestra 39 hasta entregar'
         pag.keyboard.press('Enter')
         pag.wait_for_timeout(300)
         assert intento(pag) and not pag.locator('[data-confirmar]').count()
@@ -318,12 +342,15 @@ with sync_playwright() as p:
         pag.wait_for_timeout(300)
         assert intento(pag)['respuestas'][str(n)] == elegida
         assert intento(pag) and pag.locator('[data-confirmar="entregar"]').count()
-        pag.click('[data-confirmar="entregar"] [data-no]')
+        assert pag.inner_text('[data-confirmar="entregar"] p') == CONFIRMAR_ENTREGA
+        pag.click('[data-confirmar="entregar"] [data-no]')  # "No, volver a la pregunta 40"
+        assert numero(pag) == 40 and not pag.locator('[data-confirmar]').count() and intento(pag)
         print(nombre, 'OK como el examen: sin responder no avanza, no se vuelve atrás (botones, cuadrícula y teclado), '
               'Entregar solo en la 40 respondida; Enter, Enter mantenido y confirmación')
 
         # ---------- 3. Abandonar ----------
         pag.click('[data-abandonar]')
+        assert pag.inner_text('[data-confirmar="abandonar"] [data-no]') == 'No, seguir con el simulacro'
         pag.click('[data-confirmar="abandonar"] [data-no]')
         assert intento(pag)
         pag.click('[data-abandonar]')
@@ -457,7 +484,8 @@ with sync_playwright() as p:
         empezar(pag)
         a = responder(pag, True)
         siguiente(pag)
-        b = responder(pag, False)
+        b = responder(pag, False)  # elegida, sin pulsar "Siguiente"
+        assert avance_visto(pag) == 1
         assert not pag.locator('[data-aviso]').count()
         pag.clock.fast_forward('35:01')
         pag.wait_for_selector('[data-aviso]')
@@ -479,7 +507,8 @@ with sync_playwright() as p:
         assert pag.inner_text('[data-nota]').startswith('1 de 40')
         assert pag.locator('[data-repaso]').count() == 39
         assert pag.locator('[data-repaso] [data-tuya]:has-text("Sin responder")').count() == 38, 'las que faltan cuentan como error'
-        print(nombre, 'OK aviso a los 5 minutos y entrega en 0 estando en otra pantalla; las que faltan, error')
+        assert 'Tu respuesta:' in pag.inner_text(f'[data-repaso="{b}"] [data-tuya]'), 'la elegida sin "Siguiente" cuenta'
+        print(nombre, 'OK aviso a los 5 minutos y entrega en 0 estando en otra pantalla; la elegida sin "Siguiente" cuenta; las que faltan, error')
         ctx.close()
 
         # ---------- 7. Tiempo agotado con la app cerrada ----------
@@ -604,9 +633,10 @@ with sync_playwright() as p:
         for k in range(1, 4):
             n = actual(pag)
             pag.click(f'[data-alt="{CLAVE[n]}"]')
-            pag.wait_for_selector(f'[data-celda="{k}"][data-respondida]')
+            pag.wait_for_selector('[data-alt][aria-pressed=true]')
             pag.click('[data-siguiente]')
             pag.wait_for_selector(f'[data-numero]:text-is("Pregunta {k + 1} de 40")')
+            pag.wait_for_selector(f'[data-celda="{k}"][data-respondida]')
         assert pag.locator('[data-celda][data-respondida]').count() == 3, 'las respuestas siguen en memoria'
         pag.click('#familias')  # salir y volver dentro de la app
         pag.wait_for_selector('[data-simulacro-inicio]')
@@ -616,7 +646,7 @@ with sync_playwright() as p:
         pag.wait_for_selector('[data-sin-guardar]')
         for k in range(4, 41):
             pag.click(f'[data-alt="{1 if CLAVE[actual(pag)] == 0 else 0}"]')  # mal
-            pag.wait_for_selector(f'[data-celda="{k}"][data-respondida]')
+            pag.wait_for_selector('[data-alt][aria-pressed=true]')
             if k < 40:
                 pag.click('[data-siguiente]')
                 pag.wait_for_selector(f'[data-numero]:text-is("Pregunta {k + 1} de 40")')
@@ -655,7 +685,7 @@ with sync_playwright() as p:
         pag.evaluate('fallar(false)')
         pag.reload()  # estaba en #/simulacro/resultado: vuelve a mostrar el intento
         pag.wait_for_selector('[data-numero]:text-is("Pregunta 40 de 40")')
-        assert pag.locator('[data-celda][data-respondida]').count() == 40
+        assert avance_visto(pag) == 39
         pag.goto(URL)
         pag.wait_for_selector('[data-simulacro-inicio]')
         assert 'En curso' in pag.inner_text('[data-estado-simulacro]')
