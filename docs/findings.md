@@ -53,14 +53,21 @@
 
 ## Simulacro
 - Clave propia `balotario-a1-simulacro`, con `version: 1`: el intento en curso (`intento`) y los entregados (`historial`, del más reciente al más antiguo). El avance (`balotario-a1-avance`) no cambia de formato.
-- Intento: `id`, `inicio`, `fin` (inicio + 40 minutos), las 40 `preguntas`, el `orden` de las alternativas de cada una, las `respuestas` (índice de la alternativa original) y `pos` (la pregunta que se ve). Las horas son milisegundos.
-- 40 preguntas distintas, mezclando las 200. El orden de las alternativas sale de `ordenAlternativas` al empezar y se guarda: no cambia aunque se recargue.
+- Intento: `id`, `modo`, `inicio`, `fin` (inicio + 40 minutos), las 40 `preguntas`, el `orden` de las alternativas de cada una, las `respuestas` (índice de la alternativa original) y `pos` (la pregunta que se ve). Las horas son milisegundos. Lo entregado también guarda `modo`.
+- Dos modos, a elegir en las reglas, cada uno con una frase:
+  - "Al azar": 40 distintas, mezclando las 200.
+  - "Equilibrado" (`sortearEquilibrado`): mezcla los temas, las familias dentro de cada tema y las preguntas dentro de cada familia, y las pone en una sola lista. Elige un inicio al azar de 0 a 4 y toma una de cada 5; después mezcla las 40, para que no salgan agrupadas. Como cada tema y cada familia quedan juntos en la lista, de cada uno salen su tamaño ÷ 5, redondeado hacia arriba o hacia abajo.
+  - `modo` es un campo nuevo sin subir `version`: lo guardado antes, y las copias antiguas, no lo traen y cuentan como "Al azar". La copia acepta `azar` o `equilibrado`, y rechaza otro valor como dañado.
+  - Las reglas dejan marcado el modo del último intento. El modo se ve en el resultado y en "Tus intentos". El orden de las alternativas sale de `ordenAlternativas` al empezar y se guarda: no cambia aunque se recargue.
 - Sin ayudas hasta entregar: no se ve si acertó, ni explicación, ficha, tema o familia. La alternativa elegida se marca en amarillo, no en verde ni rojo.
 - Tiempo: lo que queda es `fin` menos la hora actual, recalculado cada segundo y al volver a la app. Sigue bien si se recarga o se bloquea el celular. A los 5 minutos o menos sale un aviso (`role="alert"`).
 - En 0 se entrega solo, en cualquier pantalla de la app: el simulacro vive en `App.tsx`. Si el tiempo terminó con la app cerrada, se entrega al abrirla.
-- Entregar pide confirmación y dice cuántas faltan. Una sin responder cuenta como error y no cambia el avance.
+- Como el examen real: una a la vez, sin volver atrás ni pasar sin responder. No hay "Anterior" y la cuadrícula ("Tu avance en el simulacro", separada por una línea) solo informa: no son botones. "Siguiente" está desactivado hasta elegir. La respuesta se puede cambiar hasta pulsar "Siguiente".
+- "Entregar" aparece solo en la 40, ya respondida, y pide confirmación. Si se acaba el tiempo, las que faltan cuentan como error y no cambian el avance.
+- Al recargar sigue en `pos`. Un intento de la versión anterior con preguntas saltadas antes de `pos` sigue en la primera sin responder (`sinSaltos`, al leer; no cambia el formato).
+- Resultado, en este orden: nota (y modo), por tema, para repasar, "Tus intentos", "Hacer otro simulacro" (lleva a las reglas, para elegir el modo) y "Ver las familias".
 - Abandonar pide confirmación y borra el intento sin que cuente.
-- Teclado: A, B, C y D eligen y Enter pasa a la siguiente. Si el foco está en la alternativa ya elegida, Enter también pasa a la siguiente. En los demás botones (otra alternativa, la cuadrícula, Anterior…), Enter solo activa ese botón. Al cambiar de pregunta el foco sale de las alternativas, para que otro Enter no elija una sin querer. En la 40, Enter no entrega. Con una confirmación abierta, las letras no cambian la respuesta y el foco va al texto de la confirmación.
+- Teclado: A, B, C y D eligen y Enter pasa a la siguiente, solo si ya hay respuesta. Enter mantenido pasa una sola. Si el foco está en la alternativa ya elegida, Enter también pasa a la siguiente. En los demás botones (otra alternativa…), Enter solo activa ese botón. Ninguna tecla vuelve atrás. Al cambiar de pregunta el foco sale de las alternativas, para que otro Enter no elija una sin querer. En la 40, Enter no entrega. Con una confirmación abierta, las letras no cambian la respuesta y el foco va al texto de la confirmación.
 - Al entregar, cada respondida pasa por `anotar` con la hora del fin del intento (al entregar, o `fin` si se acabó el tiempo). Así cuenta en el día del examen, no en el día en que se abre la app.
 - Si una pregunta ya tiene una respuesta posterior a esa hora (`ultima` más reciente), solo suma el acierto o el fallo: no cambia `diasBien` ni pone una fecha anterior en `ultima` (`anotarEn` en `lib/avance.ts`).
 - Una sola anotación: antes de anotar se vuelve a leer lo guardado; si el intento ya no está en curso, no se hace nada. Primero se pasa al historial y después se anota: si algo falla en medio, no se anota, pero nunca dos veces. Con `navigator.locks` dos pestañas no entregan a la vez. `navigator.locks` solo existe en HTTPS y localhost: abierta por la red de la casa (`http://192.168…`) se entrega sin candado, con la misma lectura previa.
@@ -113,7 +120,7 @@
 - El PDF es de enero de 2018 y es el que publica gob.pe.
 - Las 200 preguntas tienen el mismo "tema" en el PDF. Los 9 temas y 39 familias son propuesta nuestra.
 - 67 preguntas tienen imagen. La 140 y la 141 tienen el mismo enunciado y se distinguen solo por la imagen.
-- La 87 (alternativa c) y la 153 (alternativa b) están cortadas en el PDF.
+- La 87 (alternativa c) y la 153 (alternativa b) están cortadas en el PDF. Se completaron con otras fuentes, no con el PDF, en `COMPLETAR` de `scripts/2_asignar_familias.py` (así no se pierden al regenerar `preguntas.json`): 153 b) "…siempre y cuando sea por un breve período de tiempo." y 87 c) "…a una velocidad no mayor a 20 km/h.". En la 87 una fuente dice 30 km/h; no cambia la clave (d). El script comprueba que el texto completo empiece con lo que trae el PDF.
 - El simulador menciona primeros auxilios, pero no hay preguntas de eso.
 - En 96 preguntas no se puede mezclar libremente el orden, por alternativas como "todas" o "ninguna".
 

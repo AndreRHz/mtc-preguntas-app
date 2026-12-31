@@ -251,12 +251,13 @@ with sync_playwright() as p:
         pag.goto(URL + '#/simulacro')
         pag.click('[data-empezar]')
         for k in range(1, 41):
-            pag.click(f'[data-celda="{k}"]')
             pag.wait_for_selector(f'[data-numero]:text-is("Pregunta {k} de 40")')
             if pag.locator('main img').count():
                 pag.wait_for_function('[...document.querySelectorAll("main img")].every(i => i.complete && i.naturalWidth)')
             n = int(pag.get_attribute('[data-pregunta]', 'data-pregunta'))
             pag.click(f'[data-alt="{CLAVE[n]}"]')
+            if k < 40:
+                pag.click('[data-siguiente]')  # no se puede saltar: una a la vez
         pag.click('[data-entregar]')
         pag.click('[data-confirmar="entregar"] [data-si]')
         pag.wait_for_selector('[data-veredicto]')
@@ -378,6 +379,8 @@ with sync_playwright() as p:
             (json.dumps({**copia, 'avance': {**copia['avance'], 'version': 3}}), 'versión más nueva'),
             (json.dumps({**copia, 'avance': {**copia['avance'], 'preguntas': {'999': {'aciertos': 1, 'fallos': 0, 'ultima': 'x', 'diasBien': 0}}}}), 'dañado'),
             (json.dumps({**copia, 'simulacro': {**copia['simulacro'], 'intento': {**copia['simulacro']['intento'], 'preguntas': [1, 2]}}}), 'dañado'),
+            (json.dumps({**copia, 'simulacro': {**copia['simulacro'], 'intento': {**copia['simulacro']['intento'], 'modo': 'raro'}}}), 'dañado'),
+            (json.dumps({**copia, 'simulacro': {**copia['simulacro'], 'historial': [{**h, 'modo': 'raro'} for h in copia['simulacro']['historial']]}}), 'dañado'),
         ]
         for contenido, motivo in malos:
             subir(pag, contenido)
@@ -395,7 +398,18 @@ with sync_playwright() as p:
             assert 'No se cambió nada' in pag.inner_text('[data-mensaje-copia="error"]')
             assert todo(pag) == antes, ('falla al guardar', clave)
             pag.evaluate('fallarEn("")')
-        print(nombre, 'OK archivo dañado, de otra app y más nuevo, y guardado a la mitad: no cambia nada')
+        # El modo: una copia con "equilibrado" se acepta, y una de antes del modo también
+        assert all('modo' not in h for h in copia['simulacro']['historial']), 'la copia sembrada es de antes del modo'
+        con_modo = {**copia, 'simulacro': {**copia['simulacro'],
+                                           'intento': {**copia['simulacro']['intento'], 'modo': 'equilibrado'},
+                                           'historial': [{**h, 'modo': 'equilibrado'} for h in copia['simulacro']['historial']]}}
+        for contenido in (json.dumps(con_modo), texto_copia):
+            subir(pag, contenido)
+            pag.wait_for_selector('[data-revisar-copia]')
+            pag.click('[data-revisar-copia] [data-no]')
+            assert todo(pag) == antes
+        print(nombre, 'OK archivo dañado, de otra app y más nuevo, modo inválido, y guardado a la mitad: no cambia nada; '
+              'el modo se acepta y las copias de antes del modo también')
         ctx.close()
 
         # ---------- 6b. Resumen con 60 aprendidas; nombre del archivo con el día de Lima ----------

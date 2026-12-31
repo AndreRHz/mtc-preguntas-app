@@ -12,6 +12,10 @@ import {
   type Entregado,
   type Intento,
   MINUTOS,
+  type Modo,
+  MODOS,
+  modoDe,
+  NOMBRE_MODO,
   nota,
   PARA_APROBAR,
   porTema,
@@ -31,7 +35,7 @@ type Props = {
   guardando: boolean
   /** Id del intento entregado que no se pudo guardar. */
   sinGuardar: string | null
-  empezar: () => void
+  empezar: (modo: Modo) => void
   cambiarIntento: (f: (i: Intento) => Intento) => void
   abandonar: () => void
   entregar: (id: string, como: Entregado['como']) => Promise<void>
@@ -62,20 +66,54 @@ export function Simulacro(props: Props) {
 
 // ---------- Antes de empezar ----------
 
+const EXPLICA_MODO: Record<Modo, string> = {
+  azar: 'Cualquier 40 de las 200: algunos temas pueden salir más que otros.',
+  equilibrado: 'Cada tema y cada familia salen según su tamaño: repasas un poco de todo.',
+}
+
 function Reglas({ simulacro: s, empezar }: Props) {
+  // Queda marcado el modo del último intento.
+  const [modo, setModo] = useState<Modo>(() => (s.historial[0] ? modoDe(s.historial[0]) : 'azar'))
   return (
     <>
       <h2>Simulacro del examen</h2>
       <ul className="grid list-disc gap-2 pl-6" data-reglas>
         <li>
-          {CANTIDAD} preguntas al azar de las 200, en {MINUTOS} minutos. Apruebas con {PARA_APROBAR}.
+          {CANTIDAD} preguntas, en {MINUTOS} minutos. Apruebas con {PARA_APROBAR}.
         </li>
+        <li>Como en el examen: una pregunta a la vez. No puedes volver atrás ni pasar sin responder.</li>
+        <li>Puedes cambiar tu respuesta hasta pulsar "Siguiente". En la {CANTIDAD}, "Entregar".</li>
         <li>Sin ayudas: hasta entregar no sabes si acertaste.</li>
-        <li>Puedes cambiar tus respuestas hasta entregar. Las que dejes sin responder cuentan como error.</li>
-        <li>Si sales o recargas, puedes continuar. Al llegar a 0, se entrega solo.</li>
+        <li>Si sales o recargas, sigues en la misma pregunta. Al llegar a 0, se entrega solo y las que falten cuentan como error.</li>
         <li>Con teclado: A, B, C y D eligen; Enter pasa a la siguiente.</li>
       </ul>
-      <Button variant="default" data-empezar onClick={empezar}>
+      <fieldset className="grid gap-2.5" data-modos>
+        <legend className="mb-2 font-extrabold">Elige cómo salen las preguntas</legend>
+        {MODOS.map((m) => (
+          <label
+            key={m}
+            data-modo={m}
+            className={cn(
+              'flex cursor-pointer items-start gap-3 rounded-[10px] border-2 px-4 py-3 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring',
+              modo === m ? 'border-foreground bg-card' : 'border-border',
+            )}
+          >
+            <input
+              type="radio"
+              name="modo"
+              value={m}
+              checked={modo === m}
+              onChange={() => setModo(m)}
+              className="mt-1 size-5 flex-none accent-current"
+            />
+            <span className="grid gap-0.5">
+              <b>{NOMBRE_MODO[m]}</b>
+              <span className="text-[15px] text-muted-foreground">{EXPLICA_MODO[m]}</span>
+            </span>
+          </label>
+        ))}
+      </fieldset>
+      <Button variant="default" data-empezar onClick={() => empezar(modo)}>
         Empezar
       </Button>
       {s.historial[0] && <Button onClick={() => irSimulacro('resultado')}>Ver el último resultado</Button>}
@@ -100,9 +138,14 @@ function Examen({ i, ahora, guardando, cambiarIntento, entregar, abandonar }: Pr
   const faltan = CANTIDAD - hechas
 
   const elegir = (alt: number) => cambiarIntento((x) => ({ ...x, respuestas: { ...x.respuestas, [n]: alt } }))
-  const ir = (pos: number) => {
+  const ultima = i.pos >= CANTIDAD - 1
+  /** Solo hacia adelante, y solo si la pregunta actual ya tiene respuesta. */
+  const siguiente = () => {
+    if (elegida === undefined || ultima) return
     setConfirmar(null)
-    cambiarIntento((x) => ({ ...x, pos }))
+    cambiarIntento((x) =>
+      x.respuestas[x.preguntas[x.pos]] === undefined || x.pos >= CANTIDAD - 1 ? x : { ...x, pos: x.pos + 1 },
+    )
     // El foco no se queda en una alternativa de la pregunta nueva: otro Enter la elegiría.
     const activo = document.activeElement
     if (activo instanceof HTMLElement && activo.matches('[data-alt]')) activo.blur()
@@ -114,7 +157,7 @@ function Examen({ i, ahora, guardando, cambiarIntento, entregar, abandonar }: Pr
     if (confirmar) confirmarRef.current?.focus()
   }, [confirmar])
 
-  // Teclas: A, B, C y D eligen; Enter pasa a la siguiente.
+  // Teclas: A, B, C y D eligen; Enter pasa a la siguiente. No hay tecla para volver.
   useEffect(() => {
     function tecla(e: KeyboardEvent) {
       if (e.ctrlKey || e.metaKey || e.altKey) return
@@ -126,8 +169,8 @@ function Examen({ i, ahora, guardando, cambiarIntento, entregar, abandonar }: Pr
       if (e.key === 'Enter') {
         if (confirmar || (enControl && !enElegida)) return
         e.preventDefault() // en la elegida, que Enter no la vuelva a pulsar
-        if (i.pos >= CANTIDAD - 1) return // en la 40, Enter no entrega
-        ir(i.pos + 1)
+        if (e.repeat) return // Enter mantenido no pasa varias
+        siguiente() // sin respuesta no avanza; en la 40, Enter no entrega
         return
       }
       if (confirmar) return // con una confirmación abierta, no se cambia la respuesta
@@ -186,48 +229,17 @@ function Examen({ i, ahora, guardando, cambiarIntento, entregar, abandonar }: Pr
           </Button>
         ))}
       </div>
-      <div className="grid grid-cols-2 gap-2.5">
-        <Button data-anterior disabled={i.pos === 0} onClick={() => ir(i.pos - 1)} className="justify-center">
-          Anterior
-        </Button>
-        <Button
-          data-siguiente
-          disabled={i.pos === CANTIDAD - 1}
-          onClick={() => ir(i.pos + 1)}
-          className="justify-center"
-        >
+      {ultima ? (
+        elegida === undefined && (
+          <p className="text-[15px] text-muted-foreground" data-falta-responder>
+            Elige una respuesta para poder entregar.
+          </p>
+        )
+      ) : (
+        <Button variant="default" data-siguiente disabled={elegida === undefined} onClick={siguiente}>
           Siguiente
         </Button>
-      </div>
-
-      <nav aria-label="Ir a una pregunta" className="grid gap-2">
-        <p className="text-[15px] text-muted-foreground">
-          {hechas} de {CANTIDAD} respondidas
-        </p>
-        <div className="grid grid-cols-8 gap-1.5 min-[700px]:grid-cols-10">
-          {i.preguntas.map((m, k) => {
-            const hecha = i.respuestas[m] !== undefined
-            return (
-              <button
-                key={m}
-                type="button"
-                data-celda={k + 1}
-                data-respondida={hecha || undefined}
-                aria-current={k === i.pos ? 'step' : undefined}
-                aria-label={`Pregunta ${k + 1}, ${hecha ? 'respondida' : 'sin responder'}`}
-                onClick={() => ir(k)}
-                className={cn(
-                  'min-h-10 cursor-pointer rounded-md border-2 text-[15px] font-semibold tabular-nums focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring',
-                  hecha ? 'border-foreground bg-foreground text-background' : 'border-border bg-background',
-                  k === i.pos && 'outline-3 outline-offset-1 outline-senal',
-                )}
-              >
-                {k + 1}
-              </button>
-            )
-          })}
-        </div>
-      </nav>
+      )}
 
       {confirmar === 'entregar' ? (
         <div className="grid gap-3 rounded-xl bg-card p-4" data-confirmar="entregar">
@@ -256,19 +268,52 @@ function Examen({ i, ahora, guardando, cambiarIntento, entregar, abandonar }: Pr
           </Button>
         </div>
       ) : (
-        <>
+        ultima &&
+        elegida !== undefined && (
           <Button variant="default" data-entregar onClick={() => setConfirmar('entregar')}>
             Entregar
           </Button>
-          <button
-            type="button"
-            data-abandonar
-            onClick={() => setConfirmar('abandonar')}
-            className="cursor-pointer justify-self-start py-2 font-semibold underline"
-          >
-            Abandonar el simulacro
-          </button>
-        </>
+        )
+      )}
+
+      {/* Solo informa: no se puede saltar a otra pregunta. */}
+      <section className="mt-6 grid gap-2.5 border-t-2 border-border pt-5" aria-labelledby="avance-simulacro" data-avance>
+        <h3 id="avance-simulacro" className="text-[17px]">
+          Tu avance en el simulacro
+        </h3>
+        <p className="text-[15px] text-muted-foreground">
+          {hechas} de {CANTIDAD} respondidas
+        </p>
+        <ol className="grid grid-cols-10 gap-1" aria-hidden>
+          {i.preguntas.map((m, k) => {
+            const hecha = i.respuestas[m] !== undefined
+            return (
+              <li
+                key={m}
+                data-celda={k + 1}
+                data-respondida={hecha || undefined}
+                data-actual={k === i.pos || undefined}
+                className={cn(
+                  'flex h-7 items-center justify-center rounded text-[13px] tabular-nums',
+                  hecha ? 'bg-border text-foreground' : 'border border-border text-muted-foreground',
+                  k === i.pos && 'border-2 border-foreground font-bold text-foreground',
+                )}
+              >
+                {k + 1}
+              </li>
+            )
+          })}
+        </ol>
+      </section>
+      {confirmar !== 'abandonar' && (
+        <button
+          type="button"
+          data-abandonar
+          onClick={() => setConfirmar('abandonar')}
+          className="cursor-pointer justify-self-start py-2 font-semibold underline"
+        >
+          Abandonar el simulacro
+        </button>
       )}
     </>
   )
@@ -282,7 +327,6 @@ function Resultado({
   e,
   historial,
   sinGuardar,
-  empezar,
   verFicha,
   irAlInicio,
 }: Props & { e: Entregado; historial: Entregado[] }) {
@@ -298,6 +342,7 @@ function Resultado({
         </b>
         <Separados partes={['', `Tiempo: ${reloj(usado(e))} de ${MINUTOS}:00`]} />
       </p>
+      <p data-modo-resultado>Modo: {NOMBRE_MODO[modoDe(e)]}</p>
       <p className="text-muted-foreground">
         {e.como === 'tiempo' ? 'Se entregó solo al acabarse el tiempo. ' : ''}Para aprobar necesitas {PARA_APROBAR}.
       </p>
@@ -355,17 +400,14 @@ function Resultado({
         })}
       </div>
 
-      <Button
-        variant="default"
-        onClick={() => {
-          empezar()
-          irSimulacro()
-        }}
-      >
+      <Historial historial={historial.filter((h) => h.id !== sinGuardar)} />
+      {/* Lleva a las reglas, para elegir el modo antes de empezar. */}
+      <Button variant="default" data-otro onClick={() => irSimulacro()}>
         Hacer otro simulacro
       </Button>
-      <Button onClick={irAlInicio}>Ver las familias</Button>
-      <Historial historial={historial.filter((h) => h.id !== sinGuardar)} />
+      <Button data-ver-familias onClick={irAlInicio}>
+        Ver las familias
+      </Button>
     </>
   )
 }
@@ -380,7 +422,9 @@ function Historial({ historial }: { historial: Entregado[] }) {
       <ul className="grid gap-1.5">
         {historial.map((h) => (
           <li key={h.id} className="flex flex-wrap justify-between gap-x-4 rounded-[10px] bg-card px-4 py-2.5" data-intento>
-            <span>{fecha(h.termino)}</span>
+            <span>
+              <Separados partes={[fecha(h.termino), NOMBRE_MODO[modoDe(h)]]} />
+            </span>
             <span>
               <b className={aprobado(h) ? 'text-ok-texto' : 'text-no-texto'}>
                 {nota(h)} de {CANTIDAD}

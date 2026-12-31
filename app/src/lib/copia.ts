@@ -1,7 +1,7 @@
 import { PREGUNTAS } from '@/datos/preguntas'
 import { type Avance, CLAVE_AVANCE, diaLocal, migrar, RESTAURADO } from '@/lib/avance'
 import { contar, type Cuenta } from '@/lib/cuenta'
-import { CANTIDAD, CLAVE_SIMULACRO, respondidas, type Simulacro } from '@/lib/simulacro'
+import { CANTIDAD, CLAVE_SIMULACRO, MODOS, type Modo, respondidas, type Simulacro } from '@/lib/simulacro'
 
 /** Lo que había antes de la última restauración, para deshacerla. */
 export const CLAVE_DESHACER = 'balotario-a1-deshacer'
@@ -77,10 +77,14 @@ function avanceValido(a: Record<string, unknown>) {
   )
 }
 
+/** Las copias de antes del modo no lo traen: cuentan como "Al azar". */
+const modoValido = (m: unknown) => m === undefined || MODOS.includes(m as Modo)
+
 function simulacroValido(s: Record<string, unknown>) {
   const i = s.intento
   if (i !== null && i !== undefined) {
     if (!esObjeto(i) || typeof i.id !== 'string' || !numero(i.inicio) || !numero(i.fin)) return false
+    if (!modoValido(i.modo)) return false
     if (!lista(i.preguntas, pregunta) || (i.preguntas as unknown[]).length !== CANTIDAD) return false
     if (!entero(i.pos, 0, CANTIDAD - 1) || !respuestas(i.respuestas) || !esObjeto(i.orden)) return false
     const orden = i.orden
@@ -100,6 +104,7 @@ function simulacroValido(s: Record<string, unknown>) {
       numero(h.termino) &&
       lista(h.preguntas, pregunta) &&
       respuestas(h.respuestas) &&
+      modoValido(h.modo) &&
       (h.como === 'entregado' || h.como === 'tiempo'),
   )
 }

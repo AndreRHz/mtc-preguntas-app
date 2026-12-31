@@ -162,7 +162,7 @@ function TarjetaSimulacro({ s, ahora }: { s: Simulacro; ahora: number }) {
       ) : (
         <>
           <p data-estado-simulacro>
-            {CANTIDAD} preguntas al azar, {MINUTOS} minutos y {PARA_APROBAR} para aprobar, sin ayudas.
+            {CANTIDAD} preguntas, {MINUTOS} minutos y {PARA_APROBAR} para aprobar, sin ayudas.
             {ultimo && (
               <>
                 {' '}

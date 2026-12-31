@@ -54,9 +54,10 @@ Lista cuando: Christian confirma que así recuerda mejor. Si no, se cambia el m�
 - [x] Teclas A, B, C, D y Enter
 - [x] Resultado por tema, falladas con su ficha e historial de intentos
 - [x] Al entregar se anota en el avance, una sola vez, con la regla de la primera respuesta del día
+- [x] Como el examen real: sin volver atrás ni pasar sin responder; "Entregar" solo en la 40
+- [x] Dos modos: "Al azar" y "Equilibrado" (por tema y familia)
 
 Fuera de esta versión:
-- Modo equilibrado (preguntas proporcionales por tema). Solo hay un modo: al azar.
 - Aviso al salir de la página: no hace falta, el intento se guarda y se puede continuar.
 
 ### Fase 5. Cierre

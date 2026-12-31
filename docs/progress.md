@@ -274,3 +274,26 @@ Hecho
 Comprobado
 - `probar_comparar.py` y `probar_simulacro.py`, 5 veces seguidas cada una, en 390 px y PC.
 - Las demás pruebas, una vez, en la versión compilada.
+
+## 31 de diciembre de 2026
+Hecho
+- Completadas las alternativas cortadas de la 153 (b) y la 87 (c) en `scripts/2_asignar_familias.py`, con otras fuentes. Al regenerar `preguntas.json` solo cambian esos dos textos.
+- Simulacro como el examen real:
+  - no se vuelve atrás ni se pasa sin responder; no hay "Anterior";
+  - la cuadrícula solo informa, separada y con el título "Tu avance en el simulacro";
+  - "Entregar" aparece solo en la 40 respondida;
+  - las reglas lo explican.
+- Un intento de antes con preguntas saltadas sigue en la primera sin responder.
+- Resultado en orden: nota, por tema, para repasar, "Tus intentos", "Hacer otro simulacro" y "Ver las familias". "Hacer otro simulacro" lleva a las reglas, con el último modo marcado.
+- Dos modos: "Al azar" y "Equilibrado". El modo se guarda en el intento y se ve en el resultado, el historial y la copia.
+
+Comprobado
+- `probar_sorteo.py` (nuevo), con el código de la app en un servidor de desarrollo propio: 2000 sorteos equilibrados, cada uno con 40 sin repetir y cada tema y familia en su proporción, redondeada. Además salen mezcladas, salen las 200 y cambian de un sorteo a otro.
+- `probar_simulacro.py`, en 390 px y PC:
+  - no se avanza sin responder ni se vuelve atrás, con botones, cuadrícula, teclado ni Enter mantenido; "Entregar" solo en la 40;
+  - el orden del resultado, "Hacer otro simulacro" y el modo marcado;
+  - el modo equilibrado desde la pantalla y un intento antiguo con saltadas;
+  - dos rondas y dos simulacros nuevos se mezclan de nuevo (hasta 5 intentos), con "Todas/Ninguna" siempre al final.
+- `probar_pwa.py`: un modo inválido en la copia se rechaza; "equilibrado" y las copias de antes del modo se aceptan.
+- También pasan, una vez, en la versión compilada: `validar_fichas.py`, `probar_app.py`, `probar_fichas.py`, `probar_dias.py`, `probar_inicio.py` y `probar_comparar.py`.
+- Para regenerar los datos se instaló `pdfplumber` 0.11.10, la última que funciona con Pillow 12.3.0 (la 0.11.11 pedía Pillow 13 y chocaba con streamlit).

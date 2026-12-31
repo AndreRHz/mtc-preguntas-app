@@ -50,6 +50,12 @@ NOTE={54:'Examen: 40 km/h (balotario y simulador del MTC). Al manejar: 30 km/h (
 160:'Usa 60 km/h como límite de avenida; hoy es 50. La respuesta no cambia.',
 87:'La alternativa c está cortada en el PDF.',153:'La alternativa b está cortada en el PDF.',
 140:'Mismo enunciado que la 141: solo cambia la imagen.',141:'Mismo enunciado que la 140: solo cambia la imagen.',3:'El PDF no trae la imagen de la señal.'}
+# Alternativas cortadas en el PDF, completadas con otras fuentes (ver docs/findings.md)
+COMPLETAR={(153,1):'b) Que otra persona tome el control de la dirección del vehículo, siempre y cuando sea por un breve período de tiempo.',
+           (87,2):'c) Sí, siempre y cuando esta acción sea realizada a una velocidad no mayor a 20 km/h.'}
+for (n,k),texto in COMPLETAR.items():
+    assert texto.startswith(Q[n]['alts'][k]), (n,k,Q[n]['alts'][k])  # el PDF trae el comienzo
+    Q[n]['alts'][k]=texto
 R=[]
 for i,(t,f,idea,ej,ns) in enumerate(F,1):
     for n in ns:

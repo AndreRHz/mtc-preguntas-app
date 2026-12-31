@@ -1,17 +1,23 @@
 """Prueba el simulacro: 40 preguntas, 40 minutos, 35 para aprobar, sin ayudas.
 
-Revisa: 40 sin repetir; 35 aprueba y 34 no; sin responder cuenta como error;
-ninguna ayuda visible; recarga; tiempo agotado con la app abierta (en otra
-pantalla) y cerrada, moviendo el reloj; abandonar; teclado; la regla de la primera
-respuesta del día; una sola anotación (con y sin navigator.locks); el resultado
-al volver de una ficha.
+Revisa: reglas y modos; 40 sin repetir; como el examen real, no se avanza sin
+responder ni se vuelve atrás (tampoco con el teclado) y "Entregar" solo aparece
+en la 40 ya respondida; 35 aprueba y 34 no; el orden del resultado; "Hacer otro
+simulacro" lleva a las reglas con el último modo marcado; el modo equilibrado;
+un intento antiguo con saltadas; ninguna ayuda visible; recarga; tiempo agotado
+con la app abierta (en otra pantalla) y cerrada, con las que faltan como error;
+abandonar; la regla de la primera respuesta del día; una sola anotación (con y
+sin navigator.locks); sin guardar; y que rondas y simulacros nuevos se mezclan
+de nuevo, con "Todas/Ninguna" siempre al final.
 
 Uso: python pruebas/probar_simulacro.py URL   (mejor la versión compilada)
 """
 import json
+import math
 import re
 import sys
 import tempfile
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -22,6 +28,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 leer = lambda p: json.load(open(p, encoding='utf-8'))
 Q = {p['n']: p for p in leer(RAIZ / 'datos/preguntas.json')}
 CLAVE = {n: 'abcd'.index(p['clave']) for n, p in Q.items()}
+VA_AL_FINAL = re.compile(r'^(Todas|Ninguna)', re.I)
 
 
 def alternativa(n, i):
@@ -29,13 +36,27 @@ def alternativa(n, i):
     t = re.sub(r'^[a-d]\)\s*', '', Q[n]['alts'][i])
     return re.sub(r'(\d)km', r'\1 km', re.sub(r'\s+,', ',', t))
 
-TEMAS = {f['tema'] for f in leer(RAIZ / 'datos/familias.json')}
+
+LISTA = leer(RAIZ / 'datos/familias.json')
+TEMAS = {f['tema'] for f in LISTA}
+TEMA_DE = {f['familia']: f['tema'] for f in LISTA}
 EXPLICA = {int(n): t for a in (RAIZ / 'datos/fichas').glob('*.json') for f in leer(a)['familias']
            for n, t in f['explicaciones'].items()}
 SIM, AV = 'balotario-a1-simulacro', 'balotario-a1-avance'
 LIMA = timezone(timedelta(hours=-5))
 CAPTURAS = tempfile.mkdtemp()
 MIN = 60 * 1000
+
+
+def proporcion_ok(preguntas):
+    """Cada tema y cada familia, con su tamaño ÷ 5 redondeado hacia abajo o hacia arriba."""
+    for clave in (lambda n: TEMA_DE[Q[n]['familia']], lambda n: Q[n]['familia']):
+        total = Counter(clave(n) for n in Q)
+        salio = Counter(clave(n) for n in preguntas)
+        for g, s in total.items():
+            if salio[g] not in (math.floor(s / 5), math.ceil(s / 5)):
+                return False, (g, s, salio[g])
+    return True, None
 
 
 def guardado(pag, clave):
@@ -46,15 +67,21 @@ def intento(pag):
     return (guardado(pag, SIM) or {}).get('intento')
 
 
-def empezar(pag):
+def empezar(pag, modo=None):
     pag.goto(URL + '#/simulacro')
     pag.wait_for_selector('[data-empezar]')
+    if modo:
+        pag.check(f'[data-modo="{modo}"] input')
     pag.click('[data-empezar]')
     pag.wait_for_selector('[data-pregunta]')
 
 
 def actual(pag):
     return int(pag.get_attribute('[data-pregunta]', 'data-pregunta'))
+
+
+def numero(pag):
+    return int(re.search(r'Pregunta (\d+) de 40', pag.inner_text('[data-numero]')).group(1))
 
 
 def responder(pag, bien):
@@ -65,26 +92,27 @@ def responder(pag, bien):
     return n
 
 
-def ir_a(pag, k):
-    """Va a la pregunta k (1 a 40) con la cuadrícula."""
-    pag.click(f'[data-celda="{k}"]')
-    pag.wait_for_selector(f'[data-numero]:text-is("Pregunta {k} de 40")')
+def siguiente(pag):
+    k = numero(pag)
+    pag.click('[data-siguiente]')
+    pag.wait_for_selector(f'[data-numero]:text-is("Pregunta {k + 1} de 40")')
 
 
-def jugar(pag, bien, mal, sin=0):
-    """Responde `bien` correctas, `mal` incorrectas y deja `sin` sin responder."""
+def jugar(pag, bien, mal):
+    """Desde la pregunta actual hasta la 40: las primeras `bien` correctas y el resto mal. Una a la vez."""
     hechas = []
-    for k in range(1, 41):
-        ir_a(pag, k)
-        if k <= bien:
-            hechas.append(responder(pag, True))
-        elif k <= bien + mal:
-            hechas.append(responder(pag, False))
-    assert bien + mal + sin == 40
+    while True:
+        k = numero(pag)
+        assert not pag.locator('[data-entregar]').count() or k == 40, 'Entregar solo en la 40'
+        hechas.append(responder(pag, len(hechas) < bien))
+        if k == 40:
+            break
+        siguiente(pag)
+    assert len(hechas) == bien + mal, (len(hechas), bien, mal)
     return hechas
 
 
-def entregar(pag, faltan):
+def entregar(pag, faltan=0):
     pag.click('[data-entregar]')
     texto = pag.inner_text('[data-confirmar="entregar"]')
     esperado = ('Respondiste las 40' if not faltan else
@@ -109,6 +137,19 @@ def sin_ayudas(pag):
         assert not pag.locator(sel).count(), sel
     for palabra in ('Correcto', 'No es esa', 'Ver la ficha'):
         assert palabra not in main, palabra
+
+
+def quieto(pag, k, que):
+    """Sigue en la pregunta k."""
+    pag.wait_for_timeout(150)
+    assert numero(pag) == k and intento(pag)['pos'] == k - 1, (que, numero(pag), intento(pag)['pos'])
+
+
+def todas_al_final(orden, n):
+    """"Todas…" y "Ninguna…" al final del orden mostrado."""
+    textos = [alternativa(n, i) for i in orden]
+    fin = [j for j, t in enumerate(textos) if VA_AL_FINAL.match(t)]
+    return fin == list(range(len(textos) - len(fin), len(textos)))
 
 
 # setItem falla mientras dure fallar(true). La marca vive en sessionStorage: sigue al recargar.
@@ -143,7 +184,7 @@ with sync_playwright() as p:
             pag.on('pageerror', lambda e: errores.append(str(e)))
             return pag
 
-        # ---------- 1. Reglas, 40 sin repetir, sin ayudas, recarga ----------
+        # ---------- 1. Reglas y modos, 40 sin repetir, sin ayudas, recarga ----------
         ctx = nuevo()
         pag = pagina(ctx)
         pag.goto(URL)
@@ -151,24 +192,37 @@ with sync_playwright() as p:
         pag.reload()
         pag.wait_for_selector('[data-simulacro-inicio]')
         assert pag.locator('[data-simulacro-inicio]').bounding_box()['y'] < pag.locator('section[data-tema]').first.bounding_box()['y']
+        assert 'al azar' not in pag.inner_text('[data-simulacro-inicio]'), 'hay dos modos: el inicio no dice "al azar"'
         pag.click('[data-ir-simulacro]')
         reglas = pag.inner_text('[data-reglas]')
-        assert '40 preguntas' in reglas and '40 minutos' in reglas and '35' in reglas, reglas
+        for texto in ('40 preguntas', '40 minutos', '35', 'No puedes volver atrás ni pasar sin responder',
+                      'cambiar tu respuesta hasta pulsar "Siguiente"', 'En la 40, "Entregar"',
+                      'sigues en la misma pregunta', 'las que falten cuentan como error'):
+            assert texto in reglas, (texto, reglas)
+        modos = pag.locator('[data-modo]').all_inner_texts()
+        assert len(modos) == 2 and modos[0].startswith('Al azar\n') and modos[1].startswith('Equilibrado\n'), modos
+        assert all(len(m.split('\n')[1]) > 20 for m in modos), 'cada modo con su frase'
+        assert pag.is_checked('[data-modo="azar"] input'), 'sin intentos, queda marcado "Al azar"'
         pag.screenshot(path=f'{CAPTURAS}/{nombre}-0-reglas.png', full_page=True)
         pag.click('[data-empezar]')
         pag.wait_for_selector('[data-pregunta]')
         i = intento(pag)
         assert len(i['preguntas']) == 40 == len(set(i['preguntas'])), i['preguntas']
-        assert set(i['preguntas']) <= set(Q)
+        assert set(i['preguntas']) <= set(Q) and i['modo'] == 'azar'
         assert i['fin'] - i['inicio'] == 40 * MIN
         sin_ayudas(pag)
+        # Sin "Anterior", y la cuadrícula solo informa: no tiene botones
+        assert not pag.locator('[data-anterior]').count() and 'Anterior' not in pag.inner_text('main')
+        assert not pag.locator('[data-avance] button, [data-avance] a, [data-celda] button').count()
+        assert pag.inner_text('[data-avance] h3') == 'Tu avance en el simulacro'
         responder(pag, False)  # elegir una mala tampoco muestra nada
         sin_ayudas(pag)
         pag.screenshot(path=f'{CAPTURAS}/{nombre}-1-pregunta.png', full_page=True)
 
         # Recarga: misma pregunta, mismas respuestas y mismo orden
-        ir_a(pag, 7)
-        responder(pag, True)
+        for _ in range(6):
+            siguiente(pag)
+            responder(pag, True)
         orden = pag.locator('[data-alt]').evaluate_all('e => e.map(b => +b.dataset.alt)')
         antes = intento(pag)
         pag.reload()
@@ -177,70 +231,83 @@ with sync_playwright() as p:
         assert pag.locator('[data-alt]').evaluate_all('e => e.map(b => +b.dataset.alt)') == orden
         assert intento(pag) == antes
         assert pag.locator('[data-alt][aria-pressed=true]').count() == 1
-        assert pag.locator('[data-celda][data-respondida]').count() == 2
+        assert pag.locator('[data-celda][data-respondida]').count() == 7
         # Salir y volver desde el inicio
         pag.click('#familias')
         pag.wait_for_selector('[data-simulacro-inicio]')
         assert 'En curso' in pag.inner_text('[data-estado-simulacro]')
-        assert '2 de 40 respondidas' in pag.inner_text('[data-estado-simulacro]')
+        assert '7 de 40 respondidas' in pag.inner_text('[data-estado-simulacro]')
         pag.click('[data-ir-simulacro]')
         pag.wait_for_selector('[data-numero]:text-is("Pregunta 7 de 40")')
         assert total_anotado(pag) == 0, 'durante el intento no se anota nada'
-        print(nombre, 'OK 40 sin repetir, sin ayudas, recarga y salir sin perder nada')
+        print(nombre, 'OK reglas y modos, 40 sin repetir, sin ayudas, sin "Anterior", recarga y salir sin perder nada')
 
-        # ---------- 2. Teclado ----------
-        ir_a(pag, 3)
+        # ---------- 2. Como el examen: ni sin responder, ni atrás; teclado ----------
         pag.locator('main').focus()
         n = actual(pag)
-        pag.keyboard.press('b')
+        pag.keyboard.press('b')  # se puede cambiar la respuesta hasta pulsar "Siguiente"
         assert intento(pag)['respuestas'][str(n)] == intento(pag)['orden'][str(n)][1]
         pag.keyboard.press('Enter')
-        pag.wait_for_selector('[data-numero]:text-is("Pregunta 4 de 40")')
+        pag.wait_for_selector('[data-numero]:text-is("Pregunta 8 de 40")')
+        assert intento(pag)['respuestas'][str(n)] == intento(pag)['orden'][str(n)][1], 'la anterior queda como estaba'
+        # Sin responder: "Siguiente" desactivado; ni Enter ni otras teclas avanzan o vuelven
+        assert pag.is_disabled('[data-siguiente]')
+        pag.click('[data-siguiente]', force=True)
+        quieto(pag, 8, 'Siguiente sin responder')
+        pag.locator('main').focus()
+        for tecla in ('Enter', 'ArrowRight', 'ArrowLeft', 'Backspace', 'PageUp', 'PageDown', 'Escape', 'Tab'):
+            pag.keyboard.press(tecla)
+            quieto(pag, 8, tecla)
+        pag.locator('main').focus()
+        # La cuadrícula no lleva a otra pregunta
+        pag.click('[data-celda="3"]')
+        pag.click('[data-celda="12"]')
+        quieto(pag, 8, 'clic en la cuadrícula')
+        assert not pag.locator('[data-entregar]').count(), 'Entregar solo en la 40'
         # Con el foco en una alternativa no elegida, Enter solo la elige
-        n = actual(pag)
         alts = pag.locator('[data-alt]')
         alts.nth(1).focus()
         pag.keyboard.press('Enter')
         pag.wait_for_selector('[data-alt][aria-pressed=true]')
-        pag.wait_for_timeout(200)
-        assert pag.inner_text('[data-numero]') == 'Pregunta 4 de 40', 'Enter en una alternativa no elegida no avanza'
-        assert intento(pag)['respuestas'][str(n)] == int(alts.nth(1).get_attribute('data-alt'))
-        # En la ya elegida, Enter pasa a la siguiente, sin cambiar la respuesta
-        pag.keyboard.press('Enter')
-        pag.wait_for_selector('[data-numero]:text-is("Pregunta 5 de 40")')
+        quieto(pag, 8, 'Enter en una alternativa no elegida')
+        assert pag.is_enabled('[data-siguiente]')
+        # En la ya elegida, Enter pasa a la siguiente; mantenido, solo pasa una
+        pag.keyboard.down('Enter')
+        for _ in range(4):
+            pag.wait_for_timeout(40)
+            pag.keyboard.down('Enter')
+        pag.keyboard.up('Enter')
+        pag.wait_for_selector('[data-numero]:text-is("Pregunta 9 de 40")')
+        quieto(pag, 9, 'Enter mantenido pasa una sola')
         assert pag.evaluate('!document.activeElement.matches("[data-alt]")'), 'el foco sale de las alternativas'
         assert str(actual(pag)) not in intento(pag)['respuestas'], 'otro Enter no elige en la pregunta nueva'
-        pag.keyboard.press('Enter')
-        pag.wait_for_selector('[data-numero]:text-is("Pregunta 6 de 40")')
-        assert str(actual(pag)) not in intento(pag)['respuestas']
-        # Lo mismo después de elegir con el mouse
-        pag.locator('[data-alt]').first.click()
-        pag.keyboard.press('Enter')
-        pag.wait_for_selector('[data-numero]:text-is("Pregunta 7 de 40")')
-        # En los demás botones, Enter solo activa ese botón
-        pag.locator('[data-anterior]').focus()
-        pag.keyboard.press('Enter')
-        pag.wait_for_selector('[data-numero]:text-is("Pregunta 6 de 40")')
-        pag.wait_for_timeout(200)
-        assert pag.inner_text('[data-numero]') == 'Pregunta 6 de 40', 'Enter en Anterior no avanza además'
-        pag.locator('[data-celda="9"]').focus()
-        pag.keyboard.press('Enter')
+        # El botón "atrás" del navegador sale del simulacro, pero al volver sigue en la misma
+        pag.keyboard.press('c')
+        pag.go_back()
+        pag.wait_for_timeout(300)
+        pag.goto(URL + '#/simulacro')
         pag.wait_for_selector('[data-numero]:text-is("Pregunta 9 de 40")')
-        pag.wait_for_timeout(200)
-        assert pag.inner_text('[data-numero]') == 'Pregunta 9 de 40', 'Enter en la cuadrícula salta solo a esa'
-        # En la 40, Enter no entrega
-        ir_a(pag, 40)
+        assert intento(pag)['pos'] == 8
+        # Hasta la 40, una a la vez
+        siguiente(pag)
+        jugar(pag, 0, 31)
+        assert numero(pag) == 40 and not pag.locator('[data-siguiente]').count()
+        # En la 40: sin responder no hay "Entregar"; ahora se responde y aparece
+        pag.evaluate(f"""() => {{ const s = JSON.parse(localStorage.getItem('{SIM}'));
+            delete s.intento.respuestas[s.intento.preguntas[39]]; localStorage.setItem('{SIM}', JSON.stringify(s)) }}""")
+        pag.reload()
+        pag.wait_for_selector('[data-numero]:text-is("Pregunta 40 de 40")')
+        assert not pag.locator('[data-entregar]').count() and pag.locator('[data-falta-responder]').count()
         pag.locator('main').focus()
         pag.keyboard.press('Enter')
-        pag.wait_for_timeout(300)
-        assert intento(pag) and pag.inner_text('[data-numero]') == 'Pregunta 40 de 40'
+        quieto(pag, 40, 'Enter en la 40 sin responder')
         assert not pag.locator('[data-confirmar]').count()
-        # En la 40, con el foco en la elegida, tampoco
+        # En la 40, con el foco en la elegida, Enter tampoco entrega
         pag.locator('[data-alt]').first.click()
+        pag.wait_for_selector('[data-entregar]')
         pag.keyboard.press('Enter')
         pag.wait_for_timeout(300)
-        assert intento(pag) and pag.inner_text('[data-numero]') == 'Pregunta 40 de 40'
-        assert not pag.locator('[data-confirmar]').count()
+        assert intento(pag) and not pag.locator('[data-confirmar]').count()
         # Con una confirmación abierta, A, B, C y D no cambian la respuesta, y Enter no confirma
         n = actual(pag)
         pag.keyboard.press('a')
@@ -252,7 +319,8 @@ with sync_playwright() as p:
         assert intento(pag)['respuestas'][str(n)] == elegida
         assert intento(pag) and pag.locator('[data-confirmar="entregar"]').count()
         pag.click('[data-confirmar="entregar"] [data-no]')
-        print(nombre, 'OK teclado: A-D, Enter, Enter en la elegida y en otros botones, en la 40 y con la confirmación abierta')
+        print(nombre, 'OK como el examen: sin responder no avanza, no se vuelve atrás (botones, cuadrícula y teclado), '
+              'Entregar solo en la 40 respondida; Enter, Enter mantenido y confirmación')
 
         # ---------- 3. Abandonar ----------
         pag.click('[data-abandonar]')
@@ -265,18 +333,25 @@ with sync_playwright() as p:
         assert total_anotado(pag) == 0
         print(nombre, 'OK abandonar, con confirmación, no cuenta')
 
-        # ---------- 4. 35 aprueba; resultado; una sola anotación ----------
+        # ---------- 4. 35 aprueba; orden del resultado; una sola anotación ----------
         empezar(pag)
         jugar(pag, 35, 5)
-        entregar(pag, 0)
+        entregar(pag)
         assert pag.inner_text('[data-veredicto]') == 'Aprobado'
         assert pag.inner_text('[data-nota]').startswith('35 de 40'), pag.inner_text('[data-nota]')
         assert re.search(r'Tiempo: \d+:\d\d de 40:00', pag.inner_text('[data-nota]'))
+        assert pag.inner_text('[data-modo-resultado]') == 'Modo: Al azar'
         assert pag.locator('[data-repaso]').count() == 5
         temas = [tuple(map(int, re.search(r'(\d+) de (\d+)', t).groups()))
                  for t in pag.locator('[data-tema-resultado]').all_inner_texts()]
         assert sum(t for _, t in temas) == 40 and sum(b for b, _ in temas) == 35, temas
         assert [b / t for b, t in temas] == sorted(b / t for b, t in temas), ('los más flojos primero', temas)
+        # Orden: nota, por tema, para repasar, "Tus intentos", "Hacer otro simulacro" y "Ver las familias"
+        y = lambda sel: pag.locator(sel).first.bounding_box()['y']
+        orden_resultado = ['[data-nota]', '[data-por-tema]', '[data-repaso]', '[data-historial]', '[data-otro]', '[data-ver-familias]']
+        ys = [y(s) for s in orden_resultado]
+        assert ys == sorted(ys) and len(set(ys)) == len(ys), dict(zip(orden_resultado, ys))
+        assert pag.inner_text('[data-otro]') == 'Hacer otro simulacro' and pag.inner_text('[data-ver-familias]') == 'Ver las familias'
         for card in pag.locator('[data-repaso]').all():
             n = int(card.get_attribute('data-repaso'))
             txt = card.inner_text()
@@ -304,26 +379,72 @@ with sync_playwright() as p:
         pag.click('#volver-resultado')
         pag.wait_for_selector('[data-veredicto]')
         assert pag.locator('[data-repaso]').count() == 5
-        print(nombre, 'OK 35 aprueba, resultado por tema, una sola anotación, ficha y vuelta')
+        print(nombre, 'OK 35 aprueba, resultado en orden, por tema, una sola anotación, ficha y vuelta')
 
-        # ---------- 5. 34 no aprueba; sin responder cuenta como error y no se anota ----------
-        empezar(pag)
-        i = intento(pag)
-        sin_responder = i['preguntas'][39]
-        antes_sin = (guardado(pag, AV)['preguntas'] or {}).get(str(sin_responder))
-        jugar(pag, 34, 5, 1)
-        entregar(pag, 1)
+        # ---------- 5. "Hacer otro simulacro" lleva a las reglas; 34 no aprueba ----------
+        pag.click('[data-otro]')
+        pag.wait_for_selector('[data-empezar]')
+        assert intento(pag) is None, 'no empieza de inmediato'
+        assert pag.is_checked('[data-modo="azar"] input')
+        pag.click('[data-empezar]')
+        pag.wait_for_selector('[data-pregunta]')
+        jugar(pag, 34, 6)
+        entregar(pag)
         assert pag.inner_text('[data-veredicto]') == 'No aprobado'
         assert pag.inner_text('[data-nota]').startswith('34 de 40')
-        assert 'Sin responder' in pag.inner_text(f'[data-repaso="{sin_responder}"]')
         assert pag.locator('[data-repaso]').count() == 6
-        assert guardado(pag, AV)['preguntas'].get(str(sin_responder)) == antes_sin, 'sin responder no cambia el avance'
-        assert total_anotado(pag) == 40 + 39
+        assert total_anotado(pag) == 80
         assert pag.locator('[data-intento]').count() == 2
+        print(nombre, 'OK "Hacer otro simulacro" lleva a las reglas, sin empezar; 34 no aprueba; historial')
+
+        # ---------- 5b. Equilibrado: proporción, modo en el resultado, el historial y las reglas ----------
+        pag.click('[data-otro]')
+        pag.wait_for_selector('[data-empezar]')
+        pag.check('[data-modo="equilibrado"] input')
+        pag.click('[data-empezar]')
+        pag.wait_for_selector('[data-pregunta]')
+        i = intento(pag)
+        assert i['modo'] == 'equilibrado' and len(set(i['preguntas'])) == 40
+        ok, falla = proporcion_ok(i['preguntas'])
+        assert ok, ('proporción', falla)
+        jugar(pag, 40, 0)
+        entregar(pag)
+        assert pag.inner_text('[data-modo-resultado]') == 'Modo: Equilibrado'
+        filas = pag.locator('[data-intento]').all_inner_texts()
+        assert 'Equilibrado' in filas[0] and all('Al azar' in f for f in filas[1:]), filas
+        pag.click('[data-otro]')
+        pag.wait_for_selector('[data-empezar]')
+        assert pag.is_checked('[data-modo="equilibrado"] input'), 'queda marcado el modo del último intento'
+        assert 'Equilibrado' in pag.locator('[data-intento]').first.inner_text()
         pag.goto(URL)
         pag.wait_for_selector('[data-simulacro-inicio]')
-        assert 'Último: no aprobado, 34 de 40' in pag.inner_text('[data-estado-simulacro]')
-        print(nombre, 'OK 34 no aprueba; sin responder es error y no cambia el avance; historial')
+        assert 'Último: aprobado, 40 de 40' in pag.inner_text('[data-estado-simulacro]')
+        print(nombre, 'OK equilibrado: proporción por tema y familia, modo en resultado, historial y reglas')
+
+        # ---------- 5c. Intento de la versión anterior: sin modo y con saltadas ----------
+        empezar(pag)
+        viejo = intento(pag)
+        del viejo['modo']
+        ns = viejo['preguntas']
+        viejo['respuestas'] = {str(ns[k]): CLAVE[ns[k]] for k in (0, 1, 3, 4, 7)}
+        viejo['pos'] = 9
+        s = guardado(pag, SIM)
+        s['intento'] = viejo
+        for h in s['historial']:
+            h.pop('modo', None)  # historial de antes del modo
+        pag.evaluate('([k, v]) => localStorage.setItem(k, JSON.stringify(v))', [SIM, s])
+        pag.reload()
+        pag.wait_for_selector('[data-numero]:text-is("Pregunta 3 de 40")')
+        responder(pag, True)
+        siguiente(pag)  # la 4 ya estaba respondida
+        assert pag.locator('[data-alt][aria-pressed=true]').count() == 1
+        pag.click('[data-abandonar]')
+        pag.click('[data-confirmar="abandonar"] [data-si]')
+        pag.wait_for_selector('[data-empezar]')
+        assert pag.is_checked('[data-modo="azar"] input'), 'sin modo guardado cuenta como "Al azar"'
+        assert all('Al azar' in f for f in pag.locator('[data-intento]').all_inner_texts())
+        assert len(guardado(pag, SIM)['historial']) == 3 and total_anotado(pag) == 120, 'no pierde el historial ni el avance'
+        print(nombre, 'OK intento antiguo con saltadas: sigue en la primera sin responder; sin modo cuenta como "Al azar"')
         ctx.close()
 
         # ---------- 6. Tiempo: aviso a 5 minutos y 0 en otra pantalla, con la app abierta ----------
@@ -335,7 +456,7 @@ with sync_playwright() as p:
         pag.evaluate('localStorage.clear()')
         empezar(pag)
         a = responder(pag, True)
-        ir_a(pag, 2)
+        siguiente(pag)
         b = responder(pag, False)
         assert not pag.locator('[data-aviso]').count()
         pag.clock.fast_forward('35:01')
@@ -350,10 +471,15 @@ with sync_playwright() as p:
         fin = h['inicio'] + 40 * MIN
         assert h['como'] == 'tiempo' and h['termino'] == fin and h['inicio'] - inicio.timestamp() * 1000 < 5000, h
         g = guardado(pag, AV)['preguntas']
-        assert set(g) == {str(a), str(b)}, g.keys()
+        assert set(g) == {str(a), str(b)}, ('las que faltan no cambian el avance', g.keys())
         assert g[str(a)]['ultima'] == datetime.fromtimestamp(fin / 1000, timezone.utc).isoformat(timespec='milliseconds').replace('+00:00', 'Z')
         pag.wait_for_selector('[data-estado-simulacro]:has-text("Último")')
-        print(nombre, 'OK aviso a los 5 minutos y entrega en 0 estando en otra pantalla')
+        pag.goto(URL + '#/simulacro/resultado')
+        pag.wait_for_selector('[data-veredicto]')
+        assert pag.inner_text('[data-nota]').startswith('1 de 40')
+        assert pag.locator('[data-repaso]').count() == 39
+        assert pag.locator('[data-repaso] [data-tuya]:has-text("Sin responder")').count() == 38, 'las que faltan cuentan como error'
+        print(nombre, 'OK aviso a los 5 minutos y entrega en 0 estando en otra pantalla; las que faltan, error')
         ctx.close()
 
         # ---------- 7. Tiempo agotado con la app cerrada ----------
@@ -393,12 +519,13 @@ with sync_playwright() as p:
         }
         pag.evaluate('([k, v]) => localStorage.setItem(k, JSON.stringify(v))',
                      [AV, {'version': 2, 'preguntas': previo, 'ejercicios': {}, 'rondas': {}}])
-        responder(pag, False)        # q1: hoy ya la había acertado: no vuelve a cero
-        ir_a(pag, 2); responder(pag, True)   # q2: primera de hoy, acertada: suma un día
-        ir_a(pag, 3); responder(pag, False)  # q3: tiene una respuesta posterior al fin
-        ir_a(pag, 4); responder(pag, False)  # q4: nueva, primera de hoy, fallada
+        responder(pag, False); siguiente(pag)  # q1: hoy ya la había acertado: no vuelve a cero
+        responder(pag, True); siguiente(pag)   # q2: primera de hoy, acertada: suma un día
+        responder(pag, False); siguiente(pag)  # q3: tiene una respuesta posterior al fin
+        responder(pag, False); siguiente(pag)  # q4: nueva, primera de hoy, fallada
+        jugar(pag, 0, 36)
         pag.clock.fast_forward('10:00')
-        entregar(pag, 36)
+        entregar(pag)
         g = guardado(pag, AV)['preguntas']
         assert (g[str(q1)]['diasBien'], g[str(q1)]['fallos']) == (1, 1), g[str(q1)]
         assert (g[str(q2)]['diasBien'], g[str(q2)]['aciertos']) == (2, 2), g[str(q2)]
@@ -418,9 +545,14 @@ with sync_playwright() as p:
             a1.evaluate('localStorage.clear()')
             assert a1.evaluate('!!navigator.locks') == candado
             empezar(a1)
-            for k in range(1, 4):
-                ir_a(a1, k)
-                responder(a1, True)
+            if candado:
+                for _ in range(3):
+                    responder(a1, True)
+                    siguiente(a1)
+                esperadas, en_pantalla = 3, 'Pregunta 4 de 40'
+            else:
+                jugar(a1, 40, 0)
+                esperadas, en_pantalla = 40, 'Pregunta 40 de 40'
             # La segunda pestaña no escucha el evento storage: queda con la pantalla vieja,
             # el peor caso. Así solo la protege volver a leer lo guardado antes de anotar.
             a2 = pagina(ctx)
@@ -428,7 +560,7 @@ with sync_playwright() as p:
                 window.addEventListener = function (t, ...r) { if (t !== 'storage') return original.call(this, t, ...r) } }""")
             a2.clock.install(time=inicio)
             a2.goto(URL + '#/simulacro')
-            a2.wait_for_selector('[data-numero]:text-is("Pregunta 3 de 40")')
+            a2.wait_for_selector(f'[data-numero]:text-is("{en_pantalla}")')
             if candado:
                 # Las dos llegan a 0 a la vez
                 a1.clock.fast_forward('40:01')
@@ -447,13 +579,13 @@ with sync_playwright() as p:
                 # Y si el tiempo de esa pestaña llega a 0, tampoco
                 a2.clock.fast_forward('40:01')
                 a2.wait_for_timeout(1000)
-            assert total_anotado(a1) == 3, ('una sola anotación', candado, total_anotado(a1))
+            assert total_anotado(a1) == esperadas, ('una sola anotación', candado, total_anotado(a1))
             assert len(guardado(a1, SIM)['historial']) == 1, candado
             print(nombre, 'OK una sola anotación con dos pestañas,', 'con' if candado else 'sin', 'navigator.locks')
             ctx.close()
 
         # ---------- 10. localStorage que no guarda: el intento sigue en memoria ----------
-        # Se siembra un avance y un historial, y después setItem falla siempre.
+        # Se siembra un avance y un historial (de antes del modo), y después setItem falla siempre.
         ctx = nuevo()
         ctx.add_init_script(FALLAR)
         pag = pagina(ctx)
@@ -465,30 +597,36 @@ with sync_playwright() as p:
                              'respuestas': {str(n): CLAVE[n] for n in list(Q)[:36]}, 'como': 'entregado'}]
         sembrar(pag, avance_previo, {'version': 1, 'intento': None, 'historial': historial_previo})
         pag.evaluate('fallar(true)')
-        empezar(pag)
+        pag.goto(URL + '#/simulacro')
+        pag.click('[data-empezar]')
         pag.wait_for_selector('[data-sin-guardar]')
         assert 'Este navegador no está guardando. Si cierras la app, pierdes el intento.' in pag.inner_text('[data-sin-guardar]')
-        hechas = []
         for k in range(1, 4):
-            pag.click(f'[data-celda="{k}"]')
-            pag.wait_for_selector(f'[data-numero]:text-is("Pregunta {k} de 40")')
             n = actual(pag)
             pag.click(f'[data-alt="{CLAVE[n]}"]')
             pag.wait_for_selector(f'[data-celda="{k}"][data-respondida]')
-            hechas.append(n)
+            pag.click('[data-siguiente]')
+            pag.wait_for_selector(f'[data-numero]:text-is("Pregunta {k + 1} de 40")')
         assert pag.locator('[data-celda][data-respondida]').count() == 3, 'las respuestas siguen en memoria'
-        assert pag.locator('[data-alt][aria-pressed=true]').count() == 1
         pag.click('#familias')  # salir y volver dentro de la app
         pag.wait_for_selector('[data-simulacro-inicio]')
         assert '3 de 40 respondidas' in pag.inner_text('[data-estado-simulacro]')
         pag.click('[data-ir-simulacro]')
+        pag.wait_for_selector('[data-numero]:text-is("Pregunta 4 de 40")')
         pag.wait_for_selector('[data-sin-guardar]')
+        for k in range(4, 41):
+            pag.click(f'[data-alt="{1 if CLAVE[actual(pag)] == 0 else 0}"]')  # mal
+            pag.wait_for_selector(f'[data-celda="{k}"][data-respondida]')
+            if k < 40:
+                pag.click('[data-siguiente]')
+                pag.wait_for_selector(f'[data-numero]:text-is("Pregunta {k + 1} de 40")')
         pag.click('[data-entregar]')
         pag.click('[data-confirmar="entregar"] [data-si]')
         pag.wait_for_selector('[data-no-guardado]')
         assert pag.inner_text('[data-nota]').startswith('3 de 40')
         assert 'no queda en tu historial ni contó para tu avance' in pag.inner_text('[data-no-guardado]')
         assert pag.locator('[data-intento]').count() == 1, 'en "Tus intentos" solo está el guardado'
+        assert 'Al azar' in pag.inner_text('[data-intento]'), 'el intento de antes del modo cuenta como "Al azar"'
         assert guardado(pag, AV) == avance_previo, 'el avance no cambia'
         assert guardado(pag, SIM)['historial'] == historial_previo and guardado(pag, SIM)['intento'] is None
         pag.screenshot(path=f'{CAPTURAS}/{nombre}-4-no-guardado.png', full_page=True)
@@ -503,10 +641,7 @@ with sync_playwright() as p:
         pag.evaluate('localStorage.clear()')
         sembrar(pag, avance_previo, {'version': 1, 'intento': None, 'historial': historial_previo})
         empezar(pag)
-        hechas = [responder(pag, True)]
-        for k in (2, 3):
-            ir_a(pag, k)
-            hechas.append(responder(pag, k == 2))
+        hechas = jugar(pag, 2, 38)
         assert not pag.locator('[data-sin-guardar]').count()
         en_curso = intento(pag)
         pag.evaluate('fallar(true)')
@@ -516,21 +651,21 @@ with sync_playwright() as p:
         assert pag.inner_text('[data-veredicto]') == 'No aprobado' and pag.inner_text('[data-nota]').startswith('2 de 40')
         assert guardado(pag, AV) == avance_previo, 'sin confirmar el historial, no se anota'
         assert guardado(pag, SIM)['intento'] == en_curso and guardado(pag, SIM)['historial'] == historial_previo
-        # Vuelve a guardar y recarga: el intento reaparece y cuenta una sola vez
+        # Vuelve a guardar y recarga: el intento reaparece, en la 40, y cuenta una sola vez
         pag.evaluate('fallar(false)')
         pag.reload()  # estaba en #/simulacro/resultado: vuelve a mostrar el intento
-        pag.wait_for_selector('[data-numero]')
-        assert pag.locator('[data-celda][data-respondida]').count() == 3
+        pag.wait_for_selector('[data-numero]:text-is("Pregunta 40 de 40")')
+        assert pag.locator('[data-celda][data-respondida]').count() == 40
         pag.goto(URL)
         pag.wait_for_selector('[data-simulacro-inicio]')
         assert 'En curso' in pag.inner_text('[data-estado-simulacro]')
         pag.click('[data-ir-simulacro]')
         pag.wait_for_selector('[data-numero]')
         assert not pag.locator('[data-sin-guardar]').count()
-        entregar(pag, 37)
+        entregar(pag)
         assert not pag.locator('[data-no-guardado]').count()
         g = guardado(pag, AV)
-        assert total_anotado(pag) == 4 + 3, ('lo previo más las 3 respondidas', g)
+        assert total_anotado(pag) == 4 + 40, ('lo previo más las 40 respondidas', g)
         if 1 not in hechas:
             assert g['preguntas']['1'] == avance_previo['preguntas']['1']
         assert g['ejercicios'] == avance_previo['ejercicios']
@@ -538,8 +673,65 @@ with sync_playwright() as p:
         assert [x['id'] for x in h] == [en_curso['id'], 'viejo'] and h[1] == historial_previo[0], 'historial completo'
         pag.reload()
         pag.wait_for_selector('[data-veredicto]')
-        assert total_anotado(pag) == 4 + 3, 'una sola vez'
+        assert total_anotado(pag) == 4 + 40, 'una sola vez'
         print(nombre, 'OK si falla al entregar no anota; al recargar se entrega y cuenta una sola vez')
+        ctx.close()
+
+        # ---------- 12. Rondas y simulacros nuevos se mezclan de nuevo; "Todas/Ninguna" al final ----------
+        ctx = nuevo()
+        pag = pagina(ctx)
+        pag.goto(URL)
+        pag.evaluate('localStorage.clear(); sessionStorage.clear()')
+
+        def ronda(fid):
+            """Una ronda nueva completa: orden mostrado de cada pregunta."""
+            pag.goto(URL + '#/')
+            pag.goto(f'{URL}#/{fid}/preguntas')
+            listo = '[data-alt]:enabled, h2:has-text("Acertaste")'
+            pag.wait_for_selector(listo)
+            ordenes = {}
+            while pag.locator('[data-alt]').count():
+                n = int(re.search(r'Pregunta (\d+)', pag.inner_text('main')).group(1))
+                o = tuple(pag.locator('[data-alt]').evaluate_all('e => e.map(b => +b.dataset.alt)'))
+                assert todas_al_final(o, n), ('ronda: Todas/Ninguna al final', n, o)
+                ordenes[n] = o
+                pag.click(f'[data-alt="{CLAVE[n]}"]')
+                pag.click('#siguiente')
+                pag.wait_for_selector(listo)
+            return ordenes
+
+        def simulacro_nuevo():
+            pag.goto(URL + '#/simulacro')
+            pag.wait_for_selector('[data-empezar]')
+            pag.click('[data-empezar]')
+            pag.wait_for_selector('[data-pregunta]')
+            i = intento(pag)
+            for n in i['preguntas']:
+                assert todas_al_final(i['orden'][str(n)], n), ('simulacro: Todas/Ninguna al final', n, i['orden'][str(n)])
+            o = pag.locator('[data-alt]').evaluate_all('e => e.map(b => +b.dataset.alt)')
+            assert o == i['orden'][str(i['preguntas'][0])], 'se muestra el orden guardado'
+            pag.click('[data-abandonar]')
+            pag.click('[data-confirmar="abandonar"] [data-si]')
+            pag.wait_for_selector('[data-empezar]')
+            return {n: tuple(i['orden'][str(n)]) for n in i['preguntas']}
+
+        def mezcla_de_nuevo(hacer, distinto, que):
+            """Hasta 5 pares: dos al azar pueden coincidir por casualidad."""
+            for vez in range(1, 6):
+                a, b = hacer(), hacer()
+                if distinto(a, b):
+                    return vez
+            raise AssertionError(f'{que}: 5 pares seguidos con el mismo orden')
+
+        fijas = {19, 27, 83}  # citan letras: no se mezclan
+        for fid in ('velocidad', 'semaforo'):
+            vez = mezcla_de_nuevo(lambda: ronda(fid), lambda a, b: set(a) == set(b) and a != b, f'rondas de {fid}')
+            print(nombre, f'OK dos rondas nuevas de {fid}: otro orden (par {vez}); "Todas/Ninguna" al final')
+        vez = mezcla_de_nuevo(
+            simulacro_nuevo,
+            lambda a, b: any(a[n] != b[n] for n in set(a) & set(b) - fijas),
+            'simulacros')
+        print(nombre, f'OK dos simulacros nuevos: otro orden en las preguntas que comparten (par {vez}); "Todas/Ninguna" al final')
         ctx.close()
 
         assert not errores, errores

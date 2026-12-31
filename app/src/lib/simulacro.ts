@@ -9,9 +9,19 @@ export const PARA_APROBAR = 35
 /** Con este tiempo o menos, se avisa. */
 export const AVISO_MS = 5 * 60 * 1000
 
+/**
+ * Al azar: 40 cualquiera de las 200. Equilibrado: repartidas según el tamaño de cada
+ * tema y familia. Lo guardado sin modo (antes de que existiera) cuenta como "azar".
+ */
+export type Modo = 'azar' | 'equilibrado'
+export const MODOS: Modo[] = ['azar', 'equilibrado']
+export const NOMBRE_MODO: Record<Modo, string> = { azar: 'Al azar', equilibrado: 'Equilibrado' }
+export const modoDe = (x: { modo?: Modo }): Modo => x.modo ?? 'azar'
+
 /** Intento en curso. Las horas son milisegundos desde 1970 (Date.now()). */
 export type Intento = {
   id: string
+  modo?: Modo
   inicio: number
   /** Hora de fin: el tiempo que queda se calcula con ella, no restando segundos. */
   fin: number
@@ -20,13 +30,14 @@ export type Intento = {
   orden: Record<string, number[]>
   /** Alternativa elegida (índice de la original), por número de pregunta. */
   respuestas: Record<string, number>
-  /** Pregunta que se está viendo (0 a 39). */
+  /** Pregunta que se está viendo (0 a 39). No se vuelve atrás ni se salta. */
   pos: number
 }
 
 /** Intento entregado, para el resultado y el historial. */
 export type Entregado = {
   id: string
+  modo?: Modo
   inicio: number
   /** Cuándo terminó: al entregar o al acabarse el tiempo. */
   termino: number
@@ -47,10 +58,21 @@ export type Simulacro = {
 export const CLAVE_SIMULACRO = 'balotario-a1-simulacro'
 const vacio = (): Simulacro => ({ version: 1, intento: null, historial: [] })
 
+/**
+ * Ahora no se puede saltar: un intento de la versión anterior con preguntas sin
+ * responder antes de la que se veía sigue en la primera sin responder.
+ */
+export function sinSaltos(i: Intento): Intento {
+  const primera = i.preguntas.findIndex((n) => i.respuestas[n] === undefined)
+  return primera >= 0 && primera < i.pos ? { ...i, pos: primera } : i
+}
+
 export function leerSimulacro(): Simulacro {
   try {
     const s = JSON.parse(localStorage.getItem(CLAVE_SIMULACRO) ?? 'null')
-    return s?.version === 1 ? { ...vacio(), ...s } : vacio()
+    if (s?.version !== 1) return vacio()
+    const leido: Simulacro = { ...vacio(), ...s }
+    return leido.intento ? { ...leido, intento: sinSaltos(leido.intento) } : leido
   } catch {
     return vacio()
   }
@@ -66,10 +88,35 @@ function guardarSimulacro(s: Simulacro) {
   }
 }
 
-export function nuevoIntento(ahora = Date.now()): Intento {
-  const preguntas = mezclar(Object.keys(PREGUNTAS).map(Number)).slice(0, CANTIDAD)
+/**
+ * Equilibrado: mezcla los temas, las familias dentro de cada tema y las preguntas
+ * dentro de cada familia, y las pone en una sola lista. Toma una de cada 5 desde un
+ * inicio al azar (0 a 4). Como cada tema y cada familia quedan juntos en la lista,
+ * de cada uno salen su tamaño ÷ 5, redondeado hacia arriba o hacia abajo.
+ * Al final mezcla las 40, para que no salgan agrupadas por tema.
+ */
+export function sortearEquilibrado(): number[] {
+  const temas = new Map<string, Map<string, number[]>>()
+  for (const p of Object.values(PREGUNTAS)) {
+    const tema = TEMA_DE[p.familia] ?? p.tema
+    const familias = temas.get(tema) ?? new Map<string, number[]>()
+    familias.set(p.familia, [...(familias.get(p.familia) ?? []), p.n])
+    temas.set(tema, familias)
+  }
+  const lista = mezclar([...temas.values()]).flatMap((familias) => mezclar([...familias.values()]).flatMap((ns) => mezclar(ns)))
+  const paso = Math.floor(lista.length / CANTIDAD) // 200 / 40 = 5
+  const inicio = Math.floor(Math.random() * paso)
+  return mezclar(lista.filter((_, k) => k % paso === inicio).slice(0, CANTIDAD))
+}
+
+export const sortear = (modo: Modo): number[] =>
+  modo === 'equilibrado' ? sortearEquilibrado() : mezclar(Object.keys(PREGUNTAS).map(Number)).slice(0, CANTIDAD)
+
+export function nuevoIntento(ahora = Date.now(), modo: Modo = 'azar'): Intento {
+  const preguntas = sortear(modo)
   return {
     id: `${ahora}-${Math.random().toString(36).slice(2, 8)}`,
+    modo,
     inicio: ahora,
     fin: ahora + MINUTOS * 60 * 1000,
     preguntas,
@@ -147,11 +194,11 @@ export function useSimulacro(anotar: Anotar) {
     poner({ ...b, intento: f(b.intento) })
   }, [])
 
-  const empezar = useCallback(() => {
+  const empezar = useCallback((modo: Modo) => {
     const b = base()
     if (b.intento) return ponerSinGuardar(b) // ya hay uno (quizás de otra pestaña): se continúa
     setSinGuardar(null)
-    poner({ ...b, intento: nuevoIntento() })
+    poner({ ...b, intento: nuevoIntento(Date.now(), modo) })
   }, [])
 
   const abandonar = useCallback(() => poner({ ...base(), intento: null }), [])
@@ -174,6 +221,7 @@ export function useSimulacro(anotar: Anotar) {
       const termino = Math.min(Date.now(), i.fin)
       const entregado: Entregado = {
         id: i.id,
+        modo: modoDe(i),
         inicio: i.inicio,
         termino,
         preguntas: i.preguntas,
