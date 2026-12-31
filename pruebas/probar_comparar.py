@@ -4,9 +4,11 @@
    en verde, "Correcto" (y "Esta vuelve al final" si falló antes) y "Siguiente", que
    también funciona con Enter. Enter mantenido no elige y salta de golpe. En la pregunta
    nueva no queda el mensaje anterior. El último acierto ya guarda el ejercicio como hecho.
-2. Orden: las 200 preguntas y todos los ejercicios "elegir", seguidos, sin 3 veces
-   seguidas la correcta en la misma posición (salvo las que no se pueden mover), con las
-   posiciones repartidas y sin patrón fijo. La pregunta propia de cada elemento.
+2. Orden: varias visitas a cada una de las 200 preguntas y a cada elemento de "elegir".
+   En la app, solo 19, 27 y 83 (citan letras) mantienen siempre el mismo orden, y todas las
+   opciones de "elegir" se mezclan. Sin 3 veces seguidas la correcta en la misma posición
+   (salvo las que no se pueden mover), con las posiciones repartidas y sin patrón fijo.
+   La pregunta propia de cada elemento.
 3. Símbolo de cada familia en el inicio, con sus prioridades, en claro y oscuro, y la leyenda.
 4. Textos nuevos: "aprendida", "repásalas mañana" y "toca repasar".
 
@@ -16,7 +18,7 @@ import json
 import re
 import sys
 import tempfile
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -32,25 +34,9 @@ Q = {p['n']: p for p in leer(RAIZ / 'datos/preguntas.json')}
 CLAVE = {n: 'abcd'.index(p['clave']) for n, p in Q.items()}
 FICHAS = [f for p in sorted((RAIZ / 'datos/fichas').glob('*.json')) for f in leer(p)['familias']]
 DE_FICHA = {f['id']: f for f in FICHAS}
-CITA_LETRAS = re.compile(r'\b[a-d] y [a-d]\b|\b[a-d]\)', re.I)
 VA_AL_FINAL = re.compile(r'^(Todas|Ninguna)', re.I)
 CAPTURAS = tempfile.mkdtemp()
 REGLA = 'Aprendida: la aciertas a la primera. Dominada: la aciertas a la primera también otro día.'
-
-
-def fija(textos, correcta):
-    """La correcta no se puede mover: orden fijo, o es "Todas…"/"Ninguna…", o no hay con quién cambiarla."""
-    if any(CITA_LETRAS.search(t) for t in textos):
-        return True
-    movibles = [t for t in textos if not VA_AL_FINAL.match(t)]
-    return bool(VA_AL_FINAL.match(correcta)) or len(movibles) < 2
-
-
-def movibles(textos):
-    """Cuántas alternativas se mezclan (las otras quedan fijas al final o en su orden)."""
-    if any(CITA_LETRAS.search(t) for t in textos):
-        return 0
-    return sum(1 for t in textos if not VA_AL_FINAL.match(t))
 
 
 def revisar_rachas(serie, que):
@@ -210,16 +196,19 @@ def probar_por_tanteo(pag, nombre, fid, boton):
 # ---------- 2. Orden ----------
 
 def recorrer_preguntas(pag, ids):
+    """Responde bien cada pregunta de las familias. Por cada una: clave, familia, orden mostrado y posición de la correcta."""
     serie = []
     for fid in ids:
+        pag.goto(f'{URL}#/')  # la misma dirección dos veces seguidas no vuelve a empezar
         pag.goto(f'{URL}#/{fid}/preguntas')
         pag.wait_for_selector('[data-alt]:enabled, h2:has-text("Acertaste")')
         while pag.locator('[data-alt]').count():
             n = int(re.search(r'Pregunta (\d+)', pag.inner_text('main')).group(1))
-            orden = pag.locator('[data-alt]').evaluate_all('e => e.map(b => +b.dataset.alt)')
+            orden = tuple(pag.locator('[data-alt]').evaluate_all('e => e.map(b => +b.dataset.alt)'))
             textos = [re.sub(r'^[A-D]\s*', '', t) for t in pag.locator('[data-alt]').all_inner_texts()]
             k = CLAVE[n]
-            serie.append((orden.index(k), fija(textos, textos[orden.index(k)]), movibles(textos), n))
+            serie.append({'clave': n, 'familia': fid, 'orden': orden, 'pos': orden.index(k),
+                          'textos': textos, 'correcta': textos[orden.index(k)]})
             pag.click(f'[data-alt="{k}"]')
             pag.click('#siguiente')
             pag.wait_for_selector('[data-alt]:enabled, h2:has-text("Acertaste")')
@@ -227,21 +216,56 @@ def recorrer_preguntas(pag, ids):
 
 
 def recorrer_elegir(pag, ids):
+    """Acierta cada elemento de los ejercicios "elegir", con su pregunta propia."""
     serie = []
     for fid in ids:
         f = DE_FICHA[fid]
+        pag.goto(f'{URL}#/')  # la misma dirección dos veces seguidas no vuelve a empezar
         pag.goto(f'{URL}#/{fid}/comparar')
         pag.wait_for_selector('[data-elemento]')
         while turno(pag):
-            el = f['ejercicio']['elementos'][int(turno(pag)[0])]
+            i = int(turno(pag)[0])
+            el = f['ejercicio']['elementos'][i]
             titulo = pag.inner_text('h2')
             assert titulo == el.get('pregunta', f['ejercicio']['pregunta']), (fid, titulo)
             textos = pag.locator('[data-opcion]').all_inner_texts()
-            pos = textos.index(el['correcta'])
-            serie.append((pos, fija(textos, el['correcta']), movibles(textos), fid))
+            serie.append({'clave': (fid, i), 'familia': fid, 'orden': tuple(textos), 'pos': textos.index(el['correcta']),
+                          'textos': textos, 'correcta': el['correcta']})
             pag.click(f'[data-opcion]:text-is("{el["correcta"]}")')
             pag.click('[data-siguiente]')
     return serie
+
+
+MIN_VISITAS, MAX_VUELTAS = 4, 20
+
+
+def visitar(pag, ids, recorrer):
+    """
+    Recorre las familias varias veces seguidas. Una familia se deja cuando cada una de sus
+    preguntas tuvo al menos 4 visitas y salió en 2 órdenes distintos, o tras 20 vueltas.
+    Devuelve la serie completa (en el orden en que se mostró) y los órdenes vistos de cada una.
+    """
+    serie, vistos, de_familia = [], defaultdict(list), defaultdict(set)
+    pendientes = list(ids)
+    for _ in range(MAX_VUELTAS):
+        if not pendientes:
+            break
+        for x in recorrer(pag, pendientes):
+            serie.append(x)
+            vistos[x['clave']].append(x['orden'])
+            de_familia[x['familia']].add(x['clave'])
+        asentada = lambda k: len(vistos[k]) >= MIN_VISITAS and len(set(vistos[k])) >= 2
+        pendientes = [f for f in pendientes if not all(map(asentada, de_familia[f]))]
+    return serie, vistos
+
+
+def sin_mover(serie, vistos):
+    """
+    Para las rachas, se exime lo que la app no puede mover: lo que nunca cambió de orden
+    en la app, o cuya correcta es "Todas…"/"Ninguna…" (siempre al final).
+    """
+    fijas = {k for k, v in vistos.items() if len(set(v)) == 1}
+    return [(x['pos'], x['clave'] in fijas or bool(VA_AL_FINAL.match(x['correcta']))) for x in serie], fijas
 
 
 def probar_orden(pag, nombre):
@@ -252,21 +276,35 @@ def probar_orden(pag, nombre):
     ids = pag.locator('[data-familia]').evaluate_all('e => e.map(b => b.dataset.familia)')
     assert len(ids) == 39
 
-    s = recorrer_preguntas(pag, ids)
-    assert len(s) == 200 and len({x[3] for x in s}) == 200, len(s)
-    fijas = revisar_rachas([x[:2] for x in s], 'preguntas')
-    cuatro = [x[0] for x in s if x[2] == 4 and not x[1]]
+    # Preguntas: la primera vuelta pasa por las 200 seguidas, de las 39 familias
+    s, vistos = visitar(pag, ids, recorrer_preguntas)
+    assert len({x['clave'] for x in s[:200]}) == 200 and len(vistos) == 200, len(vistos)
+    rachas, fijas = sin_mover(s, vistos)
+    # Solo 19, 27 y 83 (citan letras) mantienen siempre el mismo orden, visto en la app
+    assert fijas == {19, 27, 83}, ('preguntas sin mezclar', sorted(fijas))
+    assert all(len(vistos[n]) >= MIN_VISITAS for n in fijas), {n: len(vistos[n]) for n in fijas}
+    assert min(len(v) for v in vistos.values()) >= MIN_VISITAS
+    exentas = revisar_rachas(rachas, 'preguntas')
+    cuatro = [x['pos'] for x in s
+              if x['clave'] not in fijas and sum(not VA_AL_FINAL.match(t) for t in x['textos']) == 4]
     reparto = revisar_reparto(cuatro, 4, 'preguntas de 4')
-    print(nombre, f'OK 200 preguntas seguidas, de 39 familias: sin 3 seguidas en la misma posición '
-          f'({fijas} rachas solo de preguntas fijas); reparto de las de 4: {reparto}')
+    print(nombre, f'OK {len(s)} preguntas seguidas ({min(map(len, vistos.values()))} visitas o más a cada una de las 200): '
+          f'solo 19, 27 y 83 mantienen su orden; sin 3 seguidas en la misma posición ({exentas} rachas, solo de '
+          f'las que no se pueden mover); reparto de las de 4: {reparto}')
 
-    s = recorrer_elegir(pag, [i for i in ids if i in DE_FICHA])
-    fijas = revisar_rachas([x[:2] for x in s], 'elegir')
-    por_n = Counter(x[2] for x in s)
-    n, _ = por_n.most_common(1)[0]
-    reparto = revisar_reparto([x[0] for x in s if x[2] == n and not x[1]], n, f'elegir de {n}')
+    # Elegir: ninguna queda sin mezclar
+    s, vistos = visitar(pag, [i for i in ids if i in DE_FICHA], recorrer_elegir)
+    total = sum(len(f['ejercicio']['elementos']) for f in FICHAS)
+    assert len(vistos) == total, (len(vistos), total)
+    rachas, fijas = sin_mover(s, vistos)
+    assert not fijas, ('opciones de "elegir" sin mezclar', sorted(fijas))
+    exentas = revisar_rachas(rachas, 'elegir')
+    movibles = lambda x: sum(not VA_AL_FINAL.match(t) for t in x['textos'])
+    n, _ = Counter(movibles(x) for x in s).most_common(1)[0]
+    reparto = revisar_reparto([x['pos'] for x in s if movibles(x) == n and len(x['textos']) == n], n, f'elegir de {n}')
     propias = sum(1 for f in FICHAS for el in f['ejercicio']['elementos'] if 'pregunta' in el)
-    print(nombre, f'OK {len(s)} elementos de "elegir" seguidos: sin 3 seguidas ({fijas} rachas solo de fijas); '
+    print(nombre, f'OK {len(s)} elementos de "elegir" seguidos ({min(map(len, vistos.values()))} visitas o más a '
+          f'cada uno de los {total}): todos se mezclan; sin 3 seguidas ({exentas} rachas solo de fijas); '
           f'reparto de los de {n} opciones: {reparto}; {propias} con pregunta propia')
 
     # El simulacro no usa la memoria de posiciones

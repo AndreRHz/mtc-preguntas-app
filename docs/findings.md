@@ -89,7 +89,7 @@
 
 ## Orden de las alternativas
 - El campo `fijo` marca 96 preguntas, pero incluye frases con "todas las" en medio (85, 87). La app no lo usa.
-- La app sigue la regla de CLAUDE.md: si una alternativa cita letras ("a y c son correctas"), no se mezcla. Pasa en la 19, 27 y 83.
+- La app sigue la regla de CLAUDE.md: si una alternativa cita letras ("a y c son correctas"), no se mezcla. Pasa solo en la 19, 27 y 83. La expresión usa límites con `\p{L}` y la bandera `u`: con `\b`, JavaScript no reconoce las tildes y en la 96 leía "vía y a los peatones" como "a y a", así que no se mezclaba. `probar_comparar.py` lo comprueba en la app: tras varias visitas a cada una de las 200, solo esas 3 mantienen su orden, y todas las opciones de "elegir" se mezclan.
 - "Todas…" y "Ninguna…" al inicio de la alternativa van al final; el resto se mezcla.
 
 ## Comparar, orden de las alternativas y símbolos del inicio

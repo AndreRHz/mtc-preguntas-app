@@ -22,6 +22,13 @@ RAIZ = Path(__file__).resolve().parents[1]
 leer = lambda p: json.load(open(p, encoding='utf-8'))
 Q = {p['n']: p for p in leer(RAIZ / 'datos/preguntas.json')}
 CLAVE = {n: 'abcd'.index(p['clave']) for n, p in Q.items()}
+
+
+def alternativa(n, i):
+    """Texto de la alternativa como lo muestra la app (datos/preguntas.ts): sin la letra y con las mismas limpiezas."""
+    t = re.sub(r'^[a-d]\)\s*', '', Q[n]['alts'][i])
+    return re.sub(r'(\d)km', r'\1 km', re.sub(r'\s+,', ',', t))
+
 TEMAS = {f['tema'] for f in leer(RAIZ / 'datos/familias.json')}
 EXPLICA = {int(n): t for a in (RAIZ / 'datos/fichas').glob('*.json') for f in leer(a)['familias']
            for n, t in f['explicaciones'].items()}
@@ -273,7 +280,7 @@ with sync_playwright() as p:
         for card in pag.locator('[data-repaso]').all():
             n = int(card.get_attribute('data-repaso'))
             txt = card.inner_text()
-            assert 'Tu respuesta:' in txt and Q[n]['alts'][CLAVE[n]][3:].strip()[:20] in txt, (n, txt)
+            assert 'Tu respuesta:' in txt and alternativa(n, CLAVE[n])[:20] in txt, (n, txt)
             assert n not in EXPLICA or EXPLICA[n] in txt, n
         assert total_anotado(pag) == 40
         pag.screenshot(path=f'{CAPTURAS}/{nombre}-2-aprobado.png', full_page=True)

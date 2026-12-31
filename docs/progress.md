@@ -264,3 +264,13 @@ Comprobado
   - los 4 símbolos con sus prioridades, posición y contraste en claro y oscuro, y la leyenda;
   - los textos nuevos, y el avance guardado no cambia.
 - Pasan también, en la versión compilada: `validar_fichas.py`, `probar_app.py`, `probar_fichas.py`, `probar_dias.py`, `probar_inicio.py`, `probar_simulacro.py` y `probar_pwa.py`. Se ajustaron a "Siguiente" y a los textos nuevos.
+
+## 30 de diciembre de 2026, cuarta parte
+Hecho
+- La pregunta 96 no se mezclaba: `CITA_LETRAS` usaba `\b`, que en JavaScript no reconoce las tildes, y "vía y a los peatones" se leía como "a y a". Ahora usa límites con `\p{L}` y la bandera `u`. Solo quedan sin mezclar la 19, 27 y 83.
+- `probar_comparar.py` ya no decide con una expresión de Python qué preguntas son fijas: visita cada una de las 200 al menos 4 veces en la app (y cada elemento de "elegir"), y comprueba que solo la 19, 27 y 83 mantienen siempre el mismo orden y que todas las opciones de "elegir" se mezclan.
+- `probar_simulacro.py` fallaba a veces: comparaba la alternativa cruda ("80km/h") con la que muestra la app ("80 km/h"). Ahora aplica la misma limpieza que `datos/preguntas.ts`.
+
+Comprobado
+- `probar_comparar.py` y `probar_simulacro.py`, 5 veces seguidas cada una, en 390 px y PC.
+- Las demás pruebas, una vez, en la versión compilada.

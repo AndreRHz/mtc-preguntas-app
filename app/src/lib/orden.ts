@@ -9,8 +9,8 @@ export function mezclar<T>(lista: readonly T[]): T[] {
   return a
 }
 
-/** Alternativas que nombran otras por su letra, como "a y c son correctas". */
-const CITA_LETRAS = /\b[a-d] y [a-d]\b|\b[a-d]\)/i
+/** Alternativas que nombran otras por su letra, como "a y c son correctas". Con \p{L} y la bandera u, porque \b no reconoce las tildes ("vía y a los" no es "a y a"). */
+const CITA_LETRAS = /(?<!\p{L})[a-d] y [a-d](?!\p{L})|(?<!\p{L})[a-d]\)/iu
 const VA_AL_FINAL = /^(Todas|Ninguna)/i
 
 /**
