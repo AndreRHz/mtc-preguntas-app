@@ -13,6 +13,7 @@ PWA en español para aprender las 200 preguntas del balotario A-I del MTC. Al fa
 - El simulacro no da ayudas: 40 preguntas, 40 minutos, 35 para aprobar.
 - Textos cortos y claros, en español de Perú.
 - Sin cuentas ni servidor en la primera versión.
+- No instales ni actualices paquetes en el Python o Anaconda del usuario. Si hace falta, usa un entorno virtual .venv en el proyecto y avísame antes.
 
 ## Datos
 - `datos/preguntas.json`: `n`, `tema`, `familia`, `q`, `alts`, `clave`, `img`, `senal`, `fijo`, `nota`.

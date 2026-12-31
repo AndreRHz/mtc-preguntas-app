@@ -67,7 +67,7 @@ export function Simulacro(props: Props) {
 // ---------- Antes de empezar ----------
 
 const EXPLICA_MODO: Record<Modo, string> = {
-  azar: 'Cualquier 40 de las 200: algunos temas pueden salir más que otros.',
+  azar: '40 preguntas cualesquiera de las 200: algunos temas pueden salir más que otros.',
   equilibrado: 'Cada tema y cada familia salen según su tamaño: repasas un poco de todo.',
 }
 
